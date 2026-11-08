@@ -66,3 +66,13 @@ also answered that additional results or fixes exist beyond the currently
 reviewed evidence. Their file location was requested. This instruction resumes
 the full plan; the screenshot-only limit above is historical. Additional
 results must be located and checked before they support final claims.
+
+## Latest clarification and authorized verification method
+
+The user clarified that the additional material is the already supplied nine
+real captures, geometry, preset states, originals and hashes; Scheduling 360
+still overflows by 38 px and full QA is incomplete. The user requested fixes.
+When the Browser host remained unavailable, the user explicitly authorized
+local Playwright/Chromium verification, with tools isolated under ignored tmp/
+and no application dependency changes. The installed Chrome executable is used
+in isolated headless contexts; no personal browser profile is accessed.

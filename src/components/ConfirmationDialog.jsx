@@ -10,15 +10,39 @@ export default function ConfirmationDialog({
     titleId = useId();
   useEffect(() => {
     const dialog = ref.current;
+    const returnFocus = document.activeElement;
     dialog.showModal();
     return () => {
       if (dialog.open) dialog.close();
+      if (returnFocus instanceof HTMLElement && returnFocus.isConnected) {
+        returnFocus.focus({ preventScroll: true });
+      } else {
+        document.getElementById("page-title")?.focus({ preventScroll: true });
+      }
     };
   }, []);
+  function containKeyboardFocus(event) {
+    if (event.key !== "Tab") return;
+    const controls = [
+      ...ref.current.querySelectorAll(
+        'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex="0"]',
+      ),
+    ].filter((element) => element.getClientRects().length > 0);
+    const first = controls[0],
+      last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
   return (
     <dialog
       ref={ref}
       aria-labelledby={titleId}
+      onKeyDown={containKeyboardFocus}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
