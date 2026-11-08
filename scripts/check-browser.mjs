@@ -274,7 +274,7 @@ try {
       const p = await fresh("/scheduling");
       await restore(p, "schedule-valid");
       assert.equal(await p.locator(".conflict-row").count(), 0);
-      await p.getByRole("button", { name: "Chỉnh lịch hồ sơ A02" }).click();
+      await p.getByRole("button", { name: /hồ sơ A02$/ }).click();
       await p.locator("#slot-start").fill("2026-11-10T09:00");
       await p.locator("#slot-room").selectOption("R2");
       await button(p, "Áp dụng vào nháp").click();
@@ -333,7 +333,7 @@ try {
       );
       await nav(p, "/scheduling");
       assert.equal(
-        await p.getByRole("button", { name: "Chỉnh lịch hồ sơ A01" }).count(),
+        await p.getByRole("button", { name: /hồ sơ A01$/ }).count(),
         0,
       );
       return { rejectedAssignmentRemoved: true };
@@ -391,7 +391,7 @@ try {
         reasons.push(text);
       }
       await restore(p, "schedule-valid");
-      await p.getByRole("button", { name: "Chỉnh lịch hồ sơ A01" }).click();
+      await p.getByRole("button", { name: /hồ sơ A01$/ }).click();
       await button(p, "Bỏ phân công").click();
       await button(p, "Lưu thay đổi").click();
       await button(p, "Duyệt & xác nhận lịch").click();
@@ -420,7 +420,7 @@ try {
       await button(p, "Tạo lại lịch").click();
       await button(p, "Giữ lịch hiện tại").click();
       assert.deepEqual(await stored(p), before);
-      await p.getByRole("button", { name: "Chỉnh lịch hồ sơ A01" }).click();
+      await p.getByRole("button", { name: /hồ sơ A01$/ }).click();
       await p.locator("#slot-start").fill("2026-11-10T11:40");
       await button(p, "Áp dụng vào nháp").click();
       await button(p, "Lưu thay đổi").click();
@@ -502,12 +502,10 @@ try {
         await p.evaluate(() => document.activeElement.className),
         "skip-link",
       );
-      const focus = await p
-        .locator(".skip-link")
-        .evaluate((e) => ({
-          visible: getComputedStyle(e).outlineStyle !== "none",
-          width: parseFloat(getComputedStyle(e).outlineWidth),
-        }));
+      const focus = await p.locator(".skip-link").evaluate((e) => ({
+        visible: getComputedStyle(e).outlineStyle !== "none",
+        width: parseFloat(getComputedStyle(e).outlineWidth),
+      }));
       assert.ok(focus.visible && focus.width >= 2);
       await p.keyboard.press("Enter");
       assert.equal(
@@ -520,7 +518,7 @@ try {
         "page-title",
       );
       await nav(p, "/scheduling");
-      const invoke = p.getByRole("button", { name: "Chỉnh lịch hồ sơ A01" });
+      const invoke = p.getByRole("button", { name: /hồ sơ A01$/ });
       await invoke.click();
       assert.equal(
         await p.evaluate(() =>
@@ -549,7 +547,7 @@ try {
         await p.evaluate(() =>
           document.activeElement.getAttribute("aria-label"),
         ),
-        "Chỉnh lịch hồ sơ A01",
+        "Sửa lịch hồ sơ A01",
       );
       const wrapper = p.locator(".table-scroll");
       await wrapper.focus();

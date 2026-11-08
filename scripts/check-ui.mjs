@@ -240,9 +240,7 @@ try {
     "TC-07 manual edit reports both applicant-overlap rows",
     async () => {
       await mount("schedule-valid", "/scheduling");
-      await click(
-        document.querySelector('[aria-label="Chỉnh lịch hồ sơ A02"]'),
-      );
+      await click(document.querySelector('[aria-label$="hồ sơ A02"]'));
       await change("#slot-start", "2026-11-10T09:00");
       await change("#slot-room", "R2");
       await act(async () => {
@@ -325,9 +323,7 @@ try {
       await click(button("Tạo lại lịch"));
       await click(button("Giữ lịch hiện tại"));
       assert.equal(localStorage.getItem(STORAGE_KEY), original);
-      await click(
-        document.querySelector('[aria-label="Chỉnh lịch hồ sơ A01"]'),
-      );
+      await click(document.querySelector('[aria-label$="hồ sơ A01"]'));
       await change("#slot-start", "2026-11-10T11:40");
       const form = document.getElementById("assignment-form");
       await act(async () => {

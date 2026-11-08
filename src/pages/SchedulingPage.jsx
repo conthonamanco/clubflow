@@ -507,7 +507,7 @@ export default function SchedulingPage() {
                                     ),
                                   }))
                                 }
-                                aria-label={`Xóa khung ${index + 1} của ${interviewer.name}`}
+                                aria-label={`Xóa khung giờ ${index + 1} của ${interviewer.name}`}
                               >
                                 Xóa khung giờ
                               </button>
@@ -644,6 +644,12 @@ export default function SchedulingPage() {
                       position = working.positions.find(
                         (p) => p.id === row.application.positionId,
                       );
+                    const editLabel =
+                      row.status === "Unassigned"
+                        ? "Xếp lịch"
+                        : row.status === "Conflict"
+                          ? "Xử lý"
+                          : "Sửa lịch";
                     return (
                       <tr
                         key={row.application.id}
@@ -709,14 +715,10 @@ export default function SchedulingPage() {
                             <button
                               className={`button button-small ${row.status === "Conflict" ? "button-danger" : ""}`}
                               type="button"
-                              aria-label={`Chỉnh lịch hồ sơ ${row.application.id}`}
+                              aria-label={`${editLabel} hồ sơ ${row.application.id}`}
                               onClick={() => openEditor(row)}
                             >
-                              {row.status === "Unassigned"
-                                ? "Xếp lịch"
-                                : row.status === "Conflict"
-                                  ? "Xử lý"
-                                  : "Sửa lịch"}
+                              {editLabel}
                             </button>
                           )}
                         </td>
