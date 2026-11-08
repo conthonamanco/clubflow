@@ -44,15 +44,37 @@ was Java 21 and Nu 26.11.4. Validator TXT files identify the capture method.
 
 ## Browser evidence
 
-Complete responsive-checks.md, accessibility-checks.md, behavior-checks.md and
-screenshots/README.md against the final served build. Keep captured HTML, source
-commit and screenshots matched. Current pending items are in execution-status.md.
+Nine real full-page screenshots, JPEG originals, AX snapshots, geometry and
+hash metadata are now available. See screenshots/README.md and
+responsive-checks.md for the exact states, source/build, scrollbar width
+definition and the unresolved Scheduling 360 page overflow.
+
+To repeat only the JPEG-to-PNG conversion and image/served-asset integrity check
+after the actual Browser captures exist and preview is running:
+
+```powershell
+& .\checks\browser-evidence\verify-captures.ps1
+```
+
+This utility cannot create screenshots or prove behavior, HTML validity,
+accessibility or offline execution. It verifies decoded pixel equality and
+records hashes in browser-evidence/capture-integrity.json. The remaining QA
+items are in execution-status.md. Existing rendered HTML/Nu reports remain SSR.
 
 ## Review packaging
 
 ```powershell
+python scripts/audit-evidence.py
 python scripts/package-review.py
 ```
+
+The read-only evidence audit verifies the nine supplied PNG/JPEG byte hashes,
+PNG dimensions, capture-metadata consistency, current dist hashes and runtime
+source against the capture commit. It writes checks/evidence-audit.json and
+does not recreate screenshots or rerun browser QA. Integrity passes while the
+recorded Scheduling 360 responsive failure remains open. The packager recomputes
+the audit in memory, checks it against the saved report and refuses to package
+inconsistent evidence or missing screenshots.
 
 This creates submission/ClubFlow-review.zip, extracts it to a new directory,
 checks CRCs, compares every file byte, runs git fsck/log on the extracted repo

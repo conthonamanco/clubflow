@@ -41,3 +41,28 @@ Work locally in D:/PA2; prepare source, dist and a submission ZIP. Use the
 existing configured Git identity and disclose AI implementation. No claim that
 the two students personally wrote separate parts. Classroom submission must be
 recorded independently from artifact preparation.
+
+## Latest actual instruction — screenshot/evidence scope only
+
+On 8 November 2026 the user first requested continuation of Browser QA from
+AGENTS.md and BROWSER-QA-HANDOFF.md, then explicitly narrowed the task.
+Faithful English translation of the latest Vietnamese request: “Can you continue
+the project in D:\PA2, perform the remaining QA, capture all nine images and
+update the earlier evidence? Note: only perform screenshot capture and provide
+evidence; do not complete the entire plan.” This is a translation, not an
+English prompt originally typed by the user.
+
+The current pass therefore restores disposable demo presets through the UI,
+captures nine full-page images, records geometry/AX and file/build provenance,
+and updates evidence documents. Observed defects are reported without source
+fixes. Completing behavioral QA, scoring, committing, final packaging and
+Classroom submission are outside this pass.
+
+## Subsequent actual instruction — resume the full plan
+
+Faithful English translation of the latest Vietnamese request: "I now have all
+nine images and evidence. Can you carry out the next work in plan.md?" The user
+also answered that additional results or fixes exist beyond the currently
+reviewed evidence. Their file location was requested. This instruction resumes
+the full plan; the screenshot-only limit above is historical. Additional
+results must be located and checked before they support final claims.

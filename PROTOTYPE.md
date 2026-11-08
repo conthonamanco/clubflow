@@ -129,7 +129,9 @@ available. Confirmation does not announce recruitment results.
   layouts. They never use an overlay that obscures the application list.
 - Review uses wrapping application cards. Scheduling keeps the useful timetable
   in its own labeled horizontal scrolling region; the page itself must not scroll
-  horizontally. Actual width measurements remain pending browser QA.
+  horizontally. Nine Browser captures and width measurements now exist in
+  `screenshots/` and `checks/responsive-checks.md`. Scheduling at clientWidth
+  360 currently reports scrollWidth 398; this observed defect remains open.
 - Statistics always state their scope. Application and unique-student counts
   differ; A01 and A02 belong to one student. Both sides of a genuine overlap
   are marked. The conflict preset has 4 + 2 + 2 = 8 rows.
@@ -146,8 +148,18 @@ server authorization boundary. No inactive Settings/Log out controls are shown.
 
 Search, filtering, export, notes, decisions, scheduling and confirmation within
 the three-screen scope are implemented. Outstanding QA is listed in
-`checks/execution-status.md`; screenshots and real-browser checks have not been
-represented as complete.
+`checks/execution-status.md`. The latest pass supplied nine full-page screenshots,
+geometry/AX snapshots and image/build hashes only. It did not finish the complete
+Browser QA, fix the observed Scheduling 360 overflow, score, commit, package or
+submit the project. Earlier Nu results still cover React SSR rather than Browser
+outerHTML.
+
+The subsequent full-plan continuation audits these nine captures against the
+unchanged build in `checks/evidence-audit.json` and includes them in a refreshed,
+extraction-verified review archive. The current Browser host is unavailable;
+additional results/fixes reported by the user await a file location. No final
+score or Classroom submission is claimed. Current status takes precedence over
+the earlier screenshot-only scope: see `checks/execution-status.md`.
 
 ## 6. CSS
 

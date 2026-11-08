@@ -1,7 +1,7 @@
 # Kế hoạch thực hiện PA#2 — ClubFlow Responsive Prototype
 
 **Ngày lập:** 08/11/2026.  
-**Trạng thái:** Đã triển khai ba màn hình, build và kiểm tra tự động; đang chờ Browser thật để hoàn tất responsive, bằng chứng và chấm điểm. Chưa nộp Classroom.  
+**Trạng thái:** Đã triển khai ba màn hình, build và kiểm tra tự động; đã bổ sung 9 ảnh Browser thật và số đo. Scheduling 360 còn tràn ngang; QA tổng thể và tự chấm chưa hoàn tất. Chưa nộp Classroom.
 **Học phần:** CSC13008 — 24KTPM1.  
 **Quy mô:** Nhóm 2 thành viên; PA#2 chiếm 3% điểm học phần, chấm trên thang 100.  
 **Hạn nộp:** 22:00, thứ Hai, ngày 09/11/2026, giờ Việt Nam (UTC+07:00).  
@@ -42,13 +42,13 @@ Các phần dưới giữ phạm vi và lịch dự kiến đã chốt. Tiến �
 | Nghiệp vụ và dữ liệu | 16 kiểm thử domain đạt; đủ sáu bộ demo, lưu/khôi phục, xếp lịch và khóa Confirmed | `tests/domain.test.js`, `checks/domain-tests.txt` |
 | Build và tài nguyên | Build thành công; HTTP phục vụ đúng năm file build, có CV PDF cục bộ | `dist/`, `checks/build-assets.json`; chưa xác minh khi chặn mạng trong Browser |
 | Semantic và Nu Validator | Ba bản HTML React SSR đạt 0 errors, 0 warnings bằng Nu cục bộ | `checks/validator-*.txt/json`; vẫn cần outerHTML từ Browser và Accessibility pane |
-| Responsive / ảnh | CSS đã có các bố cục và sửa vị trí hình trang trí; chưa đo viewport thật | Chín ô mục 11.1 và chín ảnh vẫn chờ; xem `checks/responsive-checks.md` |
+| Responsive / ảnh | Đã chụp đủ chín ảnh Browser full-page, đo clientWidth 360/768/1280 và lưu AX/hash; Scheduling 360 có scrollWidth 398 nên chưa đạt | `screenshots/README.md`, `checks/responsive-checks.md`, `checks/browser-evidence/`; các trạng thái lỗi/dialog khác vẫn chờ |
 | Tài liệu và tự chấm | Đã có hướng dẫn, báo cáo kiểm tra và bản nháp tự chấm tiếng Anh | `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md`; chưa claim tổng điểm khi còn thiếu QA |
 | Đóng gói và nộp | Đã tạo và giải nén thử gói review có source, dist và Git; so sánh byte, ZIP CRC và Git fsck đạt | `submission/ClubFlow-review.zip`, `submission/package-review.json`; chưa phải ZIP có tổng điểm, chưa upload Classroom |
 
 Chi tiết và giới hạn kiểm chứng được ghi trong `checks/execution-status.md`. Các kiểm tra jsdom dùng DOM giả lập; không thay ảnh responsive, thao tác bàn phím native hay trình duyệt tắt mạng. Việc gửi HTML ra W3C công khai bị xét duyệt tự động từ chối; đã dùng Nu chính thức chạy cục bộ, không tải nội dung dự án lên dịch vụ ngoài.
 
-**Cập nhật kết nối:** Người dùng đã mở trang và chụp được `clubflow-screenshot.png` trong chat desktop. Ảnh hiện có kích thước raster 747 × 727 px, chưa có số đo viewport hay xác nhận full-page nên chưa tính vào chín ảnh nghiệm thu. Phiên IDE hiện tại vẫn không tìm thấy Browser; phần việc còn lại đã được cụ thể hóa trong `BROWSER-QA-HANDOFF.md` để tiếp tục ngay tại chat desktop có kết nối hoạt động.
+**Cập nhật lượt tiếp tục mới:** Người dùng đã cho phép tiếp tục toàn bộ kế hoạch sau lượt chụp ảnh, đồng thời cho biết còn có kết quả/bản sửa bổ sung; đang chờ đường dẫn để đối chiếu. Chín ảnh hiện tại, JPEG gốc, metadata và năm file `dist/` đã vượt qua kiểm tra tính toàn vẹn bằng `scripts/audit-evidence.py`; source runtime chưa đổi so với commit chụp ảnh. Phiên hiện tại báo “The browser access host is unavailable”, nên chưa có lượt kiểm tra Browser mới. QA-SHOT-01 vẫn mở theo bằng chứng đang có; chưa chốt điểm hoặc ZIP cuối khi chưa kiểm tra kết quả bổ sung. Giới hạn chỉ chụp ảnh thuộc lượt trước, không còn là phạm vi yêu cầu hiện tại. Chi tiết: `checks/evidence-audit.json` và `checks/execution-status.md`.
 
 ## 2. Phương án kỹ thuật và phạm vi
 

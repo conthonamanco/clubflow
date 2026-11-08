@@ -1,5 +1,22 @@
 # Semantic and accessibility checks
 
+## Screenshot-only Browser observations — 8 November 2026
+
+Nine actual Browser AX snapshots and DOM geometry inventories are now saved in
+`checks/browser-evidence/`. They show one h1 per route, sequential headings,
+one header/nav/main/footer, and computed body font size 16 px. In the captured
+states, visible standalone targets measure at least 44 px high. Scheduling
+checkbox squares are 20 px, with enclosing labels at least 44 px high at 360.
+Review A01 has an accessible heading, named close control and labeled note field;
+Scheduling exposes the labeled scrollable table and warning text. Profile open
+focus was observed on `application-detail-title` while preparing the images.
+
+These are limited state observations. They do not complete Tab/Shift+Tab,
+skip-link activation, dialog containment/Escape/return focus, native downloads,
+screen reader announcements, computed state contrast or browser HTML validation.
+The pending list below remains the broader audit backlog. Existing Nu files
+still describe React SSR captures and were not overwritten or relabeled.
+
 ## Completed automated/source checks
 
 - Three React SSR documents each contain header/nav/main/footer and one h1.

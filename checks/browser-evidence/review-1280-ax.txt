@@ -1,0 +1,175 @@
+Browser tab: 1, Title: "Duyệt hồ sơ · ClubFlow", URL: "http://127.0.0.1:4173/#/review".
+1 AXWebArea Duyệt hồ sơ · ClubFlow, URL: 127.0.0.1:4173/#/review
+	2 container root
+		3 link Description: Đến nội dung chính, Value: 127.0.0.1:4173/#main-content
+		4 container
+			5 link Description: ClubFlow · Trang đợt tuyển, Value: 127.0.0.1:4173/#/
+			320 text CLB SÁNG TẠO & KẾT NỐI
+			6 container Quy trình tuyển thành viên
+				7 link Description: Đợt tuyển 01, Value: 127.0.0.1:4173/#/
+				8 link Description: Duyệt hồ sơ 02, Value: 127.0.0.1:4173/#/review
+				9 link Description: Lịch phỏng vấn 03, Value: 127.0.0.1:4173/#/scheduling
+			321 text Một đội ngũ tốt
+			322 text bắt đầu từ những
+			323 text kết nối đúng.
+			324 text MÙA TUYỂN THÀNH VIÊN 2026 MH Minh Hiển Ban tuyển dụng
+		10 container
+			11 text Chiến dịch  /
+			12 text Thu 2026
+			13 text Executive workspace
+		14 container main-content
+			174 container
+				175 text KHÔNG GIAN TUYỂN THÀNH VIÊN  /  02 / APPLICATIONS
+			176 heading Duyệt hồ sơ ứng tuyển, Value: 1, ID: page-title
+				177 text Duyệt hồ sơ ứng tuyển
+			178 text Mỗi hồ sơ là một câu chuyện. Đọc kỹ, ghi chú và chọn bước tiếp theo.
+			179 button Xuất CSV
+			180 container Thống kê toàn đợt tuyển
+				181 text Tổng hồ sơ
+				182 text 10
+				183 text Hồ sơ theo từng vị trí
+				184 text Ứng viên
+				185 text 09
+				186 text Sinh viên khác nhau
+				187 text Chờ duyệt
+				188 text 02
+				189 text Cần quyết định vòng CV
+				190 text Qua vòng CV
+				191 text 06
+				192 text Đủ điều kiện lập lịch
+			193 container Danh sách hồ sơ
+				194 heading Danh sách hồ sơ, Value: 2, ID: application-list-title
+					195 text Danh sách hồ sơ
+				196 text 10
+				197 container Lọc theo trạng thái CV
+					198 checkbox Tất cả 10, Value: 1
+					199 checkbox Chờ duyệt 2, Value: 0
+					200 checkbox Qua vòng CV 6, Value: 0
+					201 checkbox Đã loại 2, Value: 0
+				202 text Tìm ứng viên / hồ sơ
+				203 search text field (settable) Tìm ứng viên / hồ sơ, ID: application-search
+				204 text Vị trí
+				205 pop up button (collapsed, settable) Vị trí, Value: Tất cả vị trí, ID: position-filter, Secondary Actions: Expand
+					206 menu
+						207 (selected) Tất cả vị trí
+						208 Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+						209 Cộng tác viên Tổ chức sự kiện
+						210 Cộng tác viên Thiết kế
+				211 text Sắp xếp
+				212 pop up button (collapsed, settable) Sắp xếp, Value: Nộp sớm nhất, ID: application-sort, Secondary Actions: Expand
+					213 menu
+						214 Nộp mới nhất
+						215 (selected) Nộp sớm nhất
+						216 Tên ứng viên A–Z
+				217 container
+					218 text 10  hồ sơ khớp bộ lọc · Thống kê phía trên tính toàn đợt tuyển
+				219 content list
+					220 container Hồ sơ A01
+						221 text AP
+						222 heading Nguyễn Thị Hoàng Anh Phương, Value: 3
+							223 text Nguyễn Thị Hoàng Anh Phương
+						224 container
+							225 text DEMO-001 ·  A01
+						226 text Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+						227 text 10:00 2/11/26 Qua vòng CV
+						228 button (expanded) Description: Xem hồ sơ A01 của Nguyễn Thị Hoàng Anh Phương, ID: review-A01, Secondary Actions: Collapse
+					229 container Hồ sơ A02
+						230 text AP
+						231 heading Nguyễn Thị Hoàng Anh Phương, Value: 3
+							232 text Nguyễn Thị Hoàng Anh Phương
+						233 container
+							234 text DEMO-001 ·  A02
+						235 text Cộng tác viên Tổ chức sự kiện
+						236 text 10:10 2/11/26 Qua vòng CV
+						237 button (collapsed) Description: Xem hồ sơ A02 của Nguyễn Thị Hoàng Anh Phương, ID: review-A02, Secondary Actions: Expand
+					238 container Hồ sơ A03
+						239 text MK
+						240 heading Lê Minh Khôi, Value: 3
+							241 text Lê Minh Khôi
+						242 container
+							243 text DEMO-002 ·  A03
+						244 text Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+						245 text 10:20 2/11/26 Qua vòng CV
+						246 button (collapsed) Description: Xem hồ sơ A03 của Lê Minh Khôi, ID: review-A03, Secondary Actions: Expand
+					247 container Hồ sơ A04
+						248 text NM
+						249 heading Phạm Ngọc Mai, Value: 3
+							250 text Phạm Ngọc Mai
+						251 container
+							252 text DEMO-003 ·  A04
+						253 text Cộng tác viên Tổ chức sự kiện
+						254 text 10:30 2/11/26 Qua vòng CV
+						255 button (collapsed) Description: Xem hồ sơ A04 của Phạm Ngọc Mai, ID: review-A04, Secondary Actions: Expand
+					256 container Hồ sơ A05
+						257 text QB
+						258 heading Đặng Quốc Bảo, Value: 3
+							259 text Đặng Quốc Bảo
+						260 container
+							261 text DEMO-004 ·  A05
+						262 text Cộng tác viên Thiết kế
+						263 text 10:40 2/11/26 Qua vòng CV
+						264 button (collapsed) Description: Xem hồ sơ A05 của Đặng Quốc Bảo, ID: review-A05, Secondary Actions: Expand
+				265 container
+					266 text Trang  1  /  2  ·  10  hồ sơ
+				267 button (disabled) Trước
+				268 button Sau
+			269 container Nguyễn Thị Hoàng Anh Phương
+				270 container
+					271 text HỒ SƠ  A01
+				272 button Đóng chi tiết hồ sơ
+				273 text AP
+				274 heading Nguyễn Thị Hoàng Anh Phương, Value: 2, ID: application-detail-title
+					275 text Nguyễn Thị Hoàng Anh Phương
+				276 container
+					277 text DEMO-001  · Năm  1
+				278 text Qua vòng CV
+				279 definition list
+					280 container Ngành học
+						281 text Ngành học
+					282 text Công nghệ thông tin
+					283 container GPA
+						284 text GPA
+					285 container
+						286 text 3.6  / 4.0
+					287 container Email mô phỏng
+						288 text Email mô phỏng
+					289 text candidate1@example.invalid
+					290 container Vị trí ứng tuyển
+						291 text Vị trí ứng tuyển
+					292 text Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+				293 heading Lời nhắn từ ứng viên, Value: 3
+					294 text Lời nhắn từ ứng viên
+				295 text Mình muốn tham gia CLB để cùng những người bạn có chung tinh thần sáng tạo làm nên các hoạt động có ích. Trong dự án sinh viên gần đây, mình phụ trách lên ý tưởng, phân chia công việc và tổng hợp phản hồi. Mình mong được học cách lắng nghe, thử nghiệm và chịu trách nhiệm đến cùng với sản phẩm của nhóm.
+				296 heading CV đính kèm, Value: 3
+					297 text CV đính kèm
+				298 text Hồ sơ năng lực · PDF
+				299 text CV mẫu, không có dữ liệu cá nhân thật
+				300 link Description: Mở CV mẫu (mở tab mới), Value: 127.0.0.1:4173/assets/cv/sample-cv.pdf
+				301 text Ghi chú nội bộ
+				302 text Chỉ phục vụ Ban tuyển dụng; không đưa vào CSV.
+				303 text entry area (settable) Ghi chú nội bộ, Value: Có ví dụ dự án cụ thể, phù hợp để trao đổi thêm ở vòng phỏng vấn., ID: review-note
+				304 button (disabled) Lưu ghi chú
+				305 heading Các mốc hồ sơ, Value: 3
+					306 text Các mốc hồ sơ
+				307 content list
+					308 container
+						309 text Đã nộp hồ sơ 10:00 2/11/26
+					310 container
+						311 text Đã ghi nhận quyết định CV 10:00 4/11/26
+				312 button Loại hồ sơ
+				313 button Qua vòng CV
+				314 text Qua vòng CV là kết quả sàng lọc, chưa phải kết quả trúng tuyển.
+			315 text BƯỚC TIẾP THEO
+			316 text 6 hồ sơ sẵn sàng cho cuộc hẹn tiếp theo.
+			317 link Description: Lập lịch phỏng vấn, Value: 127.0.0.1:4173/#/scheduling
+			159 container Dữ liệu mô phỏng
+				160 heading Dữ liệu mô phỏng, Value: 2, ID: demo-title
+					161 text Dữ liệu mô phỏng
+				318 container
+					319 text Dữ liệu mô phỏng · Thời điểm  09:00 8/11/26  (UTC+07)
+				163 button (collapsed) Đổi tình huống kiểm tra, Secondary Actions: Expand
+					164 text Đổi tình huống kiểm tra
+		165 container
+			166 text ClubFlow  · Cùng nhau, làm nên điều đáng nhớ. PA#2 · 24127037 & 24127191
+
+The focused UI element is 274 heading Nguyễn Thị Hoàng Anh Phương, Value: 2, ID: application-detail-title

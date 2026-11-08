@@ -30,5 +30,11 @@ storage write failure does not report successful durable saving. Simulated DOM
 semantic checks require one h1, sequential headings, landmarks and associated
 labels on all controls in each route.
 
-Final browser status for every case: **pending**. Do not turn these automated
-results into a claim that native browser interaction or responsive QA passed.
+Final complete browser status for every case: **pending**. The later
+screenshot-only continuation explicitly restored three presets, sorted Review
+oldest first, opened A01, and expanded Scheduling availability to create the
+nine required images. These setup actions and the displayed counts/warnings
+are recorded in responsive-checks.md and browser-evidence/; they are not a full
+execution of TC-01–TC-14. Native behavior and remaining acceptance cases were
+not signed off. Do not turn automated results or screenshots into a broader
+claim that native browser interaction or all responsive QA passed.

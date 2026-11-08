@@ -1,0 +1,94 @@
+{
+  "checkboxTargets": [
+    {
+      "boxHeight": 20,
+      "label": "Phòng A · Nhà sinh hoạt",
+      "labelHeight": 44,
+      "labelWidth": 278.3999938964844
+    },
+    {
+      "boxHeight": 20,
+      "label": "Phòng B · Không gian chung",
+      "labelHeight": 44,
+      "labelWidth": 278.3999938964844
+    },
+    {
+      "boxHeight": 20,
+      "label": "Phòng C · Studio",
+      "labelHeight": 44,
+      "labelWidth": 278.3999938964844
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Nội dung và Truyền thông Đa phương tiện",
+      "labelHeight": 88,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Tổ chức sự kiện",
+      "labelHeight": 64,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Thiết kế",
+      "labelHeight": 44,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Nội dung và Truyền thông Đa phương tiện",
+      "labelHeight": 88,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Tổ chức sự kiện",
+      "labelHeight": 64,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Thiết kế",
+      "labelHeight": 44,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Nội dung và Truyền thông Đa phương tiện",
+      "labelHeight": 88,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Tổ chức sự kiện",
+      "labelHeight": 64,
+      "labelWidth": 244.8000030517578
+    },
+    {
+      "boxHeight": 20,
+      "label": "Cộng tác viên Thiết kế",
+      "labelHeight": 44,
+      "labelWidth": 244.8000030517578
+    }
+  ],
+  "scrollers": [
+    {
+      "class": "table-scroll",
+      "clientWidth": 326,
+      "rect": {
+        "bottom": 6001.5,
+        "height": 1278,
+        "left": 16.80000114440918,
+        "right": 343.19999504089355,
+        "top": 4723.5,
+        "width": 326.3999938964844,
+        "x": 16.80000114440918,
+        "y": 4723.5
+      },
+      "scrollWidth": 960,
+      "tag": "DIV"
+    }
+  ]
+}

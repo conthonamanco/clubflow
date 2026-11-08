@@ -1,13 +1,17 @@
 """Create and verify a local review archive, without claiming final submission."""
 from pathlib import Path
 from datetime import datetime, timezone
-import hashlib, json, subprocess, zipfile, threading
+import hashlib, json, subprocess, zipfile, threading, runpy
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
 from urllib.parse import quote
 
 root = Path(__file__).resolve().parents[1]
+evidence_audit = runpy.run_path(str(root / 'scripts/audit-evidence.py'))['audit']()
+assert evidence_audit['integrityPassed'], evidence_audit['integrityErrors']
+recorded_audit = json.loads((root / 'checks/evidence-audit.json').read_text(encoding='utf-8'))
+assert {k: v for k, v in recorded_audit.items() if k != 'auditedAtUtc'} == {k: v for k, v in evidence_audit.items() if k != 'auditedAtUtc'}, 'Rerun scripts/audit-evidence.py to refresh its report'
 output = root / 'submission'
 output.mkdir(exist_ok=True)
 archive = output / 'ClubFlow-review.zip'
@@ -63,6 +67,7 @@ finally:
     server.server_close()
     thread.join()
 expected = [f'{page}-{width}.png' for page in ['index','review','scheduling'] for width in [360,768,1280]]
-report = {'artifact': str(archive), 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'bytes': archive.stat().st_size, 'fileCount': len(included), 'byteComparison': 'pass', 'zipCrc': 'pass', 'extractedGitFsck': 'pass', 'extractedHttpAssets': {'status': 'pass', 'files': http_files, 'method': 'Local static HTTP response/byte comparison, not browser execution'}, 'gitLog': git.stdout.splitlines(), 'extractedDirectory': str(checkout), 'missingScreenshots': [name for name in expected if not (checkout / 'screenshots' / name).exists()], 'finalScoredSubmission': False, 'classroomSubmitted': False}
+assert all((checkout / 'screenshots' / name).is_file() for name in expected), 'Missing screenshot'
+report = {'artifact': str(archive), 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'bytes': archive.stat().st_size, 'fileCount': len(included), 'byteComparison': 'pass', 'zipCrc': 'pass', 'extractedGitFsck': 'pass', 'extractedHttpAssets': {'status': 'pass', 'files': http_files, 'method': 'Local static HTTP response/byte comparison, not browser execution'}, 'gitLog': git.stdout.splitlines(), 'extractedDirectory': str(checkout), 'missingScreenshots': [name for name in expected if not (checkout / 'screenshots' / name).exists()], 'screenshotIntegrityPassed': evidence_audit['integrityPassed'], 'observedResponsiveFailures': evidence_audit['observedResponsiveFailures'], 'pendingQa': evidence_audit['pending'], 'finalScoredSubmission': False, 'classroomSubmitted': False}
 (output / 'package-review.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(report, ensure_ascii=True, indent=2))

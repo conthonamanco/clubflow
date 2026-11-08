@@ -19,6 +19,20 @@
   },
   "htmlCaptureMethod": "React SSR, not browser DOM",
   "browserResponsiveVerified": false,
-  "screenshotsCaptured": false,
+  "screenshotsCaptured": true,
+  "screenshotEvidence": {
+    "sourceHeadAtCapture": "6830a8965a45275f460f253dba47cb2a57c4deb1",
+    "applicationSourceUnchanged": true,
+    "captureDate": "2026-11-08",
+    "count": 9,
+    "fullPage": true,
+    "widthDefinition": "document.documentElement.clientWidth",
+    "clientWidths": [360, 768, 1280],
+    "innerWidthsIncludingScrollbar": [375, 783, 1295],
+    "metrics": "checks/browser-evidence/capture-metrics.json",
+    "integrity": "checks/browser-evidence/capture-integrity.json",
+    "responsiveResult": "Partial; Scheduling 360 fails page horizontal overflow (scrollWidth 398)",
+    "scope": "Screenshot/geometry/provenance evidence only; remaining QA and full plan not completed"
+  },
   "classroomSubmitted": false
 }

@@ -1,5 +1,20 @@
 # Continue ClubFlow browser QA in the connected desktop chat
 
+> Current continuation: the user has resumed the full plan and reports further
+> results/fixes whose location is still needed. The screenshot-only limit below
+> describes an earlier pass. checks/evidence-audit.json verifies the supplied
+> nine captures against unchanged runtime source/dist; it does not resolve
+> Scheduling 360 or replace pending Browser QA. The current IDE Browser host
+> is unavailable. Do not discard additional genuine evidence when provided.
+
+> Screenshot-only continuation update, 8 November 2026: the user explicitly
+> limited the current pass to images and evidence. Nine actual full-page PNGs
+> plus JPEG originals, AX snapshots and geometry/build hashes are now saved.
+> See checks/responsive-checks.md. Scheduling 360 has unresolved page overflow
+> (scrollWidth 398 at clientWidth 360). The remaining sections below describe
+> the original broader backlog; they were not all executed. No source fix,
+> score, commit, final packaging or Classroom submission was performed.
+
 ## Task and workspace
 
 Work in **D:/PA2**. Continue the approved plan.md and checks/execution-status.md.

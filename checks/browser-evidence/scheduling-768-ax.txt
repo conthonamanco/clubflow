@@ -1,0 +1,385 @@
+Browser tab: 1, Title: "Lịch phỏng vấn · ClubFlow", URL: "http://127.0.0.1:4173/#/scheduling".
+1 AXWebArea Lịch phỏng vấn · ClubFlow, URL: 127.0.0.1:4173/#/scheduling
+	2 container root
+		3 link Description: Đến nội dung chính, Value: 127.0.0.1:4173/#main-content
+		4 container
+			5 link Description: ClubFlow · Trang đợt tuyển, Value: 127.0.0.1:4173/#/
+			6 container Quy trình tuyển thành viên
+				7 link Description: Đợt tuyển, Value: 127.0.0.1:4173/#/
+				8 link Description: Duyệt hồ sơ, Value: 127.0.0.1:4173/#/review
+				9 link Description: Lịch phỏng vấn, Value: 127.0.0.1:4173/#/scheduling
+		10 container
+			11 text Chiến dịch  /
+			12 text Thu 2026
+			13 text Executive workspace
+		14 container main-content
+			325 container
+				326 text KHÔNG GIAN TUYỂN THÀNH VIÊN  /  03 / INTERVIEWS
+			327 heading Sắp xếp những cuộc gặp, Value: 1, ID: page-title
+				328 text Sắp xếp những cuộc gặp
+			329 text Một khung giờ phù hợp cho mỗi hồ sơ. Một lịch hẹn rõ ràng cho tất cả.
+			330 button Xuất lịch
+			331 text Bản nháp
+			332 container Thống kê lịch của toàn đợt
+				333 text Qua vòng CV
+				334 text 08
+				335 text Hồ sơ cần phỏng vấn
+				336 text Đề xuất hợp lệ
+				337 text 04
+				338 text Phân công hợp lệ trong nháp
+				339 text Xung đột
+				340 text 02
+				341 text Phân công cần điều chỉnh
+				342 text Chưa xếp
+				343 text 02
+				344 text Hồ sơ cần phân công
+			345 container Còn một chút cần xử lý
+				346 heading Còn một chút cần xử lý, Value: 2, ID: schedule-issues-title
+					347 text Còn một chút cần xử lý
+				348 content list
+					349 container
+						350 AXListMarker • 
+						351 text Còn 2 hồ sơ chưa xếp lịch.
+					352 container
+						353 AXListMarker • 
+						354 text Còn 2 phân công xung đột.
+				355 text Nháp được phép lưu khi còn lỗi; xác nhận chỉ thực hiện khi tất cả điều kiện đều đạt.
+			356 container Thiết kế lịch hẹn
+				357 text 01
+				358 heading Thiết kế lịch hẹn, Value: 2, ID: schedule-config-title
+					359 text Thiết kế lịch hẹn
+				360 text Khung giờ chung, phòng và người đồng hành cùng ứng viên.
+				361 button Tạo lại lịch
+				362 container Cấu hình lịch phỏng vấn
+					363 text Cấu hình lịch phỏng vấn
+					364 text Bắt đầu khung phỏng vấn
+					365 date field (settable) Bắt đầu khung phỏng vấn, Value: 2026-11-10T09:00, ID: schedule-start
+						366 container
+							367 stepper
+							368 stepper
+							369 stepper
+							370 stepper
+							371 stepper
+							372 stepper
+						373 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+					374 text Kết thúc khung phỏng vấn
+					375 date field (settable) Kết thúc khung phỏng vấn, Value: 2026-11-10T12:00, ID: schedule-end
+						376 container
+							377 stepper
+							378 stepper
+							379 stepper
+							380 stepper
+							381 stepper
+							382 stepper
+						383 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+					384 text Thời lượng mỗi buổi
+					385 pop up button (collapsed, settable) Thời lượng mỗi buổi, Value: 20 phút, ID: schedule-duration, Secondary Actions: Expand
+						386 menu
+							387 15 phút
+							388 (selected) 20 phút
+							389 30 phút
+					390 container Phòng phỏng vấn
+						391 text Phòng phỏng vấn
+						392 checkbox (settable, integer) Description: Phòng A · Nhà sinh hoạt, Value: 1
+						393 checkbox (settable, integer) Description: Phòng B · Không gian chung, Value: 1
+						394 checkbox (settable, integer) Description: Phòng C · Studio, Value: 1
+					587 container
+						588 button (expanded) Người phỏng vấn & thời gian rảnh (3 người), Secondary Actions: Collapse
+							589 text Người phỏng vấn & thời gian rảnh
+							590 text (
+							591 text 3
+							592 text  người)
+						593 container MT Ngô Minh Tuấn
+							594 heading MT Ngô Minh Tuấn, Value: 3, ID: interviewer-I1
+								595 text MT Ngô Minh Tuấn
+							596 container Phụ trách vị trí
+								597 text Phụ trách vị trí
+								598 checkbox (settable, integer) Description: Cộng tác viên Nội dung và Truyền thông Đa phương tiện, Value: 1
+								599 checkbox (settable, integer) Description: Cộng tác viên Tổ chức sự kiện, Value: 0
+								600 checkbox (settable, integer) Description: Cộng tác viên Thiết kế, Value: 0
+							601 heading Khung giờ rảnh, Value: 4
+								602 text Khung giờ rảnh
+							603 text Từ · khung 1
+							604 date field (settable) Từ · khung 1, Value: 2026-11-10T09:00
+								605 container
+									606 stepper
+									607 stepper
+									608 stepper
+									609 stepper
+									610 stepper
+									611 stepper
+								612 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+							613 text Đến · khung 1
+							614 date field (settable) Đến · khung 1, Value: 2026-11-10T12:00
+								615 container
+									616 stepper
+									617 stepper
+									618 stepper
+									619 stepper
+									620 stepper
+									621 stepper
+								622 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+							623 button Xóa khung 1 của Ngô Minh Tuấn
+							624 button Thêm giờ rảnh
+						625 container TH Trần Thu Hà
+							626 heading TH Trần Thu Hà, Value: 3, ID: interviewer-I2
+								627 text TH Trần Thu Hà
+							628 container Phụ trách vị trí
+								629 text Phụ trách vị trí
+								630 checkbox (settable, integer) Description: Cộng tác viên Nội dung và Truyền thông Đa phương tiện, Value: 0
+								631 checkbox (settable, integer) Description: Cộng tác viên Tổ chức sự kiện, Value: 1
+								632 checkbox (settable, integer) Description: Cộng tác viên Thiết kế, Value: 0
+							633 heading Khung giờ rảnh, Value: 4
+								634 text Khung giờ rảnh
+							635 text Từ · khung 1
+							636 date field (settable) Từ · khung 1, Value: 2026-11-10T09:00
+								637 container
+									638 stepper
+									639 stepper
+									640 stepper
+									641 stepper
+									642 stepper
+									643 stepper
+								644 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+							645 text Đến · khung 1
+							646 date field (settable) Đến · khung 1, Value: 2026-11-10T12:00
+								647 container
+									648 stepper
+									649 stepper
+									650 stepper
+									651 stepper
+									652 stepper
+									653 stepper
+								654 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+							655 button Xóa khung 1 của Trần Thu Hà
+							656 button Thêm giờ rảnh
+						657 container GH Lý Gia Hân
+							658 heading GH Lý Gia Hân, Value: 3, ID: interviewer-I3
+								659 text GH Lý Gia Hân
+							660 container Phụ trách vị trí
+								661 text Phụ trách vị trí
+								662 checkbox (settable, integer) Description: Cộng tác viên Nội dung và Truyền thông Đa phương tiện, Value: 0
+								663 checkbox (settable, integer) Description: Cộng tác viên Tổ chức sự kiện, Value: 0
+								664 checkbox (settable, integer) Description: Cộng tác viên Thiết kế, Value: 1
+							665 heading Khung giờ rảnh, Value: 4
+								666 text Khung giờ rảnh
+							667 text Từ · khung 1
+							668 date field (settable) Từ · khung 1, Value: 2026-11-10T09:00
+								669 container
+									670 stepper
+									671 stepper
+									672 stepper
+									673 stepper
+									674 stepper
+									675 stepper
+								676 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+							677 text Đến · khung 1
+							678 date field (settable) Đến · khung 1, Value: 2026-11-10T12:00
+								679 container
+									680 stepper
+									681 stepper
+									682 stepper
+									683 stepper
+									684 stepper
+									685 stepper
+								686 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+							687 button Xóa khung 1 của Lý Gia Hân
+							688 button Thêm giờ rảnh
+			400 container Lịch phỏng vấn dự kiến
+				401 text 02
+				402 heading Lịch phỏng vấn dự kiến, Value: 2, ID: schedule-list-title
+					403 text Lịch phỏng vấn  dự kiến
+				404 container
+					405 text Bản đã lưu  · 10/11/2026  · 20  phút / buổi
+				406 button (disabled) Lưu thay đổi
+				407 text Tìm hồ sơ / người phỏng vấn
+				408 search text field (settable) Tìm hồ sơ / người phỏng vấn, ID: schedule-search
+				409 text Trạng thái lịch
+				410 pop up button (collapsed, settable) Trạng thái lịch, Value: Tất cả trạng thái, ID: schedule-status, Secondary Actions: Expand
+					411 menu
+						412 (selected) Tất cả trạng thái
+						413 Đề xuất
+						414 Xung đột
+						415 Chưa xếp
+				416 text Trên màn hình nhỏ, vuốt ngang trong bảng để xem đầy đủ lịch.
+				417 container Bảng lịch phỏng vấn, có thể cuộn ngang
+					418 table Lịch cho các hồ sơ qua vòng CV của đợt tuyển hiện tại
+						419 text Lịch cho các hồ sơ qua vòng CV của đợt tuyển hiện tại
+						420 row
+							421 cell
+								422 text Ứng viên & vị trí
+							423 cell
+								424 text Khung giờ
+							425 cell
+								426 text Người phỏng vấn
+							427 cell
+								428 text Phòng
+							429 cell
+								430 text Trạng thái
+							431 cell
+								432 text Thao tác
+						433 row
+							434 cell
+								435 text AP
+								436 text Nguyễn Thị Hoàng Anh Phương
+								437 text A01  ·  Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+							438 cell
+								439 container
+									440 text 09:00  – 09:20
+								441 text 10/11/2026
+							442 cell
+								443 text Ngô Minh Tuấn
+							444 cell
+								445 text Phòng A · Nhà sinh hoạt
+							446 cell
+								447 text Xung đột
+								448 content list
+									449 container
+										450 AXListMarker • 
+										451 text Trùng ứng viên với hồ sơ A02.
+							452 cell
+								453 button Chỉnh lịch hồ sơ A01
+						454 row
+							455 cell
+								456 text AP
+								457 text Nguyễn Thị Hoàng Anh Phương
+								458 text A02  ·  Cộng tác viên Tổ chức sự kiện
+							459 cell
+								460 container
+									461 text 09:00  – 09:20
+								462 text 10/11/2026
+							463 cell
+								464 text Trần Thu Hà
+							465 cell
+								466 text Phòng B · Không gian chung
+							467 cell
+								468 text Xung đột
+								469 content list
+									470 container
+										471 AXListMarker • 
+										472 text Trùng ứng viên với hồ sơ A01.
+							473 cell
+								474 button Chỉnh lịch hồ sơ A02
+						475 row
+							476 cell
+								477 text MK
+								478 text Lê Minh Khôi
+								479 text A03  ·  Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+							480 cell
+								481 container
+									482 text 09:40  – 10:00
+								483 text 10/11/2026
+							484 cell
+								485 text Ngô Minh Tuấn
+							486 cell
+								487 text Phòng A · Nhà sinh hoạt
+							488 cell
+								489 text Đề xuất
+							490 cell
+								491 button Chỉnh lịch hồ sơ A03
+						492 row
+							493 cell
+								494 text NM
+								495 text Phạm Ngọc Mai
+								496 text A04  ·  Cộng tác viên Tổ chức sự kiện
+							497 cell
+								498 container
+									499 text 10:00  – 10:20
+								500 text 10/11/2026
+							501 cell
+								502 text Trần Thu Hà
+							503 cell
+								504 text Phòng A · Nhà sinh hoạt
+							505 cell
+								506 text Đề xuất
+							507 cell
+								508 button Chỉnh lịch hồ sơ A04
+						509 row
+							510 cell
+								511 text QB
+								512 text Đặng Quốc Bảo
+								513 text A05  ·  Cộng tác viên Thiết kế
+							514 cell
+								515 container
+									516 text 10:20  – 10:40
+								517 text 10/11/2026
+							518 cell
+								519 text Lý Gia Hân
+							520 cell
+								521 text Phòng A · Nhà sinh hoạt
+							522 cell
+								523 text Đề xuất
+							524 cell
+								525 button Chỉnh lịch hồ sơ A05
+						526 row
+							527 cell
+								528 text HL
+								529 text Vũ Hà Linh
+								530 text A06  ·  Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+							531 cell
+								532 container
+									533 text 10:40  – 11:00
+								534 text 10/11/2026
+							535 cell
+								536 text Ngô Minh Tuấn
+							537 cell
+								538 text Phòng A · Nhà sinh hoạt
+							539 cell
+								540 text Đề xuất
+							541 cell
+								542 button Chỉnh lịch hồ sơ A06
+						543 row
+							544 cell
+								545 text ĐA
+								546 text Trương Đức Anh
+								547 text A07  ·  Cộng tác viên Tổ chức sự kiện
+							548 cell
+								549 text Chưa phân công
+							550 cell
+								551 text Chưa phân công
+							552 cell
+								553 text Chưa chọn phòng
+							554 cell
+								555 text Chưa xếp
+								556 content list
+									557 container
+										558 AXListMarker • 
+										559 text Không có khung giờ rảnh chung đủ thời lượng.
+							560 cell
+								561 button Chỉnh lịch hồ sơ A07
+						562 row
+							563 cell
+								564 text TT
+								565 text Bùi Thanh Trúc
+								566 text A08  ·  Cộng tác viên Thiết kế
+							567 cell
+								568 text Chưa phân công
+							569 cell
+								570 text Chưa phân công
+							571 cell
+								572 text Chưa chọn phòng
+							573 cell
+								574 text Chưa xếp
+								575 content list
+									576 container
+										577 AXListMarker • 
+										578 text Không có khung giờ rảnh chung đủ thời lượng.
+							579 cell
+								580 button Chỉnh lịch hồ sơ A08
+				581 container
+					582 text 8  /  8  hồ sơ · Số liệu thống kê tính toàn bộ lịch
+				583 text 4  đề xuất 2  xung đột 2  chưa xếp
+			584 text KHI MỌI THỨ ĐÃ SẴN SÀNG
+			585 text Kiểm tra lần cuối, rồi xác nhận những cuộc hẹn.
+			586 button Duyệt & xác nhận lịch
+			159 container Dữ liệu mô phỏng
+				160 heading Dữ liệu mô phỏng, Value: 2, ID: demo-title
+					161 text Dữ liệu mô phỏng
+				689 container
+					690 text Dữ liệu mô phỏng · Thời điểm  09:00 8/11/26  (UTC+07)
+				163 button (collapsed) Đổi tình huống kiểm tra, Secondary Actions: Expand
+					164 text Đổi tình huống kiểm tra
+		165 container
+			166 text ClubFlow  · Cùng nhau, làm nên điều đáng nhớ. PA#2 · 24127037 & 24127191
+
+The focused UI element is 588 button (expanded) Người phỏng vấn & thời gian rảnh (3 người), Secondary Actions: Collapse

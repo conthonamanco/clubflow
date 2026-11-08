@@ -1,0 +1,169 @@
+Browser tab: 1, Title: "Thiết lập đợt tuyển · ClubFlow", URL: "http://127.0.0.1:4173/#/".
+1 AXWebArea Thiết lập đợt tuyển · ClubFlow, URL: 127.0.0.1:4173/#/
+	2 container root
+		3 link Description: Đến nội dung chính, Value: 127.0.0.1:4173/#main-content
+		4 container
+			5 link Description: ClubFlow · Trang đợt tuyển, Value: 127.0.0.1:4173/#/
+			6 container Quy trình tuyển thành viên
+				7 link Description: Đợt tuyển, Value: 127.0.0.1:4173/#/
+				8 link Description: Duyệt hồ sơ, Value: 127.0.0.1:4173/#/review
+				9 link Description: Lịch phỏng vấn, Value: 127.0.0.1:4173/#/scheduling
+		10 container
+			11 text Chiến dịch  /
+			12 text Thu 2026
+			13 text Executive workspace
+		14 container main-content
+			15 container
+				16 text KHÔNG GIAN TUYỂN THÀNH VIÊN  /  01 / CAMPAIGN
+			17 heading Thiết lập đợt tuyển, Value: 1, ID: page-title
+				18 text Thiết lập đợt tuyển
+			19 text Tạo một lời mời rõ ràng. Tìm những người đồng đội phù hợp.
+			20 button Xem trước
+			21 text Bản nháp
+			22 container Thông tin đợt tuyển
+				23 text Thông tin đợt tuyển
+				24 container Câu chuyện của đợt tuyển
+					25 text 01
+					26 heading Câu chuyện của đợt tuyển, Value: 2, ID: campaign-overview
+						27 text Câu chuyện của đợt tuyển
+					28 text Thông tin sẽ xuất hiện trong lời mời ứng tuyển.
+					29 text Tên đợt tuyển *
+					30 text field (settable) Tên đợt tuyển *, Value: Tìm đồng đội, tạo dấu ấn., ID: name
+					31 text CLB tổ chức *
+					32 text field (settable) CLB tổ chức *, Value: CLB Sáng tạo & Kết nối, ID: clubName
+					33 text Mô tả đợt tuyển *
+					34 text entry area (settable) Mô tả đợt tuyển *, ID: description, Value: Một mùa tuyển mới, nhiều câu chuyện mới. Cùng chúng mình biến ý tưởng thành những hoạt động đáng nhớ cho cộng đồng sinh viên.
+					35 text Mở đơn *
+					36 date field (settable) Mở đơn *, Value: 2026-11-01T08:00, ID: opensAt
+						37 container
+							38 stepper
+							39 stepper
+							40 stepper
+							41 stepper
+							42 stepper
+							43 stepper
+						44 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+					45 text Đóng đơn *
+					46 date field (settable) Đóng đơn *, Value: 2026-11-07T22:00, ID: closesAt
+						47 container
+							48 stepper
+							49 stepper
+							50 stepper
+							51 stepper
+							52 stepper
+							53 stepper
+						54 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+					55 text Hướng dẫn nộp hồ sơ *
+					56 text entry area (settable) Hướng dẫn nộp hồ sơ *, ID: instructions, Value: Gửi CV định dạng PDF (tối đa 5 MB), chia sẻ nguyện vọng trong 300 từ và chọn khung phỏng vấn phù hợp. Mỗi vị trí cần một hồ sơ riêng.
+				57 container Bạn đang tìm ai?
+					58 text 02
+					59 heading Bạn đang tìm ai?, Value: 2, ID: positions-title
+						60 text Bạn đang tìm ai?
+					61 text Ban chuyên môn, vị trí và những kỳ vọng ban đầu.
+					62 button Thêm vị trí
+					63 container
+						64 text 01
+						65 heading Cộng tác viên Nội dung và Truyền thông Đa phương tiện, Value: 3
+							66 text Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+						67 button Xóa vị trí Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+						68 text Ban chuyên môn *
+						69 text field (settable) Ban chuyên môn *, Value: Nội dung & Truyền thông, ID: P1-departmentName
+						70 text Chỉ tiêu dự kiến *
+						71 stepper (settable, integer) Chỉ tiêu dự kiến *, Value: 4, ID: P1-quota
+						72 text Tên vị trí *
+						73 text field (settable) Tên vị trí *, Value: Cộng tác viên Nội dung và Truyền thông Đa phương tiện, ID: P1-title
+						74 text Mô tả công việc *
+						75 text entry area (settable) Mô tả công việc *, Value: Lên ý tưởng, viết nội dung và kể những câu chuyện của CLB trên các kênh truyền thông., ID: P1-description
+						76 text Yêu cầu & kỹ năng *
+						77 text entry area (settable) Yêu cầu & kỹ năng *, Value: Yêu thích viết lách, có tinh thần chủ động và sẵn sàng học hỏi., ID: P1-requirements
+					78 container
+						79 text 02
+						80 heading Cộng tác viên Tổ chức sự kiện, Value: 3
+							81 text Cộng tác viên Tổ chức sự kiện
+						82 button Xóa vị trí Cộng tác viên Tổ chức sự kiện
+						83 text Ban chuyên môn *
+						84 text field (settable) Ban chuyên môn *, Value: Tổ chức sự kiện, ID: P2-departmentName
+						85 text Chỉ tiêu dự kiến *
+						86 stepper (settable, integer) Chỉ tiêu dự kiến *, Value: 5, ID: P2-quota
+						87 text Tên vị trí *
+						88 text field (settable) Tên vị trí *, Value: Cộng tác viên Tổ chức sự kiện, ID: P2-title
+						89 text Mô tả công việc *
+						90 text entry area (settable) Mô tả công việc *, Value: Chuẩn bị hậu cần, xây dựng kịch bản và phối hợp vận hành các hoạt động sinh viên., ID: P2-description
+						91 text Yêu cầu & kỹ năng *
+						92 text entry area (settable) Yêu cầu & kỹ năng *, Value: Giao tiếp rõ ràng, biết làm việc nhóm và quản lý thời gian., ID: P2-requirements
+					93 container
+						94 text 03
+						95 heading Cộng tác viên Thiết kế, Value: 3
+							96 text Cộng tác viên Thiết kế
+						97 button Xóa vị trí Cộng tác viên Thiết kế
+						98 text Ban chuyên môn *
+						99 text field (settable) Ban chuyên môn *, Value: Thiết kế & Hình ảnh, ID: P3-departmentName
+						100 text Chỉ tiêu dự kiến *
+						101 stepper (settable, integer) Chỉ tiêu dự kiến *, Value: 3, ID: P3-quota
+						102 text Tên vị trí *
+						103 text field (settable) Tên vị trí *, Value: Cộng tác viên Thiết kế, ID: P3-title
+						104 text Mô tả công việc *
+						105 text entry area (settable) Mô tả công việc *, Value: Thiết kế ấn phẩm, xây dựng hình ảnh và ghi lại những khoảnh khắc của cộng đồng., ID: P3-description
+						106 text Yêu cầu & kỹ năng *
+						107 text entry area (settable) Yêu cầu & kỹ năng *, Value: Có sản phẩm cá nhân, hiểu bố cục và yêu thích thử nghiệm., ID: P3-requirements
+				108 container Hẹn gặp những đồng đội mới
+					109 text 03
+					110 heading Hẹn gặp những đồng đội mới, Value: 2, ID: interview-window-title
+						111 text Hẹn gặp những đồng đội mới
+					112 text Chuẩn bị khung giờ để ứng viên chọn thời gian rảnh.
+					113 text Bắt đầu phỏng vấn *
+					114 date field (settable) Bắt đầu phỏng vấn *, Value: 2026-11-10T09:00, ID: interviewStartAt
+						115 container
+							116 stepper
+							117 stepper
+							118 stepper
+							119 stepper
+							120 stepper
+							121 stepper
+						122 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+					123 text Kết thúc phỏng vấn *
+					124 date field (settable) Kết thúc phỏng vấn *, Value: 2026-11-10T12:00, ID: interviewEndAt
+						125 container
+							126 stepper
+							127 stepper
+							128 stepper
+							129 stepper
+							130 stepper
+							131 stepper
+						132 pop up button Hiển thị bộ chọn ngày và giờ địa phương Hiển thị bộ chọn ngày và giờ địa phương
+					133 text Thời lượng mỗi buổi
+					134 pop up button (collapsed, settable) Thời lượng mỗi buổi, Value: 20 phút, ID: durationMinutes, Secondary Actions: Expand
+						135 menu
+							136 15 phút
+							137 (selected) 20 phút
+							138 30 phút
+				139 container
+					140 text MÙA TUYỂN 2026
+					141 container
+						142 text Chỗ cho
+						143 text những ý tưởng mới.
+					144 heading Nhìn lại một chút, Value: 2
+						145 text Nhìn lại một chút
+					146 definition list
+						147 container Vị trí tuyển
+							148 text Vị trí tuyển
+						149 text 03
+						150 container Đồng đội dự kiến
+							151 text Đồng đội dự kiến
+						152 text 12
+					153 text Chỉ tiêu để lập kế hoạch. Hồ sơ vẫn được nhận theo thời hạn công bố. ✓ Cấu hình đã đồng bộ
+					154 button Lưu bản nháp
+					155 button Công bố đợt tuyển
+			156 text BƯỚC TIẾP THEO
+			157 text Gặp gỡ những ứng viên đầu tiên.
+			158 link Description: Duyệt hồ sơ, Value: 127.0.0.1:4173/#/review
+			159 container Dữ liệu mô phỏng
+				160 heading Dữ liệu mô phỏng, Value: 2, ID: demo-title
+					161 text Dữ liệu mô phỏng
+				162 text Dữ liệu mô phỏng · Thời điểm  09:00 31/10/26  (UTC+07)
+				163 button (collapsed) Đổi tình huống kiểm tra, Secondary Actions: Expand
+					164 text Đổi tình huống kiểm tra
+		165 container
+			166 text ClubFlow  · Cùng nhau, làm nên điều đáng nhớ. PA#2 · 24127037 & 24127191
+
+The focused UI element is 17 heading Thiết lập đợt tuyển, Value: 1, ID: page-title
