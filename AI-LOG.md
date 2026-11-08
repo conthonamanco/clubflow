@@ -34,3 +34,10 @@ Asked for: Implement the application list/details, per-application decisions, no
 Kept: In-flow details instead of an overlay, explicit global statistics and working local PDF links.
 Changed: Shared filtering/export functions make CSV include the full filtered list instead of only the current five-row page. Unsaved notes block switching profiles until saved/discarded.
 Rejected: Exporting internal notes or CV file paths. Added a domain test for accent-insensitive search, combined filters, sorting and filtered export; browser focus/layout checks are pending.
+
+## 2026-11-08 — Interview Scheduling and integration
+Tool: Codex.
+Asked for: Implement scheduling configuration, first-fit generation, manual edits, export and persisted confirmation locks.
+Kept: One common duration, existing rooms, separate interviewer assignments and real conflict reasons from shared functions.
+Changed: Editing uses a working copy; generating/replacing a draft does not persist until Save Changes. Confirmation requires a saved draft and reruns all checks in the domain action.
+Rejected: Treating confirmation as recruitment acceptance, allowing edits after Confirmed, or hiding the mobile table overflow across the whole page. The table gets its own labeled, keyboard-focusable scrolling region.
