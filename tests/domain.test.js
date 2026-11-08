@@ -5,6 +5,7 @@ import { analyzeSchedule, assignmentReasons, generateSchedule, overlap } from '.
 import { validateCampaign } from '../src/domain/campaignValidation.js';
 import { confirmSchedule, confirmationIssues, saveCampaign, saveDecision, saveNote, saveSchedule, validateSnapshot } from '../src/domain/model.js';
 import { csvText } from '../src/domain/utils.js';
+import { applicationCsvRows, filteredApplications } from '../src/domain/review.js';
 
 test('all six presets are coherent; default is 10 applications, 9 people, 6 eligible', () => {
   for (const [id] of PRESETS) assert.equal(validateSnapshot(createDemo(id)), true, id);
@@ -134,4 +135,16 @@ test('referential integrity, immutable snapshots and safe CSV', () => {
   assert.equal(validateSnapshot({ schemaVersion: 999 }), false);
   assert.match(csvText([['=SUM(A1)', 'name,"quoted"']]), /'=SUM/);
   assert.match(csvText([['x', '"quoted"']]), /""quoted""/);
+});
+test('TC-05: normalized search, combined filters, sorting and complete filtered CSV', () => {
+  const s = createDemo();
+  assert.equal(filteredApplications(s, { query: 'hoang anh phuong' }).length, 2);
+  assert.equal(filteredApplications(s, { query: 'A01', position: 'P1', status: 'Shortlisted' }).length, 1);
+  assert.equal(filteredApplications(s, { query: 'does not exist' }).length, 0);
+  const all = filteredApplications(s, { sort: 'oldest' });
+  assert.equal(applicationCsvRows(s, all).length, 11);
+  const exported = csvText(applicationCsvRows(s, all));
+  assert.ok(!exported.includes(s.applications[0].internalNote));
+  assert.ok(!exported.includes(s.applications[0].cvPath));
+  assert.equal(all[0].id, 'A01');
 });

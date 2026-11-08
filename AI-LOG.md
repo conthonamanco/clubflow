@@ -27,3 +27,10 @@ Asked for: Build the campaign configuration, dynamic positions, draft saving, pr
 Kept: Plain CSS tokens, visible labels, native form controls and real links to Review.
 Changed: Published campaigns use Save Changes and show their actual status; the initial preset already contains received applications, while the Draft preset stays empty after publication.
 Rejected: Automatically adding sample applications on Publish. The existing 14 domain tests pass; full visual and rendered-HTML verification follows integration.
+
+## 2026-11-08 — Application Review
+Tool: Codex.
+Asked for: Implement the application list/details, per-application decisions, notes, search, filters, pagination and CSV.
+Kept: In-flow details instead of an overlay, explicit global statistics and working local PDF links.
+Changed: Shared filtering/export functions make CSV include the full filtered list instead of only the current five-row page. Unsaved notes block switching profiles until saved/discarded.
+Rejected: Exporting internal notes or CV file paths. Added a domain test for accent-insensitive search, combined filters, sorting and filtered export; browser focus/layout checks are pending.
