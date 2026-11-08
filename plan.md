@@ -48,6 +48,8 @@ Các phần dưới giữ phạm vi và lịch dự kiến đã chốt. Tiến �
 
 Chi tiết và giới hạn kiểm chứng được ghi trong `checks/execution-status.md`. Các kiểm tra jsdom dùng DOM giả lập; không thay ảnh responsive, thao tác bàn phím native hay trình duyệt tắt mạng. Việc gửi HTML ra W3C công khai bị xét duyệt tự động từ chối; đã dùng Nu chính thức chạy cục bộ, không tải nội dung dự án lên dịch vụ ngoài.
 
+**Cập nhật kết nối:** Người dùng đã mở trang và chụp được `clubflow-screenshot.png` trong chat desktop. Ảnh hiện có kích thước raster 747 × 727 px, chưa có số đo viewport hay xác nhận full-page nên chưa tính vào chín ảnh nghiệm thu. Phiên IDE hiện tại vẫn không tìm thấy Browser; phần việc còn lại đã được cụ thể hóa trong `BROWSER-QA-HANDOFF.md` để tiếp tục ngay tại chat desktop có kết nối hoạt động.
+
 ## 2. Phương án kỹ thuật và phạm vi
 
 ### 2.1. Phương án đề xuất

@@ -20,6 +20,19 @@ The browser runtime reported no connected browser. The user received official
 desktop/extension connection instructions. No browser automation fallback or
 synthetic responsive screenshots was used.
 
+### Continuation update
+
+The user now reports successful page opening and screenshot capture in a desktop
+chat. A supporting clubflow-screenshot.png is present at the workspace root
+(747 × 727 raster pixels). Its CSS viewport, DPR and full-page status were not
+measured, so it has not been counted as one of the required nine images.
+
+The current IDE runtime was retried and still reports no available browser;
+its browser discovery list is empty. Continue the remaining browser tasks in
+the desktop chat that actually captured the image, using
+**BROWSER-QA-HANDOFF.md**. No further permission-setting changes are claimed
+as necessary and no existing browser checks have been falsely marked passed.
+
 1. Open each route directly with clean/persisted data in an actual browser.
 2. Run behavioral cases against the served production build, including native
    dialog focus/Escape, keyboard order, downloads, storage/reload and navigation.
