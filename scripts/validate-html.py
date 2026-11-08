@@ -28,7 +28,7 @@ for entry in inputs:
         lines = [f'Nu HTML Checker result: {page}', f'Local checker version: {version}', 'No HTML was uploaded.', f'Source: {source.relative_to(root).as_posix()}', f'Capture method: {capture_method}', f'SHA-256: {hashlib.sha256(source.read_bytes()).hexdigest()}', f'Errors: {len(errors)}', f'Warnings: {len(warnings)}', '']
         for message in result.get('messages', []):
             lines.append(f"{message.get('type')}: line {message.get('lastLine', '?')}: {message.get('message')}")
-        (checks / f'validator-{page}.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        (checks / f'validator-{page}.txt').write_text('\n'.join(lines).rstrip() + '\n', encoding='utf-8')
         summary.append({'page': page, 'errors': len(errors), 'warnings': len(warnings), 'source': capture_method, 'sha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'sourceCommit': manifest['sourceCommit'] if manifest else None})
     except Exception as error:
         summary.append({'page': page, 'status': 'not validated', 'error': str(error)})

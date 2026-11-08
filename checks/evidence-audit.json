@@ -1,7 +1,7 @@
 {
-  "auditedAtUtc": "2026-11-08T15:35:59.059253+00:00",
-  "method": "Existing file hashes, PNG headers, supplied metrics and Git source comparison; no browser execution",
-  "captureSourceCommit": "6830a8965a45275f460f253dba47cb2a57c4deb1",
+  "auditedAtUtc": "2026-11-08T16:06:12.572286+00:00",
+  "method": "Read-only native-PNG/build hashes, current source comparison and actual saved browser/axe/computed-color/AX/Nu reports; does not rerun a browser",
+  "captureSourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
   "integrityPassed": true,
   "integrityErrors": [],
   "runtimeChangesSinceCapture": [],
@@ -10,136 +10,226 @@
       "path": "screenshots/index-360.png",
       "dimensions": [
         360,
-        5404
+        5511
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/index-768.png",
       "dimensions": [
         768,
-        4150
+        4252
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/index-1280.png",
       "dimensions": [
         1280,
-        3484
+        3585
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/review-360.png",
       "dimensions": [
         360,
-        5189
+        5292
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/review-768.png",
       "dimensions": [
         768,
-        3861
+        3958
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/review-1280.png",
       "dimensions": [
         1280,
-        2467
+        2564
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/scheduling-360.png",
       "dimensions": [
-        398,
-        6672
+        360,
+        6764
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/scheduling-768.png",
       "dimensions": [
         768,
-        4795
+        4882
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     },
     {
       "path": "screenshots/scheduling-1280.png",
       "dimensions": [
         1280,
-        3708
+        3811
       ],
       "pngHashMatchesCapture": true,
-      "originalHashMatchesCapture": true,
+      "nativePngSignature": true,
       "dimensionsMatchCapture": true,
-      "fileSizesMatchCapture": true,
+      "rasterWidthMatchesCssWidth": true,
+      "fileSizeMatchesCapture": true,
       "measuredWidthMatchesRequest": true,
-      "metricsMatchIntegrity": true,
+      "noPageHorizontalOverflow": true,
       "captureAtPageOrigin": true,
-      "fullPageRecorded": true
+      "fullPageRecorded": true,
+      "noUnexpectedRightEdge": true,
+      "standaloneTargetsAtLeast44": true,
+      "bodyTextAtLeast16": true,
+      "visibleLabels": true,
+      "detailsDoNotOverlapList": true,
+      "oneH1": true,
+      "sequentialHeadings": true,
+      "landmarks": true,
+      "axeNoViolations": true
     }
   ],
   "buildAssets": [
@@ -148,40 +238,25 @@
       "matchesCapturedBuild": true
     },
     {
-      "path": "dist/assets/index-D3c664gU.js",
+      "path": "dist/assets/favicon.svg",
       "matchesCapturedBuild": true
     },
     {
-      "path": "dist/assets/index-Dx-Cd6rc.css",
+      "path": "dist/assets/index-2KtyerX-.js",
+      "matchesCapturedBuild": true
+    },
+    {
+      "path": "dist/assets/index-BmAhuQ5X.css",
       "matchesCapturedBuild": true
     },
     {
       "path": "dist/assets/cv/sample-cv.pdf",
       "matchesCapturedBuild": true
-    },
-    {
-      "path": "dist/assets/favicon.svg",
-      "matchesCapturedBuild": true
     }
   ],
-  "observedResponsiveFailures": [
-    {
-      "page": "scheduling",
-      "clientWidth": 360,
-      "scrollWidth": 398,
-      "evidence": "screenshots/scheduling-360.png",
-      "status": "Unresolved in supplied capture; not a fresh browser measurement"
-    }
-  ],
-  "finalQaComplete": false,
-  "pending": [
-    "Resolve and remeasure QA-SHOT-01",
-    "Native behavioral/keyboard/dialog/download checks",
-    "Browser DOM capture and local Nu validation",
-    "Computed accessibility/state contrast audit",
-    "Outside-network-blocked browser execution",
-    "Evidence-based final self-assessment"
-  ],
+  "observedResponsiveFailures": [],
+  "finalQaComplete": true,
+  "pending": [],
   "classroomSubmitted": false,
-  "limitation": "Integrity success does not imply responsive acceptance or completion of the pending QA."
+  "limitation": "Verified in the stated Chromium environment; no screen-reader announcement or universal-browser certification. Classroom upload remains separate."
 }

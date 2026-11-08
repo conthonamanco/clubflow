@@ -1,20 +1,50 @@
 [
   {
+    "page": "index-error-dialog",
+    "errors": 0,
+    "warnings": 0,
+    "source": "Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR",
+    "sha256": "80c1540b61a8c7e5d1b83c1f026ccc7803b3fb245955ac0117f909ccab607053",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537"
+  },
+  {
     "page": "index",
     "errors": 0,
     "warnings": 0,
-    "source": "React SSR"
+    "source": "Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR",
+    "sha256": "2c7bbc2bb545bcc7acf3663daf6d41ba86936a0192e12737a53ff56d10a2f64a",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537"
+  },
+  {
+    "page": "review-error-dialog",
+    "errors": 0,
+    "warnings": 0,
+    "source": "Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR",
+    "sha256": "3d41ebf6930b98e91b0d85a153129652b1e1363b318b731e91c88462cb857d83",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537"
   },
   {
     "page": "review",
     "errors": 0,
     "warnings": 0,
-    "source": "React SSR"
+    "source": "Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR",
+    "sha256": "522d533f53b0ced2755ff4bf05d9df9d5e2004ddf397790684d86ee24d85736d",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537"
+  },
+  {
+    "page": "scheduling-error-dialog",
+    "errors": 0,
+    "warnings": 0,
+    "source": "Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR",
+    "sha256": "b25999d18a4f1de3881569cb788cc976fad68473ed4faa2de5ca335e0710b6f5",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537"
   },
   {
     "page": "scheduling",
     "errors": 0,
     "warnings": 0,
-    "source": "React SSR"
+    "source": "Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR",
+    "sha256": "d1fd1c2249221a8dc22d8e64d6620ca55ccea7d3dfec71424466aae84ec01aec",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537"
   }
 ]

@@ -1,0 +1,8 @@
+Nu HTML Checker result: scheduling-error-dialog
+Local checker version: 26.11.4 (70ae341)
+No HTML was uploaded.
+Source: checks/browser-qa/scheduling-error-dialog.html
+Capture method: Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR
+SHA-256: b25999d18a4f1de3881569cb788cc976fad68473ed4faa2de5ca335e0710b6f5
+Errors: 0
+Warnings: 0

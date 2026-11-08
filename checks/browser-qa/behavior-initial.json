@@ -1,0 +1,166 @@
+{
+  "checkedAtUtc": "2026-11-08T15:49:03.168Z",
+  "method": "Installed Chrome headless via explicitly user-authorized Playwright; isolated temporary profiles; real production build, native dialogs/keyboard/downloads. All context HTTP(S) requests outside preview origin aborted; service workers blocked.",
+  "browserVersion": "157.0.8103.38",
+  "playwrightVersion": "1.65.0",
+  "results": [
+    {
+      "id": "TC-01",
+      "status": "pass",
+      "steps": "Fresh direct production visits to every route; navigate and compare the stored snapshot.",
+      "observations": {
+        "directRoutes": 3,
+        "applications": 10,
+        "applicants": 9,
+        "navigationReseeds": false
+      }
+    },
+    {
+      "id": "TC-02",
+      "status": "fail",
+      "steps": "Restore draft, preview, publish, open empty Review; cancel and accept explicit restore.",
+      "error": "locator.selectOption: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#demo-preset')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"demo-preset\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    16 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at D:\\PA2\\scripts\\check-browser.mjs:57:101\n    at async run (D:\\PA2\\scripts\\check-browser.mjs:43:25)\n    at async file:///D:/PA2/scripts/check-browser.mjs:54:2"
+    },
+    {
+      "id": "TC-03",
+      "status": "pass",
+      "steps": "Clear required name and enter fractional quota; publication blocked with values retained.",
+      "observations": {
+        "blocked": true,
+        "valuesRetained": true
+      }
+    },
+    {
+      "id": "TC-04",
+      "status": "pass",
+      "steps": "Reject A01 without changing same-student A02; shortlist pending A07.",
+      "observations": {
+        "pending": 0,
+        "shortlisted": 6,
+        "rejected": 3
+      }
+    },
+    {
+      "id": "TC-05",
+      "status": "pass",
+      "steps": "Search, open/close profile, save/discard note, filter/sort/pagination; download CSV and open local CV.",
+      "observations": {
+        "download": "clubflow-applications.csv",
+        "filteredDataRows": 2,
+        "localPdfOpened": true,
+        "noteSavedAndDiscarded": true,
+        "profileReturnFocus": true
+      }
+    },
+    {
+      "id": "TC-06",
+      "status": "pass",
+      "steps": "Generate six valid slots, reload before Save to prove generation was unsaved, regenerate and save.",
+      "observations": {
+        "savedAssignments": 6,
+        "unsavedGenerationSurvivesReload": false
+      }
+    },
+    {
+      "id": "TC-07",
+      "status": "pass",
+      "steps": "Edit A02 into A01 applicant overlap; verify both rows; restore and verify adjacent sessions.",
+      "observations": {
+        "overlapRows": 2,
+        "adjacentValid": true
+      }
+    },
+    {
+      "id": "TC-08",
+      "status": "pass",
+      "steps": "Remove all interviewer position mappings through checkboxes, generate, inspect real Unassigned reasons.",
+      "observations": {
+        "unassignedReason": "No interviewer responsible for position",
+        "applicationsRejectedByGeneration": 0
+      }
+    },
+    {
+      "id": "TC-09",
+      "status": "pass",
+      "steps": "Save generated schedule, reject A01 in Review, return and confirm assignment removed.",
+      "observations": {
+        "rejectedAssignmentRemoved": true
+      }
+    },
+    {
+      "id": "TC-10",
+      "status": "pass",
+      "steps": "Invalidate saved sessions by duration, active room and interviewer availability changes.",
+      "observations": {
+        "durationInvalidates": true,
+        "roomInvalidates": true,
+        "availabilityInvalidates": true
+      }
+    },
+    {
+      "id": "TC-11",
+      "status": "pass",
+      "steps": "Block confirmation for open applications, pending decisions, conflicts and unassigned rows.",
+      "observations": {
+        "independentGates": 4,
+        "reasons": [
+          "Cần kiểm tra lại thông tin\nĐợt tuyển chưa đóng đơn tại thời điểm mô phỏng.",
+          "Cần kiểm tra lại thông tin\nCòn 2 hồ sơ chờ duyệt.\nCòn 6 hồ sơ chưa xếp lịch.",
+          "Cần kiểm tra lại thông tin\nCòn 2 hồ sơ chưa xếp lịch.\nCòn 2 phân công xung đột."
+        ]
+      }
+    },
+    {
+      "id": "TC-12",
+      "status": "pass",
+      "steps": "Unsaved navigation discard, regeneration cancel, manual save/reload and native beforeunload.",
+      "observations": {
+        "manualReloadRetained": true,
+        "beforeunloadObserved": "beforeunload",
+        "discardRetainsSavedDuration": 20
+      }
+    },
+    {
+      "id": "TC-13",
+      "status": "pass",
+      "steps": "Confirm all eight valid sessions; verify locks on every route and after native reload.",
+      "observations": {
+        "status": "Confirmed",
+        "locksAcrossRoutesAndReload": true
+      }
+    },
+    {
+      "id": "TC-14",
+      "status": "pass",
+      "steps": "Restore no-shortlisted demo; inspect skip state and absence of confirmation control.",
+      "observations": {
+        "emptyScheduleConfirmation": false
+      }
+    },
+    {
+      "id": "KEYBOARD",
+      "status": "fail",
+      "steps": "Tab/Shift+Tab, skip link, route focus, dialog focus containment/Escape and return focus, table keyboard scroll, label activation.",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'brand'\n- 'skip-link'\n\n    at file:///D:/PA2/scripts/check-browser.mjs:107:256\n    at async run (file:///D:/PA2/scripts/check-browser.mjs:43:25)\n    at async file:///D:/PA2/scripts/check-browser.mjs:106:2"
+    },
+    {
+      "id": "DOWNLOAD-OFFLINE",
+      "status": "pass",
+      "steps": "Download real schedule CSV; abort a deliberate outside-network probe; direct-load routes with outside requests blocked.",
+      "observations": {
+        "scheduleRows": 8,
+        "download": "clubflow-interviews.csv",
+        "outsideProbeAborted": true,
+        "directRoutesWithOutsideNetworkBlocked": 3
+      }
+    }
+  ],
+  "pageErrors": [],
+  "blockedRequests": [
+    "https://example.com/clubflow-offline-probe"
+  ],
+  "limitations": [
+    "Automated Chromium checks do not prove assistive-technology announcements or compatibility with every browser.",
+    "Outside-network blocking is context routing, not an OS firewall change."
+  ]
+}

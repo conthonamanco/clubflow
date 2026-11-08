@@ -1,0 +1,32 @@
+[
+  {
+    "page": "index",
+    "route": "/",
+    "scenario": "campaign-draft",
+    "method": "React server rendering; not a browser DOM capture",
+    "h1Count": 1,
+    "landmarks": true,
+    "fakeHashLinks": false,
+    "characters": 13289
+  },
+  {
+    "page": "review",
+    "route": "/review",
+    "scenario": "review-pending",
+    "method": "React server rendering; not a browser DOM capture",
+    "h1Count": 1,
+    "landmarks": true,
+    "fakeHashLinks": false,
+    "characters": 13383
+  },
+  {
+    "page": "scheduling",
+    "route": "/scheduling",
+    "scenario": "schedule-conflicts",
+    "method": "React server rendering; not a browser DOM capture",
+    "h1Count": 1,
+    "landmarks": true,
+    "fakeHashLinks": false,
+    "characters": 20064
+  }
+]

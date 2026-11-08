@@ -1,0 +1,833 @@
+{
+  "checkedAtUtc": "2026-11-08T15:58:43.468Z",
+  "method": "Computed foreground/background colors in matching real Chromium states, alpha-composited through ancestor layers, WCAG relative luminance; no background images or ancestor opacity on sampled nodes. Resolves only the listed axe incomplete contrast items. Actual Chrome AX trees saved separately.",
+  "results": [
+    {
+      "state": "review-360-error-dialog",
+      "target": [
+        ".dialog-content > p"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "DIALOG",
+          "className": "dialog",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "review-768-error-dialog",
+      "target": [
+        ".dialog-content > p"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "DIALOG",
+          "className": "dialog",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "review-1280-error-dialog",
+      "target": [
+        ".dialog-content > p"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "DIALOG",
+          "className": "dialog",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(3) > td:nth-child(2) > strong"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(3) > td:nth-child(2) > .table-subtext"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(3) > td:nth-child(3)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(3) > td:nth-child(4)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(4) > td:nth-child(2) > strong"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(4) > td:nth-child(2) > .table-subtext"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(4) > td:nth-child(3)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(4) > td:nth-child(4)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(5) > td:nth-child(2) > strong"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(5) > td:nth-child(2) > .table-subtext"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(5) > td:nth-child(3)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(5) > td:nth-child(4)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(6) > td:nth-child(2) > strong"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(6) > td:nth-child(2) > .table-subtext"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(6) > td:nth-child(3)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(6) > td:nth-child(4)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(7) > td:nth-child(2) > .muted"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(7) > td:nth-child(3)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(7) > td:nth-child(4)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(7) > td:nth-child(5) > .row-reasons > li"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(128, 82, 39)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 6.658100203888726,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(8) > td:nth-child(2) > .muted"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(8) > td:nth-child(3)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(8) > td:nth-child(4)"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(32, 44, 41)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.44582559883413,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-360",
+      "target": [
+        "tr:nth-child(8) > td:nth-child(5) > .row-reasons > li"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(128, 82, 39)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 6.658100203888726,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-768",
+      "target": [
+        "tr:nth-child(7) > td:nth-child(5) > .row-reasons > li"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(128, 82, 39)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 6.658100203888726,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-768",
+      "target": [
+        "tr:nth-child(8) > td:nth-child(5) > .row-reasons > li"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "foreground": "rgb(128, 82, 39)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 6.658100203888726,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "SECTION",
+          "className": "card schedule-list",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    },
+    {
+      "state": "scheduling-1280-error-dialog",
+      "target": [
+        "#assignment-form > .field-hint"
+      ],
+      "axeReason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(91, 104, 98)",
+      "backgroundRgb": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 5.831189563097044,
+      "opacity": 1,
+      "layers": [
+        {
+          "tag": "DIALOG",
+          "className": "dialog",
+          "color": "rgb(255, 255, 255)",
+          "image": "none"
+        }
+      ],
+      "fontSize": "16px",
+      "pass": true
+    }
+  ],
+  "accessibilityTrees": [
+    {
+      "page": "index",
+      "method": "Actual Chromium Accessibility.getFullAXTree via CDP",
+      "h1Count": 1,
+      "headingNames": [
+        "Thiết lập đợt tuyển",
+        "Dữ liệu mô phỏng",
+        "Câu chuyện của đợt tuyển",
+        "Bạn đang tìm ai?",
+        "Hẹn gặp những đồng đội mới",
+        "Nhìn lại một chút",
+        "Cộng tác viên Nội dung và Truyền thông Đa phương tiện",
+        "Cộng tác viên Tổ chức sự kiện",
+        "Cộng tác viên Thiết kế"
+      ],
+      "landmarks": [
+        "banner",
+        "main",
+        "contentinfo",
+        "navigation"
+      ]
+    },
+    {
+      "page": "review",
+      "method": "Actual Chromium Accessibility.getFullAXTree via CDP",
+      "h1Count": 1,
+      "headingNames": [
+        "Duyệt hồ sơ ứng tuyển",
+        "Danh sách hồ sơ",
+        "Nguyễn Thị Hoàng Anh Phương",
+        "Lời nhắn từ ứng viên",
+        "CV đính kèm",
+        "Các mốc hồ sơ",
+        "Dữ liệu mô phỏng",
+        "Nguyễn Thị Hoàng Anh Phương",
+        "Nguyễn Thị Hoàng Anh Phương",
+        "Lê Minh Khôi",
+        "Phạm Ngọc Mai",
+        "Đặng Quốc Bảo"
+      ],
+      "landmarks": [
+        "banner",
+        "main",
+        "contentinfo",
+        "navigation"
+      ]
+    },
+    {
+      "page": "scheduling",
+      "method": "Actual Chromium Accessibility.getFullAXTree via CDP",
+      "h1Count": 1,
+      "headingNames": [
+        "Sắp xếp những cuộc gặp",
+        "Còn một chút cần xử lý",
+        "Thiết kế lịch hẹn",
+        "Lịch phỏng vấn dự kiến",
+        "Dữ liệu mô phỏng",
+        "MT Ngô Minh Tuấn",
+        "Khung giờ rảnh",
+        "TH Trần Thu Hà",
+        "Khung giờ rảnh",
+        "GH Lý Gia Hân",
+        "Khung giờ rảnh"
+      ],
+      "landmarks": [
+        "banner",
+        "main",
+        "contentinfo",
+        "navigation"
+      ]
+    }
+  ],
+  "limitations": [
+    "This is computed-color and visual inspection evidence, not a screen-reader announcement test.",
+    "Offscreen table text remains accessible by the internal horizontal scroll region."
+  ]
+}

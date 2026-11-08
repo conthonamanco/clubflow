@@ -1,0 +1,279 @@
+- link "Đến nội dung chính":
+  - /url: "#main-content"
+- complementary:
+  - link "ClubFlow · Trang đợt tuyển":
+    - /url: "#/"
+    - text: ClubFlow .
+  - paragraph: CLB SÁNG TẠO & KẾT NỐI
+  - navigation "Quy trình tuyển thành viên":
+    - link "Đợt tuyển 01":
+      - /url: "#/"
+    - link "Duyệt hồ sơ 02":
+      - /url: "#/review"
+    - link "Lịch phỏng vấn 03":
+      - /url: "#/scheduling"
+  - paragraph:
+    - text: Một đội ngũ tốt bắt đầu từ những
+    - emphasis: kết nối đúng.
+  - text: MÙA TUYỂN THÀNH VIÊN 2026 MH
+  - strong: Minh Hiển
+  - text: Ban tuyển dụng
+- banner:
+  - paragraph:
+    - text: Chiến dịch /
+    - strong: Thu 2026
+  - text: Executive workspace
+- main:
+  - status:
+    - paragraph: Đã khôi phục toàn bộ bộ dữ liệu mô phỏng.
+    - button "Đóng thông báo"
+  - paragraph: KHÔNG GIAN TUYỂN THÀNH VIÊN / 03 / INTERVIEWS
+  - heading "Sắp xếp những cuộc gặp" [level=1]
+  - paragraph: Một khung giờ phù hợp cho mỗi hồ sơ. Một lịch hẹn rõ ràng cho tất cả.
+  - button "Xuất lịch"
+  - text: Bản nháp
+  - group "Thống kê lịch của toàn đợt":
+    - text: Qua vòng CV
+    - strong: "08"
+    - paragraph: Hồ sơ cần phỏng vấn
+    - text: Đề xuất hợp lệ
+    - strong: "04"
+    - paragraph: Phân công hợp lệ trong nháp
+    - text: Xung đột
+    - strong: "02"
+    - paragraph: Phân công cần điều chỉnh
+    - text: Chưa xếp
+    - strong: "02"
+    - paragraph: Hồ sơ cần phân công
+  - region "Còn một chút cần xử lý":
+    - heading "Còn một chút cần xử lý" [level=2]
+    - list:
+      - listitem: Còn 2 hồ sơ chưa xếp lịch.
+      - listitem: Còn 2 phân công xung đột.
+    - paragraph: Nháp được phép lưu khi còn lỗi; xác nhận chỉ thực hiện khi tất cả điều kiện đều đạt.
+  - region "Thiết kế lịch hẹn":
+    - text: "01"
+    - heading "Thiết kế lịch hẹn" [level=2]
+    - paragraph: Khung giờ chung, phòng và người đồng hành cùng ứng viên.
+    - button "Tạo lại lịch"
+    - group "Cấu hình lịch phỏng vấn":
+      - text: Cấu hình lịch phỏng vấn Bắt đầu khung phỏng vấn
+      - textbox "Bắt đầu khung phỏng vấn": 2026-11-10T09:00
+      - text: Kết thúc khung phỏng vấn
+      - textbox "Kết thúc khung phỏng vấn": 2026-11-10T12:00
+      - text: Thời lượng mỗi buổi
+      - combobox "Thời lượng mỗi buổi":
+        - option "15 phút"
+        - option "20 phút" [selected]
+        - option "30 phút"
+      - group "Phòng phỏng vấn":
+        - text: Phòng phỏng vấn
+        - checkbox "Phòng A · Nhà sinh hoạt" [checked]
+        - text: Phòng A · Nhà sinh hoạt
+        - checkbox "Phòng B · Không gian chung" [checked]
+        - text: Phòng B · Không gian chung
+        - checkbox "Phòng C · Studio" [checked]
+        - text: Phòng C · Studio
+      - group:
+        - text: Người phỏng vấn & thời gian rảnh (3 người)
+        - region "MT Ngô Minh Tuấn":
+          - heading "MT Ngô Minh Tuấn" [level=3]
+          - group "Phụ trách vị trí":
+            - text: Phụ trách vị trí
+            - checkbox "Cộng tác viên Nội dung và Truyền thông Đa phương tiện" [checked]
+            - text: Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+            - checkbox "Cộng tác viên Tổ chức sự kiện"
+            - text: Cộng tác viên Tổ chức sự kiện
+            - checkbox "Cộng tác viên Thiết kế"
+            - text: Cộng tác viên Thiết kế
+          - heading "Khung giờ rảnh" [level=4]
+          - text: Từ · khung 1
+          - textbox "Từ · khung 1": 2026-11-10T09:00
+          - text: Đến · khung 1
+          - textbox "Đến · khung 1": 2026-11-10T12:00
+          - button "Xóa khung giờ 1 của Ngô Minh Tuấn": Xóa khung giờ
+          - button "Thêm giờ rảnh"
+        - region "TH Trần Thu Hà":
+          - heading "TH Trần Thu Hà" [level=3]
+          - group "Phụ trách vị trí":
+            - text: Phụ trách vị trí
+            - checkbox "Cộng tác viên Nội dung và Truyền thông Đa phương tiện"
+            - text: Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+            - checkbox "Cộng tác viên Tổ chức sự kiện" [checked]
+            - text: Cộng tác viên Tổ chức sự kiện
+            - checkbox "Cộng tác viên Thiết kế"
+            - text: Cộng tác viên Thiết kế
+          - heading "Khung giờ rảnh" [level=4]
+          - text: Từ · khung 1
+          - textbox "Từ · khung 1": 2026-11-10T09:00
+          - text: Đến · khung 1
+          - textbox "Đến · khung 1": 2026-11-10T12:00
+          - button "Xóa khung giờ 1 của Trần Thu Hà": Xóa khung giờ
+          - button "Thêm giờ rảnh"
+        - region "GH Lý Gia Hân":
+          - heading "GH Lý Gia Hân" [level=3]
+          - group "Phụ trách vị trí":
+            - text: Phụ trách vị trí
+            - checkbox "Cộng tác viên Nội dung và Truyền thông Đa phương tiện"
+            - text: Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+            - checkbox "Cộng tác viên Tổ chức sự kiện"
+            - text: Cộng tác viên Tổ chức sự kiện
+            - checkbox "Cộng tác viên Thiết kế" [checked]
+            - text: Cộng tác viên Thiết kế
+          - heading "Khung giờ rảnh" [level=4]
+          - text: Từ · khung 1
+          - textbox "Từ · khung 1": 2026-11-10T09:00
+          - text: Đến · khung 1
+          - textbox "Đến · khung 1": 2026-11-10T12:00
+          - button "Xóa khung giờ 1 của Lý Gia Hân": Xóa khung giờ
+          - button "Thêm giờ rảnh"
+  - region "Lịch phỏng vấn dự kiến":
+    - text: "02"
+    - heading "Lịch phỏng vấn dự kiến" [level=2]
+    - paragraph: Bản đã lưu · 10/11/2026 · 20 phút / buổi
+    - button "Lưu thay đổi" [disabled]
+    - text: Tìm hồ sơ / người phỏng vấn
+    - searchbox "Tìm hồ sơ / người phỏng vấn"
+    - text: Trạng thái lịch
+    - combobox "Trạng thái lịch":
+      - option "Tất cả trạng thái" [selected]
+      - option "Đề xuất"
+      - option "Xung đột"
+      - option "Chưa xếp"
+    - paragraph: Trên màn hình nhỏ, vuốt ngang trong bảng để xem đầy đủ lịch.
+    - region "Bảng lịch phỏng vấn, có thể cuộn ngang":
+      - table "Lịch cho các hồ sơ qua vòng CV của đợt tuyển hiện tại":
+        - caption: Lịch cho các hồ sơ qua vòng CV của đợt tuyển hiện tại
+        - rowgroup:
+          - row "Ứng viên & vị trí Khung giờ Người phỏng vấn Phòng Trạng thái Thao tác":
+            - columnheader "Ứng viên & vị trí"
+            - columnheader "Khung giờ"
+            - columnheader "Người phỏng vấn"
+            - columnheader "Phòng"
+            - columnheader "Trạng thái"
+            - columnheader "Thao tác"
+        - rowgroup:
+          - row "AP Nguyễn Thị Hoàng Anh Phương A01 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện 09:00 – 09:20 10/11/2026 Ngô Minh Tuấn Phòng A · Nhà sinh hoạt Xung đột Trùng ứng viên với hồ sơ A02. Xử lý hồ sơ A01":
+            - rowheader "AP Nguyễn Thị Hoàng Anh Phương A01 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện":
+              - text: AP
+              - strong: Nguyễn Thị Hoàng Anh Phương
+              - text: A01 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+            - cell "09:00 – 09:20 10/11/2026":
+              - strong: 09:00 – 09:20
+              - text: 10/11/2026
+            - cell "Ngô Minh Tuấn"
+            - cell "Phòng A · Nhà sinh hoạt"
+            - cell "Xung đột Trùng ứng viên với hồ sơ A02.":
+              - text: Xung đột
+              - list:
+                - listitem: Trùng ứng viên với hồ sơ A02.
+            - cell "Xử lý hồ sơ A01":
+              - button "Xử lý hồ sơ A01": Xử lý
+          - row "AP Nguyễn Thị Hoàng Anh Phương A02 · Cộng tác viên Tổ chức sự kiện 09:00 – 09:20 10/11/2026 Trần Thu Hà Phòng B · Không gian chung Xung đột Trùng ứng viên với hồ sơ A01. Xử lý hồ sơ A02":
+            - rowheader "AP Nguyễn Thị Hoàng Anh Phương A02 · Cộng tác viên Tổ chức sự kiện":
+              - text: AP
+              - strong: Nguyễn Thị Hoàng Anh Phương
+              - text: A02 · Cộng tác viên Tổ chức sự kiện
+            - cell "09:00 – 09:20 10/11/2026":
+              - strong: 09:00 – 09:20
+              - text: 10/11/2026
+            - cell "Trần Thu Hà"
+            - cell "Phòng B · Không gian chung"
+            - cell "Xung đột Trùng ứng viên với hồ sơ A01.":
+              - text: Xung đột
+              - list:
+                - listitem: Trùng ứng viên với hồ sơ A01.
+            - cell "Xử lý hồ sơ A02":
+              - button "Xử lý hồ sơ A02": Xử lý
+          - row "MK Lê Minh Khôi A03 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện 09:40 – 10:00 10/11/2026 Ngô Minh Tuấn Phòng A · Nhà sinh hoạt Đề xuất Sửa lịch hồ sơ A03":
+            - rowheader "MK Lê Minh Khôi A03 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện":
+              - text: MK
+              - strong: Lê Minh Khôi
+              - text: A03 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+            - cell "09:40 – 10:00 10/11/2026":
+              - strong: 09:40 – 10:00
+              - text: 10/11/2026
+            - cell "Ngô Minh Tuấn"
+            - cell "Phòng A · Nhà sinh hoạt"
+            - cell "Đề xuất"
+            - cell "Sửa lịch hồ sơ A03":
+              - button "Sửa lịch hồ sơ A03": Sửa lịch
+          - row "NM Phạm Ngọc Mai A04 · Cộng tác viên Tổ chức sự kiện 10:00 – 10:20 10/11/2026 Trần Thu Hà Phòng A · Nhà sinh hoạt Đề xuất Sửa lịch hồ sơ A04":
+            - rowheader "NM Phạm Ngọc Mai A04 · Cộng tác viên Tổ chức sự kiện":
+              - text: NM
+              - strong: Phạm Ngọc Mai
+              - text: A04 · Cộng tác viên Tổ chức sự kiện
+            - cell "10:00 – 10:20 10/11/2026":
+              - strong: 10:00 – 10:20
+              - text: 10/11/2026
+            - cell "Trần Thu Hà"
+            - cell "Phòng A · Nhà sinh hoạt"
+            - cell "Đề xuất"
+            - cell "Sửa lịch hồ sơ A04":
+              - button "Sửa lịch hồ sơ A04": Sửa lịch
+          - row "QB Đặng Quốc Bảo A05 · Cộng tác viên Thiết kế 10:20 – 10:40 10/11/2026 Lý Gia Hân Phòng A · Nhà sinh hoạt Đề xuất Sửa lịch hồ sơ A05":
+            - rowheader "QB Đặng Quốc Bảo A05 · Cộng tác viên Thiết kế":
+              - text: QB
+              - strong: Đặng Quốc Bảo
+              - text: A05 · Cộng tác viên Thiết kế
+            - cell "10:20 – 10:40 10/11/2026":
+              - strong: 10:20 – 10:40
+              - text: 10/11/2026
+            - cell "Lý Gia Hân"
+            - cell "Phòng A · Nhà sinh hoạt"
+            - cell "Đề xuất"
+            - cell "Sửa lịch hồ sơ A05":
+              - button "Sửa lịch hồ sơ A05": Sửa lịch
+          - row "HL Vũ Hà Linh A06 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện 10:40 – 11:00 10/11/2026 Ngô Minh Tuấn Phòng A · Nhà sinh hoạt Đề xuất Sửa lịch hồ sơ A06":
+            - rowheader "HL Vũ Hà Linh A06 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện":
+              - text: HL
+              - strong: Vũ Hà Linh
+              - text: A06 · Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+            - cell "10:40 – 11:00 10/11/2026":
+              - strong: 10:40 – 11:00
+              - text: 10/11/2026
+            - cell "Ngô Minh Tuấn"
+            - cell "Phòng A · Nhà sinh hoạt"
+            - cell "Đề xuất"
+            - cell "Sửa lịch hồ sơ A06":
+              - button "Sửa lịch hồ sơ A06": Sửa lịch
+          - row "ĐA Trương Đức Anh A07 · Cộng tác viên Tổ chức sự kiện Chưa phân công Chưa phân công Chưa chọn phòng Chưa xếp Không có khung giờ rảnh chung đủ thời lượng. Xếp lịch hồ sơ A07":
+            - rowheader "ĐA Trương Đức Anh A07 · Cộng tác viên Tổ chức sự kiện":
+              - text: ĐA
+              - strong: Trương Đức Anh
+              - text: A07 · Cộng tác viên Tổ chức sự kiện
+            - cell "Chưa phân công"
+            - cell "Chưa phân công"
+            - cell "Chưa chọn phòng"
+            - cell "Chưa xếp Không có khung giờ rảnh chung đủ thời lượng.":
+              - text: Chưa xếp
+              - list:
+                - listitem: Không có khung giờ rảnh chung đủ thời lượng.
+            - cell "Xếp lịch hồ sơ A07":
+              - button "Xếp lịch hồ sơ A07": Xếp lịch
+          - row "TT Bùi Thanh Trúc A08 · Cộng tác viên Thiết kế Chưa phân công Chưa phân công Chưa chọn phòng Chưa xếp Không có khung giờ rảnh chung đủ thời lượng. Xếp lịch hồ sơ A08":
+            - rowheader "TT Bùi Thanh Trúc A08 · Cộng tác viên Thiết kế":
+              - text: TT
+              - strong: Bùi Thanh Trúc
+              - text: A08 · Cộng tác viên Thiết kế
+            - cell "Chưa phân công"
+            - cell "Chưa phân công"
+            - cell "Chưa chọn phòng"
+            - cell "Chưa xếp Không có khung giờ rảnh chung đủ thời lượng.":
+              - text: Chưa xếp
+              - list:
+                - listitem: Không có khung giờ rảnh chung đủ thời lượng.
+            - cell "Xếp lịch hồ sơ A08":
+              - button "Xếp lịch hồ sơ A08": Xếp lịch
+    - paragraph: 8 / 8 hồ sơ · Số liệu thống kê tính toàn bộ lịch
+    - text: 4 đề xuất 2 xung đột 2 chưa xếp
+  - text: KHI MỌI THỨ ĐÃ SẴN SÀNG
+  - paragraph: Kiểm tra lần cuối, rồi xác nhận những cuộc hẹn.
+  - button "Duyệt & xác nhận lịch"
+  - region "Dữ liệu mô phỏng":
+    - heading "Dữ liệu mô phỏng" [level=2]
+    - paragraph: Dữ liệu mô phỏng · Thời điểm 09:00 8/11/26 (UTC+07)
+    - group: Đổi tình huống kiểm tra
+- contentinfo:
+  - strong: ClubFlow
+  - text: · Cùng nhau, làm nên điều đáng nhớ. PA#2 · 24127037 & 24127191

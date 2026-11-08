@@ -1,3 +1,15 @@
+# Final QA update — earlier handoff retained below
+
+The user authorized local Playwright/Chromium after the Browser host remained
+unavailable. The remaining QA is now completed in the documented Chromium
+scope, including the overflow/focus/contrast/accessible-name fixes, nine new
+native PNGs, six browser-DOM Nu results and actual offline/download checks.
+See checks/execution-status.md and checks/evidence-audit.json. The following
+handoff is preserved as historical context; its pending lists are superseded.
+Classroom upload/receipt remains separate and pending.
+
+---
+
 # Continue ClubFlow browser QA in the connected desktop chat
 
 > Current continuation: the user has resumed the full plan and reports further

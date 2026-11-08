@@ -2,42 +2,7 @@ Nu HTML Checker result: scheduling
 Local checker version: 26.11.4 (70ae341)
 No HTML was uploaded.
 Source: checks/rendered/scheduling.html
-Capture method: React server rendering, NOT a browser DOM capture.
-Browser-rendered verification remains required.
+Capture method: Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR
+SHA-256: d1fd1c2249221a8dc22d8e64d6620ca55ccea7d3dfec71424466aae84ec01aec
 Errors: 0
 Warnings: 0
-
-info: line 4: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 5: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 6: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 7: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 9: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.

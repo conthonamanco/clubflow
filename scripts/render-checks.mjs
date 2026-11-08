@@ -3,6 +3,13 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createDemo } from "../src/data/demoData.js";
+import { existsSync } from "node:fs";
+
+if (existsSync("checks/rendered/capture-metadata.json")) {
+  throw new Error(
+    "Final browser DOM captures exist. Use capture-browser.mjs; do not replace them with SSR output.",
+  );
+}
 
 const server = await createServer({
   server: { middlewareMode: true },

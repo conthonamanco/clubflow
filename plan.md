@@ -1,7 +1,7 @@
 # Kế hoạch thực hiện PA#2 — ClubFlow Responsive Prototype
 
 **Ngày lập:** 08/11/2026.  
-**Trạng thái:** Đã triển khai ba màn hình, build và kiểm tra tự động; đã bổ sung 9 ảnh Browser thật và số đo. Scheduling 360 còn tràn ngang; QA tổng thể và tự chấm chưa hoàn tất. Chưa nộp Classroom.
+**Trạng thái:** Đã sửa lỗi tràn ngang, hoàn tất QA cục bộ và chụp lại 9 ảnh PNG thật; tự chấm 98/100. Đang kiểm tra gói cuối; chưa nộp Classroom.
 **Học phần:** CSC13008 — 24KTPM1.  
 **Quy mô:** Nhóm 2 thành viên; PA#2 chiếm 3% điểm học phần, chấm trên thang 100.  
 **Hạn nộp:** 22:00, thứ Hai, ngày 09/11/2026, giờ Việt Nam (UTC+07:00).  
@@ -33,22 +33,27 @@ Ba màn hình phải liên kết đúng, có nội dung ClubFlow thực tế, d�
 
 Các phần dưới giữ phạm vi và lịch dự kiến đã chốt. Tiến độ thực tế được cập nhật ở mục 1.1; kết quả phải đối chiếu với file trong `checks/`, không dùng kế hoạch làm bằng chứng đã đạt điểm. Các checkbox nghiệm thu chưa xác minh trong Browser vẫn để trống.
 
-### 1.1. Tiến độ thực hiện ngày 08/11/2026
+### 1.1. Tiến độ thực tế sau sửa lỗi và QA cuối
 
-| Hạng mục | Kết quả thực tế | Bằng chứng / phần còn lại |
+| Hạng mục | Kết quả đã kiểm tra | Bằng chứng |
 | --- | --- | --- |
-| Repository, rules, brief và AI log | Đã tạo và commit rules trước khi triển khai | `AGENTS.md`, `brief.md`, `AI-LOG.md`, `.git`; giữ danh tính Git đang cấu hình của Hiển, ghi rõ Codex thực hiện |
-| Ba màn hình và tích hợp | Đã triển khai React/Vite/CSS thuần; các thao tác chính hoạt động trong kiểm tra component | `src/`; nhật ký kiểm tra tại `checks/component-checks.json`; cần kiểm tra lại trong Browser thật |
-| Nghiệp vụ và dữ liệu | 16 kiểm thử domain đạt; đủ sáu bộ demo, lưu/khôi phục, xếp lịch và khóa Confirmed | `tests/domain.test.js`, `checks/domain-tests.txt` |
-| Build và tài nguyên | Build thành công; HTTP phục vụ đúng năm file build, có CV PDF cục bộ | `dist/`, `checks/build-assets.json`; chưa xác minh khi chặn mạng trong Browser |
-| Semantic và Nu Validator | Ba bản HTML React SSR đạt 0 errors, 0 warnings bằng Nu cục bộ | `checks/validator-*.txt/json`; vẫn cần outerHTML từ Browser và Accessibility pane |
-| Responsive / ảnh | Đã chụp đủ chín ảnh Browser full-page, đo clientWidth 360/768/1280 và lưu AX/hash; Scheduling 360 có scrollWidth 398 nên chưa đạt | `screenshots/README.md`, `checks/responsive-checks.md`, `checks/browser-evidence/`; các trạng thái lỗi/dialog khác vẫn chờ |
-| Tài liệu và tự chấm | Đã có hướng dẫn, báo cáo kiểm tra và bản nháp tự chấm tiếng Anh | `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md`; chưa claim tổng điểm khi còn thiếu QA |
-| Đóng gói và nộp | Đã tạo và giải nén thử gói review có source, dist và Git; so sánh byte, ZIP CRC và Git fsck đạt | `submission/ClubFlow-review.zip`, `submission/package-review.json`; chưa phải ZIP có tổng điểm, chưa upload Classroom |
+| Ba màn hình, dữ liệu và nghiệp vụ | Đã triển khai; 16 domain, 17 component và 14 ca TC trong Chromium đạt | `checks/domain-tests.txt`, `checks/component-checks.json`, `checks/browser-qa/behavior.json` |
+| Lỗi Scheduling 360 | Đã xác định caption ẩn gây tràn; bản cũ 398/360, bản cuối 360/360 | `checks/browser-qa/overflow-before.json`, `screenshots/scheduling-360.png` |
+| Responsive | Cả chín tổ hợp và chín trạng thái lỗi/dialog không tràn; đã chụp lại đủ chín PNG thật | `checks/responsive-checks.md`, `checks/browser-qa/captures.json` |
+| Bàn phím / Accessibility | Đã sửa vòng Tab và trả focus; 18 trạng thái axe không vi phạm; 30 mục tương phản bổ sung đạt; ba cây AX Chromium | `checks/accessibility-checks.md`, `checks/browser-qa/` |
+| HTML / Nu | Sáu HTML DOM thật từ trình duyệt đạt 0 errors, 0 warnings, gồm ba trạng thái lỗi/dialog | `checks/validator-*.txt/json`, `checks/rendered/capture-metadata.json` |
+| Build / mạng ngoài | Năm tài nguyên khớp build; ba route chạy khi chặn request ngoài localhost; CSV/CV thật hoạt động | `checks/build-assets.json`, `checks/offline-checks.md` |
+| Tài liệu / tự chấm | Đã cập nhật bốn tài liệu tiếng Anh; tự chấm 98/100 theo bằng chứng | `SELF_ASSESSMENT_REPORT.md`, `checks/self-assessment.json` |
+| Đóng gói / Classroom | Đang tạo và kiểm tra ZIP cuối; chưa upload hoặc có biên nhận Classroom | `submission/package-final.json` sẽ ghi kết quả thực tế |
 
-Chi tiết và giới hạn kiểm chứng được ghi trong `checks/execution-status.md`. Các kiểm tra jsdom dùng DOM giả lập; không thay ảnh responsive, thao tác bàn phím native hay trình duyệt tắt mạng. Việc gửi HTML ra W3C công khai bị xét duyệt tự động từ chối; đã dùng Nu chính thức chạy cục bộ, không tải nội dung dự án lên dịch vụ ngoài.
-
-**Cập nhật lượt tiếp tục mới:** Người dùng đã cho phép tiếp tục toàn bộ kế hoạch sau lượt chụp ảnh, đồng thời cho biết còn có kết quả/bản sửa bổ sung; đang chờ đường dẫn để đối chiếu. Chín ảnh hiện tại, JPEG gốc, metadata và năm file `dist/` đã vượt qua kiểm tra tính toàn vẹn bằng `scripts/audit-evidence.py`; source runtime chưa đổi so với commit chụp ảnh. Phiên hiện tại báo “The browser access host is unavailable”, nên chưa có lượt kiểm tra Browser mới. QA-SHOT-01 vẫn mở theo bằng chứng đang có; chưa chốt điểm hoặc ZIP cuối khi chưa kiểm tra kết quả bổ sung. Giới hạn chỉ chụp ảnh thuộc lượt trước, không còn là phạm vi yêu cầu hiện tại. Chi tiết: `checks/evidence-audit.json` và `checks/execution-status.md`.
+Source runtime đã kiểm tra: `08eaa60f03a5e2d21d2d1c6b308afa52759e4537`. Người dùng đã cho phép Playwright cục bộ
+khi Browser host không kết nối; công cụ chỉ nằm trong `tmp/`, không đổi dependency
+ứng dụng. Giữ nguyên bộ ảnh desktop cũ ở `screenshots/previous-pass/` và JPEG ở
+`screenshots/originals/`; đây là lịch sử, không phải ảnh bản cuối. Không còn chờ
+đường dẫn kết quả bổ sung: người dùng đã xác nhận đó chính là bộ bằng chứng cũ.
+Phần chưa kiểm tra: thông báo của trình đọc màn hình, thiết bị vật lý và engine
+trình duyệt khác. Các phần này không được khai là đã đạt. Chi tiết ở
+`checks/execution-status.md`; việc tạo ZIP không đồng nghĩa đã nộp bài.
 
 ## 2. Phương án kỹ thuật và phạm vi
 

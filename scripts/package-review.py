@@ -1,13 +1,16 @@
 """Create and verify a local review archive, without claiming final submission."""
 from pathlib import Path
 from datetime import datetime, timezone
-import hashlib, json, subprocess, zipfile, threading, runpy
+import hashlib, json, subprocess, zipfile, threading, runpy, argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
 from urllib.parse import quote
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--final', action='store_true', help='Require complete QA and finalized self-assessment; create scored archive')
+args = parser.parse_args()
 evidence_audit = runpy.run_path(str(root / 'scripts/audit-evidence.py'))['audit']()
 assert evidence_audit['integrityPassed'], evidence_audit['integrityErrors']
 recorded_audit = json.loads((root / 'checks/evidence-audit.json').read_text(encoding='utf-8'))
@@ -15,6 +18,16 @@ assert {k: v for k, v in recorded_audit.items() if k != 'auditedAtUtc'} == {k: v
 output = root / 'submission'
 output.mkdir(exist_ok=True)
 archive = output / 'ClubFlow-review.zip'
+if args.final:
+    assessment = json.loads((root / 'checks/self-assessment.json').read_text(encoding='utf-8'))
+    assert evidence_audit['finalQaComplete'], 'QA must be complete before final packaging'
+    assert assessment['finalized'] is True
+    assert [r['maximum'] for r in assessment['criteria']] == [20,25,20,10,10,10,5]
+    assert all(0 <= r['claimed'] <= r['maximum'] for r in assessment['criteria'])
+    total = sum(r['claimed'] for r in assessment['criteria'])
+    assert total == assessment['total']
+    assert f'| | Total | 100 | {total} |' in (root / 'SELF_ASSESSMENT_REPORT.md').read_text(encoding='utf-8')
+    archive = output / f'24127037-24127191_{total}.zip'
 directories = {'.git', 'src', 'public', 'dist', 'checks', 'screenshots', 'tests', 'scripts'}
 included = []
 for item in root.iterdir():
@@ -53,6 +66,7 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=s
 thread = threading.Thread(target=server.serve_forever, daemon=True)
 thread.start()
 http_files = 0
+browser_check = None
 try:
     for path in (checkout / 'dist').rglob('*'):
         if not path.is_file():
@@ -62,6 +76,9 @@ try:
             assert response.status == 200
             assert response.read() == path.read_bytes(), f'HTTP mismatch: {path}'
         http_files += 1
+    if args.final:
+        execution = subprocess.run(['node', str(root / 'scripts/check-extracted.mjs'), f'http://127.0.0.1:{server.server_port}'], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True, timeout=120)
+        browser_check = json.loads(execution.stdout)
 finally:
     server.shutdown()
     server.server_close()
@@ -69,5 +86,8 @@ finally:
 expected = [f'{page}-{width}.png' for page in ['index','review','scheduling'] for width in [360,768,1280]]
 assert all((checkout / 'screenshots' / name).is_file() for name in expected), 'Missing screenshot'
 report = {'artifact': str(archive), 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'bytes': archive.stat().st_size, 'fileCount': len(included), 'byteComparison': 'pass', 'zipCrc': 'pass', 'extractedGitFsck': 'pass', 'extractedHttpAssets': {'status': 'pass', 'files': http_files, 'method': 'Local static HTTP response/byte comparison, not browser execution'}, 'gitLog': git.stdout.splitlines(), 'extractedDirectory': str(checkout), 'missingScreenshots': [name for name in expected if not (checkout / 'screenshots' / name).exists()], 'screenshotIntegrityPassed': evidence_audit['integrityPassed'], 'observedResponsiveFailures': evidence_audit['observedResponsiveFailures'], 'pendingQa': evidence_audit['pending'], 'finalScoredSubmission': False, 'classroomSubmitted': False}
-(output / 'package-review.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+report.update({'finalScoredSubmission': args.final, 'extractedBrowser': browser_check})
+if args.final:
+    report['claimedTotal'] = total
+(output / ('package-final.json' if args.final else 'package-review.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(report, ensure_ascii=True, indent=2))

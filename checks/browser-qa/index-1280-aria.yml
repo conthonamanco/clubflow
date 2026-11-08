@@ -1,0 +1,137 @@
+- link "Đến nội dung chính":
+  - /url: "#main-content"
+- complementary:
+  - link "ClubFlow · Trang đợt tuyển":
+    - /url: "#/"
+    - text: ClubFlow .
+  - paragraph: CLB SÁNG TẠO & KẾT NỐI
+  - navigation "Quy trình tuyển thành viên":
+    - link "Đợt tuyển 01":
+      - /url: "#/"
+    - link "Duyệt hồ sơ 02":
+      - /url: "#/review"
+    - link "Lịch phỏng vấn 03":
+      - /url: "#/scheduling"
+  - paragraph:
+    - text: Một đội ngũ tốt bắt đầu từ những
+    - emphasis: kết nối đúng.
+  - text: MÙA TUYỂN THÀNH VIÊN 2026 MH
+  - strong: Minh Hiển
+  - text: Ban tuyển dụng
+- banner:
+  - paragraph:
+    - text: Chiến dịch /
+    - strong: Thu 2026
+  - text: Executive workspace
+- main:
+  - status:
+    - paragraph: Đã khôi phục toàn bộ bộ dữ liệu mô phỏng.
+    - button "Đóng thông báo"
+  - paragraph: KHÔNG GIAN TUYỂN THÀNH VIÊN / 01 / CAMPAIGN
+  - heading "Thiết lập đợt tuyển" [level=1]
+  - paragraph: Tạo một lời mời rõ ràng. Tìm những người đồng đội phù hợp.
+  - button "Xem trước"
+  - text: Bản nháp
+  - group "Thông tin đợt tuyển":
+    - text: Thông tin đợt tuyển
+    - region "Câu chuyện của đợt tuyển":
+      - text: "01"
+      - heading "Câu chuyện của đợt tuyển" [level=2]
+      - paragraph: Thông tin sẽ xuất hiện trong lời mời ứng tuyển.
+      - text: Tên đợt tuyển *
+      - textbox "Tên đợt tuyển *": Tìm đồng đội, tạo dấu ấn.
+      - text: CLB tổ chức *
+      - textbox "CLB tổ chức *": CLB Sáng tạo & Kết nối
+      - text: Mô tả đợt tuyển *
+      - textbox "Mô tả đợt tuyển *": Một mùa tuyển mới, nhiều câu chuyện mới. Cùng chúng mình biến ý tưởng thành những hoạt động đáng nhớ cho cộng đồng sinh viên.
+      - text: Mở đơn *
+      - textbox "Mở đơn *": 2026-11-01T08:00
+      - text: Đóng đơn *
+      - textbox "Đóng đơn *": 2026-11-07T22:00
+      - text: Hướng dẫn nộp hồ sơ *
+      - textbox "Hướng dẫn nộp hồ sơ *": Gửi CV định dạng PDF (tối đa 5 MB), chia sẻ nguyện vọng trong 300 từ và chọn khung phỏng vấn phù hợp. Mỗi vị trí cần một hồ sơ riêng.
+    - region "Bạn đang tìm ai?":
+      - text: "02"
+      - heading "Bạn đang tìm ai?" [level=2]
+      - paragraph: Ban chuyên môn, vị trí và những kỳ vọng ban đầu.
+      - button "Thêm vị trí"
+      - article:
+        - text: "01"
+        - heading "Cộng tác viên Nội dung và Truyền thông Đa phương tiện" [level=3]
+        - button "Xóa vị trí Cộng tác viên Nội dung và Truyền thông Đa phương tiện": Xóa
+        - text: Ban chuyên môn *
+        - textbox "Ban chuyên môn *": Nội dung & Truyền thông
+        - text: Chỉ tiêu dự kiến *
+        - spinbutton "Chỉ tiêu dự kiến *": "4"
+        - text: Tên vị trí *
+        - textbox "Tên vị trí *": Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+        - text: Mô tả công việc *
+        - textbox "Mô tả công việc *": Lên ý tưởng, viết nội dung và kể những câu chuyện của CLB trên các kênh truyền thông.
+        - text: Yêu cầu & kỹ năng *
+        - textbox "Yêu cầu & kỹ năng *": Yêu thích viết lách, có tinh thần chủ động và sẵn sàng học hỏi.
+      - article:
+        - text: "02"
+        - heading "Cộng tác viên Tổ chức sự kiện" [level=3]
+        - button "Xóa vị trí Cộng tác viên Tổ chức sự kiện": Xóa
+        - text: Ban chuyên môn *
+        - textbox "Ban chuyên môn *": Tổ chức sự kiện
+        - text: Chỉ tiêu dự kiến *
+        - spinbutton "Chỉ tiêu dự kiến *": "5"
+        - text: Tên vị trí *
+        - textbox "Tên vị trí *": Cộng tác viên Tổ chức sự kiện
+        - text: Mô tả công việc *
+        - textbox "Mô tả công việc *": Chuẩn bị hậu cần, xây dựng kịch bản và phối hợp vận hành các hoạt động sinh viên.
+        - text: Yêu cầu & kỹ năng *
+        - textbox "Yêu cầu & kỹ năng *": Giao tiếp rõ ràng, biết làm việc nhóm và quản lý thời gian.
+      - article:
+        - text: "03"
+        - heading "Cộng tác viên Thiết kế" [level=3]
+        - button "Xóa vị trí Cộng tác viên Thiết kế": Xóa
+        - text: Ban chuyên môn *
+        - textbox "Ban chuyên môn *": Thiết kế & Hình ảnh
+        - text: Chỉ tiêu dự kiến *
+        - spinbutton "Chỉ tiêu dự kiến *": "3"
+        - text: Tên vị trí *
+        - textbox "Tên vị trí *": Cộng tác viên Thiết kế
+        - text: Mô tả công việc *
+        - textbox "Mô tả công việc *": Thiết kế ấn phẩm, xây dựng hình ảnh và ghi lại những khoảnh khắc của cộng đồng.
+        - text: Yêu cầu & kỹ năng *
+        - textbox "Yêu cầu & kỹ năng *": Có sản phẩm cá nhân, hiểu bố cục và yêu thích thử nghiệm.
+    - region "Hẹn gặp những đồng đội mới":
+      - text: "03"
+      - heading "Hẹn gặp những đồng đội mới" [level=2]
+      - paragraph: Chuẩn bị khung giờ để ứng viên chọn thời gian rảnh.
+      - text: Bắt đầu phỏng vấn *
+      - textbox "Bắt đầu phỏng vấn *": 2026-11-10T09:00
+      - text: Kết thúc phỏng vấn *
+      - textbox "Kết thúc phỏng vấn *": 2026-11-10T12:00
+      - text: Thời lượng mỗi buổi
+      - combobox "Thời lượng mỗi buổi":
+        - option "15 phút"
+        - option "20 phút" [selected]
+        - option "30 phút"
+    - complementary:
+      - text: MÙA TUYỂN 2026
+      - paragraph:
+        - text: Chỗ cho
+        - emphasis: những ý tưởng mới.
+      - heading "Nhìn lại một chút" [level=2]
+      - term: Vị trí tuyển
+      - definition: "03"
+      - term: Đồng đội dự kiến
+      - definition: "12"
+      - paragraph: Chỉ tiêu để lập kế hoạch. Hồ sơ vẫn được nhận theo thời hạn công bố.
+      - paragraph: ✓ Cấu hình đã đồng bộ
+      - button "Lưu bản nháp"
+      - button "Công bố đợt tuyển"
+  - text: BƯỚC TIẾP THEO
+  - paragraph: Gặp gỡ những ứng viên đầu tiên.
+  - link "Duyệt hồ sơ":
+    - /url: "#/review"
+  - region "Dữ liệu mô phỏng":
+    - heading "Dữ liệu mô phỏng" [level=2]
+    - paragraph: Dữ liệu mô phỏng · Thời điểm 09:00 31/10/26 (UTC+07)
+    - group: Đổi tình huống kiểm tra
+- contentinfo:
+  - strong: ClubFlow
+  - text: · Cùng nhau, làm nên điều đáng nhớ. PA#2 · 24127037 & 24127191

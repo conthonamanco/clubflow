@@ -1,0 +1,8 @@
+Nu HTML Checker result: review-error-dialog
+Local checker version: 26.11.4 (70ae341)
+No HTML was uploaded.
+Source: checks/browser-qa/review-error-dialog.html
+Capture method: Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR
+SHA-256: 3d41ebf6930b98e91b0d85a153129652b1e1363b318b731e91c88462cb857d83
+Errors: 0
+Warnings: 0

@@ -1,0 +1,11 @@
+{
+  "browserVersion": "157.0.8103.38",
+  "observation": [
+    {
+      "id": "KEYBOARD",
+      "status": "fail",
+      "steps": "Tab/Shift+Tab, skip link, route focus, dialog focus containment/Escape and return focus, table keyboard scroll, label activation.",
+      "error": "AssertionError [ERR_ASSERTION]: Tab 13: {\"inside\":false,\"tag\":\"BODY\",\"id\":\"\",\"text\":\"\\n    \u0110\u1ebfn n\u1ed9i dung ch\u00ednhClubFlow.CLB S\u00c1NG T\u1ea0O & K\u1ebeT N\u1ed0I\u0110\u1ee3t tuy\u1ec3n01Duy\u1ec7t\",\"documentFocused\":false}\n    at file:///D:/PA2/scripts/check-browser.mjs:111:491\n    at async run (file:///D:/PA2/scripts/check-browser.mjs:46:25)\n    at async file:///D:/PA2/scripts/check-browser.mjs:109:2"
+    }
+  ]
+}

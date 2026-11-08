@@ -3,30 +3,45 @@
     "page": "index",
     "route": "/",
     "scenario": "campaign-draft",
-    "method": "React server rendering; not a browser DOM capture",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
+    "method": "Actual Chromium DOM inventory from final capture; HTML manifest in checks/rendered/capture-metadata.json",
     "h1Count": 1,
-    "landmarks": true,
-    "fakeHashLinks": false,
-    "characters": 13289
+    "landmarks": {
+      "header": 1,
+      "nav": 1,
+      "main": 1,
+      "footer": 1
+    },
+    "unlabeledControls": []
   },
   {
     "page": "review",
     "route": "/review",
     "scenario": "review-pending",
-    "method": "React server rendering; not a browser DOM capture",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
+    "method": "Actual Chromium DOM inventory from final capture; HTML manifest in checks/rendered/capture-metadata.json",
     "h1Count": 1,
-    "landmarks": true,
-    "fakeHashLinks": false,
-    "characters": 13383
+    "landmarks": {
+      "header": 1,
+      "nav": 1,
+      "main": 1,
+      "footer": 1
+    },
+    "unlabeledControls": []
   },
   {
     "page": "scheduling",
     "route": "/scheduling",
     "scenario": "schedule-conflicts",
-    "method": "React server rendering; not a browser DOM capture",
+    "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
+    "method": "Actual Chromium DOM inventory from final capture; HTML manifest in checks/rendered/capture-metadata.json",
     "h1Count": 1,
-    "landmarks": true,
-    "fakeHashLinks": false,
-    "characters": 20064
+    "landmarks": {
+      "header": 1,
+      "nav": 1,
+      "main": 1,
+      "footer": 1
+    },
+    "unlabeledControls": []
   }
 ]

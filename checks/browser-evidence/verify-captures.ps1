@@ -1,6 +1,9 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $projectPath = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+if (Test-Path -LiteralPath (Join-Path $projectPath 'checks/browser-qa/captures.json')) {
+    throw 'Final native PNG captures exist. This historical JPEG conversion must not overwrite them. Run python scripts/audit-evidence.py instead.'
+}
 
 function Get-PixelHash([System.Drawing.Bitmap] $Bitmap) {
     $rectangle = [Drawing.Rectangle]::new(0, 0, $Bitmap.Width, $Bitmap.Height)

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "fb77fd2646b7b337befada85a64b73c76afd2edf",
-  "checkedAtUtc": "2026-11-08T08:34:22.669819+00:00",
+  "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
+  "checkedAtUtc": "2026-11-08T16:05:34.600497+00:00",
   "nodeVersion": "v24.12.0",
   "dependencies": {
     "react": "19.3.1",
@@ -15,24 +15,44 @@
   "componentChecks": {
     "pass": 17,
     "fail": 0,
-    "report": "checks/component-checks.json"
+    "report": "checks/component-checks.json",
+    "method": "jsdom, supplementary"
   },
-  "htmlCaptureMethod": "React SSR, not browser DOM",
-  "browserResponsiveVerified": false,
+  "browserChecks": {
+    "pass": 16,
+    "fail": 0,
+    "report": "checks/browser-qa/behavior.json",
+    "browserVersion": "157.0.8103.38",
+    "playwrightVersion": "1.65.0"
+  },
+  "browserResponsiveVerified": true,
   "screenshotsCaptured": true,
   "screenshotEvidence": {
-    "sourceHeadAtCapture": "6830a8965a45275f460f253dba47cb2a57c4deb1",
-    "applicationSourceUnchanged": true,
-    "captureDate": "2026-11-08",
     "count": 9,
+    "extraErrorDialogStates": 9,
     "fullPage": true,
-    "widthDefinition": "document.documentElement.clientWidth",
-    "clientWidths": [360, 768, 1280],
-    "innerWidthsIncludingScrollbar": [375, 783, 1295],
-    "metrics": "checks/browser-evidence/capture-metrics.json",
-    "integrity": "checks/browser-evidence/capture-integrity.json",
-    "responsiveResult": "Partial; Scheduling 360 fails page horizontal overflow (scrollWidth 398)",
-    "scope": "Screenshot/geometry/provenance evidence only; remaining QA and full plan not completed"
+    "format": "Native PNG",
+    "cssWidths": [
+      360,
+      768,
+      1280
+    ],
+    "metrics": "checks/browser-qa/captures.json"
   },
+  "htmlCaptureMethod": "Actual Chromium browser DOM with DOCTYPE; six hash-bound documents, including three error/dialog states",
+  "nuResults": {
+    "documents": 6,
+    "errors": 0,
+    "warnings": 0,
+    "checker": "Local official Nu 26.11.4"
+  },
+  "accessibility": {
+    "axeStates": 18,
+    "axeViolations": 0,
+    "computedIncompleteContrastChecks": 30,
+    "chromiumAxTrees": 3,
+    "screenReaderAnnouncementsTested": false
+  },
+  "outsideNetworking": "Blocked by Playwright context routing, retaining only preview origin; service workers blocked; deliberate external probe aborted",
   "classroomSubmitted": false
 }

@@ -1,0 +1,153 @@
+- link "Đến nội dung chính":
+  - /url: "#main-content"
+- complementary:
+  - link "ClubFlow · Trang đợt tuyển":
+    - /url: "#/"
+    - text: ClubFlow .
+  - navigation "Quy trình tuyển thành viên":
+    - link "Đợt tuyển":
+      - /url: "#/"
+    - link "Duyệt hồ sơ":
+      - /url: "#/review"
+    - link "Lịch phỏng vấn":
+      - /url: "#/scheduling"
+- banner:
+  - paragraph:
+    - text: Chiến dịch /
+    - strong: Thu 2026
+  - text: Executive workspace
+- main:
+  - status:
+    - paragraph: Đã khôi phục toàn bộ bộ dữ liệu mô phỏng.
+    - button "Đóng thông báo"
+  - paragraph: KHÔNG GIAN TUYỂN THÀNH VIÊN / 02 / APPLICATIONS
+  - heading "Duyệt hồ sơ ứng tuyển" [level=1]
+  - paragraph: Mỗi hồ sơ là một câu chuyện. Đọc kỹ, ghi chú và chọn bước tiếp theo.
+  - button "Xuất CSV"
+  - group "Thống kê toàn đợt tuyển":
+    - text: Tổng hồ sơ
+    - strong: "10"
+    - paragraph: Hồ sơ theo từng vị trí
+    - text: Ứng viên
+    - strong: "09"
+    - paragraph: Sinh viên khác nhau
+    - text: Chờ duyệt
+    - strong: "02"
+    - paragraph: Cần quyết định vòng CV
+    - text: Qua vòng CV
+    - strong: "06"
+    - paragraph: Đủ điều kiện lập lịch
+  - region "Danh sách hồ sơ":
+    - heading "Danh sách hồ sơ" [level=2]
+    - text: "10"
+    - group "Lọc theo trạng thái CV":
+      - button "Tất cả 10" [pressed]
+      - button "Chờ duyệt 2"
+      - button "Qua vòng CV 6"
+      - button "Đã loại 2"
+    - text: Tìm ứng viên / hồ sơ
+    - searchbox "Tìm ứng viên / hồ sơ"
+    - text: Vị trí
+    - combobox "Vị trí":
+      - option "Tất cả vị trí" [selected]
+      - option "Cộng tác viên Nội dung và Truyền thông Đa phương tiện"
+      - option "Cộng tác viên Tổ chức sự kiện"
+      - option "Cộng tác viên Thiết kế"
+    - text: Sắp xếp
+    - combobox "Sắp xếp":
+      - option "Nộp mới nhất"
+      - option "Nộp sớm nhất" [selected]
+      - option "Tên ứng viên A–Z"
+    - status: 10 hồ sơ khớp bộ lọc · Thống kê phía trên tính toàn đợt tuyển
+    - list:
+      - listitem:
+        - article "Hồ sơ A01":
+          - text: AP
+          - heading "Nguyễn Thị Hoàng Anh Phương" [level=3]
+          - paragraph: DEMO-001 · A01
+          - paragraph: Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+          - text: 10:00 2/11/26 Qua vòng CV
+          - button "Xem hồ sơ A01 của Nguyễn Thị Hoàng Anh Phương" [expanded]: Xem hồ sơ
+      - listitem:
+        - article "Hồ sơ A02":
+          - text: AP
+          - heading "Nguyễn Thị Hoàng Anh Phương" [level=3]
+          - paragraph: DEMO-001 · A02
+          - paragraph: Cộng tác viên Tổ chức sự kiện
+          - text: 10:10 2/11/26 Qua vòng CV
+          - button "Xem hồ sơ A02 của Nguyễn Thị Hoàng Anh Phương": Xem hồ sơ
+      - listitem:
+        - article "Hồ sơ A03":
+          - text: MK
+          - heading "Lê Minh Khôi" [level=3]
+          - paragraph: DEMO-002 · A03
+          - paragraph: Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+          - text: 10:20 2/11/26 Qua vòng CV
+          - button "Xem hồ sơ A03 của Lê Minh Khôi": Xem hồ sơ
+      - listitem:
+        - article "Hồ sơ A04":
+          - text: NM
+          - heading "Phạm Ngọc Mai" [level=3]
+          - paragraph: DEMO-003 · A04
+          - paragraph: Cộng tác viên Tổ chức sự kiện
+          - text: 10:30 2/11/26 Qua vòng CV
+          - button "Xem hồ sơ A04 của Phạm Ngọc Mai": Xem hồ sơ
+      - listitem:
+        - article "Hồ sơ A05":
+          - text: QB
+          - heading "Đặng Quốc Bảo" [level=3]
+          - paragraph: DEMO-004 · A05
+          - paragraph: Cộng tác viên Thiết kế
+          - text: 10:40 2/11/26 Qua vòng CV
+          - button "Xem hồ sơ A05 của Đặng Quốc Bảo": Xem hồ sơ
+    - paragraph: Trang 1 / 2 · 10 hồ sơ
+    - button "Trước" [disabled]
+    - button "Sau"
+  - region "Nguyễn Thị Hoàng Anh Phương":
+    - paragraph: HỒ SƠ A01
+    - button "Đóng chi tiết hồ sơ"
+    - text: AP
+    - heading "Nguyễn Thị Hoàng Anh Phương" [level=2]
+    - paragraph: DEMO-001 · Năm 1
+    - text: Qua vòng CV
+    - term: Ngành học
+    - definition: Công nghệ thông tin
+    - term: GPA
+    - definition: 3.6 / 4.0
+    - term: Email mô phỏng
+    - definition: candidate1@example.invalid
+    - term: Vị trí ứng tuyển
+    - definition: Cộng tác viên Nội dung và Truyền thông Đa phương tiện
+    - heading "Lời nhắn từ ứng viên" [level=3]
+    - blockquote: Mình muốn tham gia CLB để cùng những người bạn có chung tinh thần sáng tạo làm nên các hoạt động có ích. Trong dự án sinh viên gần đây, mình phụ trách lên ý tưởng, phân chia công việc và tổng hợp phản hồi. Mình mong được học cách lắng nghe, thử nghiệm và chịu trách nhiệm đến cùng với sản phẩm của nhóm.
+    - heading "CV đính kèm" [level=3]
+    - strong: Hồ sơ năng lực · PDF
+    - paragraph: CV mẫu, không có dữ liệu cá nhân thật
+    - link "Mở CV mẫu (mở tab mới)":
+      - /url: ./assets/cv/sample-cv.pdf
+    - text: Ghi chú nội bộ
+    - paragraph: Chỉ phục vụ Ban tuyển dụng; không đưa vào CSV.
+    - textbox "Ghi chú nội bộ": Có ví dụ dự án cụ thể, phù hợp để trao đổi thêm ở vòng phỏng vấn.
+    - button "Lưu ghi chú" [disabled]
+    - heading "Các mốc hồ sơ" [level=3]
+    - list:
+      - listitem:
+        - strong: Đã nộp hồ sơ
+        - text: 10:00 2/11/26
+      - listitem:
+        - strong: Đã ghi nhận quyết định CV
+        - text: 10:00 4/11/26
+    - button "Loại hồ sơ"
+    - button "Qua vòng CV"
+    - paragraph: Qua vòng CV là kết quả sàng lọc, chưa phải kết quả trúng tuyển.
+  - text: BƯỚC TIẾP THEO
+  - paragraph: 6 hồ sơ sẵn sàng cho cuộc hẹn tiếp theo.
+  - link "Lập lịch phỏng vấn":
+    - /url: "#/scheduling"
+  - region "Dữ liệu mô phỏng":
+    - heading "Dữ liệu mô phỏng" [level=2]
+    - paragraph: Dữ liệu mô phỏng · Thời điểm 09:00 8/11/26 (UTC+07)
+    - group: Đổi tình huống kiểm tra
+- contentinfo:
+  - strong: ClubFlow
+  - text: · Cùng nhau, làm nên điều đáng nhớ. PA#2 · 24127037 & 24127191

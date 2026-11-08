@@ -3,3 +3,6 @@
 *.png binary
 *.jpg binary
 *.zip binary
+# Preserve raw captured HTML whitespace as evidence.
+checks/rendered/*.html -whitespace
+checks/history/ssr/rendered/*.html -whitespace

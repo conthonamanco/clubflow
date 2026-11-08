@@ -1,0 +1,134 @@
+{
+  "measuredAtUtc": "2026-11-08T15:45:36.139Z",
+  "method": "Headless installed Chrome via user-authorized local Playwright; old dist before rebuilding; CSS probes are temporary DOM styles",
+  "browser": "157.0.8103.38",
+  "baseline": {
+    "innerWidth": 360,
+    "clientWidth": 360,
+    "scrollWidth": 398,
+    "caption": {
+      "text": "L\u00e1\u00bb\u2039ch cho c\u00c3\u00a1c h\u00e1\u00bb\u201c s\u00c6\u00a1 qua v\u00c3\u00b2ng CV c\u00e1\u00bb\u00a7a \u00c4\u2018\u00e1\u00bb\u00a3t tuy\u00e1\u00bb\u0192n hi\u00e1\u00bb\u2021n t\u00e1\u00ba\u00a1i",
+      "scrollWidth": 382,
+      "rect": {
+        "x": 16,
+        "y": 4883.625,
+        "width": 1,
+        "height": 1,
+        "top": 4883.625,
+        "right": 17,
+        "bottom": 4884.625,
+        "left": 16
+      },
+      "offsetParent": "BODY"
+    },
+    "wrapper": {
+      "clientWidth": 326,
+      "scrollWidth": 960
+    }
+  },
+  "probes": [
+    {
+      "css": ".sr-only{overflow:hidden}",
+      "measurement": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "caption": {
+          "text": "L\u00e1\u00bb\u2039ch cho c\u00c3\u00a1c h\u00e1\u00bb\u201c s\u00c6\u00a1 qua v\u00c3\u00b2ng CV c\u00e1\u00bb\u00a7a \u00c4\u2018\u00e1\u00bb\u00a3t tuy\u00e1\u00bb\u0192n hi\u00e1\u00bb\u2021n t\u00e1\u00ba\u00a1i",
+          "scrollWidth": 382,
+          "rect": {
+            "x": 16,
+            "y": 4883.625,
+            "width": 1,
+            "height": 1,
+            "top": 4883.625,
+            "right": 17,
+            "bottom": 4884.625,
+            "left": 16
+          },
+          "offsetParent": "BODY"
+        },
+        "wrapper": {
+          "clientWidth": 326,
+          "scrollWidth": 960
+        }
+      }
+    },
+    {
+      "css": ".table-scroll{position:relative}",
+      "measurement": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "caption": {
+          "text": "L\u00e1\u00bb\u2039ch cho c\u00c3\u00a1c h\u00e1\u00bb\u201c s\u00c6\u00a1 qua v\u00c3\u00b2ng CV c\u00e1\u00bb\u00a7a \u00c4\u2018\u00e1\u00bb\u00a3t tuy\u00e1\u00bb\u0192n hi\u00e1\u00bb\u2021n t\u00e1\u00ba\u00a1i",
+          "scrollWidth": 382,
+          "rect": {
+            "x": 16,
+            "y": 4883.625,
+            "width": 1,
+            "height": 1,
+            "top": 4883.625,
+            "right": 17,
+            "bottom": 4884.625,
+            "left": 16
+          },
+          "offsetParent": "DIV"
+        },
+        "wrapper": {
+          "clientWidth": 326,
+          "scrollWidth": 960
+        }
+      }
+    },
+    {
+      "css": ".sr-only{overflow:hidden;clip-path:inset(50%)} .table-scroll{position:relative}",
+      "measurement": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "caption": {
+          "text": "L\u00e1\u00bb\u2039ch cho c\u00c3\u00a1c h\u00e1\u00bb\u201c s\u00c6\u00a1 qua v\u00c3\u00b2ng CV c\u00e1\u00bb\u00a7a \u00c4\u2018\u00e1\u00bb\u00a3t tuy\u00e1\u00bb\u0192n hi\u00e1\u00bb\u2021n t\u00e1\u00ba\u00a1i",
+          "scrollWidth": 382,
+          "rect": {
+            "x": 16,
+            "y": 4883.625,
+            "width": 1,
+            "height": 1,
+            "top": 4883.625,
+            "right": 17,
+            "bottom": 4884.625,
+            "left": 16
+          },
+          "offsetParent": "DIV"
+        },
+        "wrapper": {
+          "clientWidth": 326,
+          "scrollWidth": 960
+        }
+      }
+    }
+  ],
+  "buildAssets": [
+    {
+      "path": "dist/assets/cv/sample-cv.pdf",
+      "sha256": "2f4c7a39fdf80786152edaf03d9e8a734041957d10f303a809ba2bc0581978b5"
+    },
+    {
+      "path": "dist/assets/favicon.svg",
+      "sha256": "89af3e6af8854683e1bb12eba73cdbf776e5fb80e5d18bb1fc33de85b9b276bc"
+    },
+    {
+      "path": "dist/assets/index-D3c664gU.js",
+      "sha256": "d958ffb1a573be1353101d41817849989e7f52f6a0138d4455b9909e24077e4c"
+    },
+    {
+      "path": "dist/assets/index-Dx-Cd6rc.css",
+      "sha256": "16c5a2a94787753159ae43e9ea4e2543b3148ac5784d016c26b7c3977aabbe22"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "74742ed24630b1083a3f0dbf341e3a68ea262c99f302f4116ddc1fd36d6e9e22"
+    }
+  ]
+}

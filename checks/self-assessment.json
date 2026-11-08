@@ -1,0 +1,57 @@
+{
+  "finalized": true,
+  "sourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
+  "criteria": [
+    {
+      "number": 1,
+      "criterion": "Three linked ClubFlow screens",
+      "maximum": 20,
+      "claimed": 20,
+      "evidence": "PROTOTYPE.md; browser-qa/behavior.json TC-01–TC-14; fix-these-checklist.md"
+    },
+    {
+      "number": 2,
+      "criterion": "Responsive at 360/768/1280",
+      "maximum": 25,
+      "claimed": 24,
+      "evidence": "Nine current native PNGs; responsive-checks.md; browser-qa/captures.json, including nine error/dialog states"
+    },
+    {
+      "number": 3,
+      "criterion": "Semantic, valid HTML",
+      "maximum": 20,
+      "claimed": 20,
+      "evidence": "Six local Nu results (0 errors/0 warnings), browser DOM hashes; actual Chromium AX trees; keyboard case"
+    },
+    {
+      "number": 4,
+      "criterion": "Design you can check",
+      "maximum": 10,
+      "claimed": 9,
+      "evidence": "CSS tokens; 18 axe states (0 violations); 30 computed contrast checks; body 16 px, targets ≥44 px"
+    },
+    {
+      "number": 5,
+      "criterion": "Brief and rules",
+      "maximum": 10,
+      "claimed": 10,
+      "evidence": "brief.md and AGENTS.md; rules-first commit c91af10, with operative constraints recorded before implementation"
+    },
+    {
+      "number": 6,
+      "criterion": "AI-LOG",
+      "maximum": 10,
+      "claimed": 10,
+      "evidence": "AI-LOG.md; actual Nu, mobile overflow, modal focus, contrast and label-in-name failures and corrections"
+    },
+    {
+      "number": 7,
+      "criterion": "Commit history",
+      "maximum": 5,
+      "claimed": 5,
+      "evidence": ".git; c91af10, fb3f49b, b4b9da1, 98e99e9, b65bd73, 08eaa60"
+    }
+  ],
+  "total": 98,
+  "classroomSubmitted": false
+}

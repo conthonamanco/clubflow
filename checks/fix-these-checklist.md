@@ -1,18 +1,18 @@
-# ClubFlow “Fix these” review
+# ClubFlow Fix these review — final build
 
-| Brief problem | Implementation / observed evidence | Browser status |
-| --- | --- | --- |
-| Inconsistent dates | One campaign timeline; model validates close/interview ordering; fixed demo clock disclosed | Pending visual review |
-| Wrong Review title | Review h1 and document title describe application review; no Draft Campaign badge | Observed in three captured Review states; full behavior audit pending |
-| Drawer obscures list | Details stay in page flow; wide-screen side-by-side layout | A01 shown below list at 360/768 and beside list at 1280; no overlay in captured states |
-| Scheduling counts disagree | Counts derive from eligible rows; conflict preset checked as 4 Proposed + 2 Conflict + 2 Unassigned = 8 | Observed in Browser AX/captures; no manual regeneration test in screenshot pass |
-| Fake conflict | A01/A02 share an applicant and overlapping time; both rows flagged; three resource/adjacency tests pass | Restored preset displays reciprocal applicant-overlap reasons at 09:00–09:20; manual overlap tests pending |
-| Sample role overlap | Applicant S IDs and interviewer I IDs use different fictional people | Data/source checked |
-| Verified claims outside scope | No student/account/attachment verification claim in the UI | Source checked; final visual pending |
-| Template footer | ClubFlow/team footer replaces old copyright/legal/support links | Observed in nine full-page captures |
+| Brief problem | Final evidence |
+| --- | --- |
+| Inconsistent dates | Shared campaign timeline and disclosed fixed demo clock; TC-02/03 and domain validation; three restored states identified in responsive-checks.md |
+| Wrong Review title | Correct Review h1/document title in browser DOM, all three Review screenshots and Chromium AX tree |
+| Drawer obscures list | In-flow details below the list at 360/768, beside it at 1280; measured nonintersecting rectangles; all three Review images |
+| Scheduling counts disagree | Restored conflict preset shows 8 = 4 Proposed + 2 Conflict + 2 Unassigned; derived counts; TC-06/09/13 |
+| Fake conflict | A01/A02 actually share an applicant/time; reciprocal reasons; TC-07 manual overlap and valid adjacency; domain tests cover applicant/interviewer/room overlaps |
+| Sample role overlap | Separate fictional applicant and interviewer IDs/people in demoData.js; real restored names visible in the timetable |
+| Verified claims outside scope | No account/student/attachment verification claim; local fictional PDF and frontend-only limitations disclosed |
+| Template footer | ClubFlow/team footer visible in all nine final full-page images, without copied legal/support links |
 
-Screenshot-only continuation: see `responsive-checks.md` and
-`browser-evidence/`. This table does not sign off the entire brief. New observed
-defect QA-SHOT-01 remains open: Scheduling at clientWidth 360 reports scrollWidth
-398. Source corrections and full remaining QA were outside the user's latest
-scope; no fix or final score was applied.
+QA-SHOT-01 is resolved: old build 398/360, final build 360/360. Caption clipping
+is local to screen-reader-only text; no page wrapper hides overflow. Additional
+native modal focus, contrast and label-in-name defects were corrected and are
+recorded in AI-LOG.md and browser-qa/ evidence. Chromium scope and screen-reader
+testing limits remain explicit; Classroom upload is not part of these passes.

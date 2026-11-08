@@ -1,0 +1,8 @@
+Nu HTML Checker result: index-error-dialog
+Local checker version: 26.11.4 (70ae341)
+No HTML was uploaded.
+Source: checks/browser-qa/index-error-dialog.html
+Capture method: Browser DOM via Playwright page.content(): DOCTYPE plus current document HTML, not SSR
+SHA-256: 80c1540b61a8c7e5d1b83c1f026ccc7803b3fb245955ac0117f909ccab607053
+Errors: 0
+Warnings: 0

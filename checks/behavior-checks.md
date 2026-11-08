@@ -1,40 +1,42 @@
-# Behavior verification
+# Final behavior verification
 
-Date: 8 November 2026. Source: current implementation; see build-metadata.json
-for the source commit. Evidence: domain-tests.txt and component-checks.json.
+Source/build: 08eaa60f03a5e2d21d2d1c6b308afa52759e4537; installed Chrome 157.0.8103.38, local Playwright
+1.65.0, production dist. Exact checks/observations and time:
+[behavior.json](browser-qa/behavior.json). No backend or real applicant data.
 
-Domain tests use Node's built-in test runner. Component tests use real React
-events/state in jsdom with simulated dialog/download primitives. They do not
-measure layout or prove native browser keyboard/download behavior.
-
-| Case | Observed automated result | Remaining browser work |
+| Case | Result | Actual browser steps |
 | --- | --- | --- |
-| TC-01 | All three fresh simulated routes initialize the same 10/9 snapshot; hash navigation changes the rendered page without reseeding | Direct production URL loads in browser |
-| TC-02 | Publish leaves zero applications; explicit restore loads 10; cancel restore preserves data | Native dialog/focus and visual empty states |
-| TC-03 | Missing name, invalid timeline and fractional quota are blocked; entered values retained | Error focus/readability at all widths |
-| TC-04 | Reject A01 leaves A02 Shortlisted; subsequent decision gives 1 Pending, 6 Shortlisted, 3 Rejected | Browser profile/decision interactions |
-| TC-05 | Search/filter/sort/pagination work; closing details preserves search; CSV includes all filtered rows and excludes notes/CV path | Actual downloaded CSV and local PDF open |
-| TC-06 | Deterministic first-fit gives six valid assignments; working generation is not persisted before Save | Browser generation/save response |
-| TC-07 | Applicant/interviewer/room overlap flags both sessions; adjacency is allowed; manual UI overlap marks two rows | Inspect explanations and resolve dialogs visually |
-| TC-08 | Missing interviewer/shared time/room gives Unassigned without Reject; reasons rendered | Browser config editing |
-| TC-09 | Reject removes the saved assignment; newly shortlisted application starts Unassigned | Cross-route browser roundtrip |
-| TC-10 | Duration/room/availability changes invalidate old slots; confirmation blocked | Browser error and table layout |
-| TC-11 | Open period, pending review, Unassigned and Conflict independently block the domain action; UI shows blocking reasons | Native confirmation sequence |
-| TC-12 | Unsaved navigation supports discard, regenerate cancel preserves data, manual edit/save survives remount | Real reload/close warning, storage and downloads |
-| TC-13 | Confirmed survives JSON roundtrip/remount; business actions reject writes; UI disables campaign/schedule controls and makes notes read-only | Native reload and browser interactions |
-| TC-14 | No shortlisted applications displays the skip state and no confirmation action | Visual empty state |
+| TC-01 | Pass | Fresh direct production visits to every route; navigate and compare the stored snapshot. |
+| TC-02 | Pass | Restore draft, preview, publish, open empty Review; cancel and accept explicit restore. |
+| TC-03 | Pass | Clear required name and enter fractional quota; publication blocked with values retained. |
+| TC-04 | Pass | Reject A01 without changing same-student A02; shortlist pending A07. |
+| TC-05 | Pass | Search, open/close profile, save/discard note, filter/sort/pagination; download CSV and open local CV. |
+| TC-06 | Pass | Generate six valid slots, reload before Save to prove generation was unsaved, regenerate and save. |
+| TC-07 | Pass | Edit A02 into A01 applicant overlap; verify both rows; restore and verify adjacent sessions. |
+| TC-08 | Pass | Remove all interviewer position mappings through checkboxes, generate, inspect real Unassigned reasons. |
+| TC-09 | Pass | Save generated schedule, reject A01 in Review, return and confirm assignment removed. |
+| TC-10 | Pass | Invalidate saved sessions by duration, active room and interviewer availability changes. |
+| TC-11 | Pass | Block confirmation for open applications, pending decisions, conflicts and unassigned rows. |
+| TC-12 | Pass | Unsaved navigation discard, regeneration cancel, manual save/reload and native beforeunload. |
+| TC-13 | Pass | Confirm all eight valid sessions; verify locks on every route and after native reload. |
+| TC-14 | Pass | Restore no-shortlisted demo; inspect skip state and absence of confirmation control. |
+| KEYBOARD | Pass | Tab/Shift+Tab, skip link, route focus, dialog focus containment/Escape and return focus, table keyboard scroll, label activation. |
+| DOWNLOAD-OFFLINE | Pass | Download real schedule CSV; abort a deliberate outside-network probe; direct-load routes with outside requests blocked. |
 
-Additional regressions passed: cleared dates remain renderable; uppercase Đ
-search normalizes; same-preset reset clears filters; corrupted storage recovers;
-storage write failure does not report successful durable saving. Simulated DOM
-semantic checks require one h1, sequential headings, landmarks and associated
-labels on all controls in each route.
+Actual CSV downloads are retained as browser-qa/review-filtered.csv (two filtered
+application rows, no internal note/CV path) and schedule.csv (eight rows). The
+local CV link opened a new browser tab and its PDF signature was checked. Native
+beforeunload occurred after editing, then reload restored the saved duration.
+The confirmed lock survived all routes and reload. Each test used an isolated
+profile and explicit UI demo restore; navigation never seeded demo data.
 
-Final complete browser status for every case: **pending**. The later
-screenshot-only continuation explicitly restored three presets, sorted Review
-oldest first, opened A01, and expanded Scheduling availability to create the
-nine required images. These setup actions and the displayed counts/warnings
-are recorded in responsive-checks.md and browser-evidence/; they are not a full
-execution of TC-01–TC-14. Native behavior and remaining acceptance cases were
-not signed off. Do not turn automated results or screenshots into a broader
-claim that native browser interaction or all responsive QA passed.
+Complementary checks: 16 Node domain tests and 17 React/jsdom component checks
+pass. Domain tests cover all three overlap resources, adjacent slots, shared
+availability, immutable state, confirmation gates and safe CSV. Component checks
+also cover same-preset reset, corrupted storage and simulated write failure;
+those storage-failure injections were not repeated as native-browser failures.
+See domain-tests.txt and component-checks.json for their precise scope.
+
+Initial harness failures are retained in behavior-initial.json and described in
+AI-LOG.md. Current results are from the final build. No error is hidden by
+relabeling an unrun case. Accessibility and offline limits are stated separately.

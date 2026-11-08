@@ -1,48 +1,54 @@
-# Semantic and accessibility checks
+# Final semantic and accessibility checks
 
-## Screenshot-only Browser observations — 8 November 2026
+Source: 08eaa60f03a5e2d21d2d1c6b308afa52759e4537. Three browser DOM documents plus three validation/dialog
+documents pass official local Nu 26.11.4: 0 errors and 0 warnings each. See
+validator-*.txt/json and rendered/capture-metadata.json. The manifest binds
+each actual DOCTYPE/HTML capture to its hash and source commit. No HTML was
+uploaded to a public service. Earlier SSR captures are in history/ssr/.
 
-Nine actual Browser AX snapshots and DOM geometry inventories are now saved in
-`checks/browser-evidence/`. They show one h1 per route, sequential headings,
-one header/nav/main/footer, and computed body font size 16 px. In the captured
-states, visible standalone targets measure at least 44 px high. Scheduling
-checkbox squares are 20 px, with enclosing labels at least 44 px high at 360.
-Review A01 has an accessible heading, named close control and labeled note field;
-Scheduling exposes the labeled scrollable table and warning text. Profile open
-focus was observed on `application-detail-title` while preparing the images.
+Actual Chromium Accessibility.getFullAXTree snapshots are saved as
+browser-qa/index-chromium-ax.json, review-chromium-ax.json and
+scheduling-chromium-ax.json. All have one h1 and the expected landmarks/names.
+DOM inventories at all nine widths show sequential headings, visible associated
+labels, real action buttons and navigation anchors. Decorative SVGs are hidden
+from accessibility; the app has no content images requiring missing alt text.
 
-These are limited state observations. They do not complete Tab/Shift+Tab,
-skip-link activation, dialog containment/Escape/return focus, native downloads,
-screen reader announcements, computed state contrast or browser HTML validation.
-The pending list below remains the broader audit backlog. Existing Nu files
-still describe React SSR captures and were not overwritten or relabeled.
+## Keyboard observations
 
-## Completed automated/source checks
+The KEYBOARD case in browser-qa/behavior.json checks Shift+Tab from the brand
+to the skip link, its visible 3 px focus outline, Enter focusing main, route
+changes focusing h1, initial dialog focus, 18 successive Tab steps plus Shift+Tab,
+Escape and return to the exact invoking button. ArrowRight scrolls the timetable
+while focus stays in its labeled region. Clicking checkbox label text toggles it.
+Profile open/close focus is checked separately in TC-05.
 
-- Three React SSR documents each contain header/nav/main/footer and one h1.
-- Nu found two invalid generic-div aria-label uses on Review and one on
-  Scheduling; group roles corrected them. All three final SSR documents have
-  0 errors and 0 warnings with local Nu 26.11.4.
-- Simulated component tests check sequential headings, associated labels and
-  landmarks. Native input/label markup and grouped checkbox fieldsets are used.
-- Buttons perform actions; anchors navigate. No main-flow href="#" exists.
-- A skip link focuses main; route changes focus the page title; profile opening
-  focuses its heading. These actions have not yet been checked in a real browser.
-- Dialogs use native dialog/showModal, labeled headings and Escape cancellation.
-- Status badges include words and table warnings include reasons, not color alone.
-- Focus-visible styles are present. Header cells have scope; CV link identifies
-  its new-tab behavior. Decorative SVGs are aria-hidden.
-- All 20 declared CSS contrast pairs in contrast.json exceed 4.5:1. This is a
-  numerical palette audit, not a computed-style audit of every rendered state.
+The first actual modal check observed Tab leaving the document at the boundary;
+explicit boundary wrapping corrects it. Escape cleanup now restores a connected
+invoker, or the page heading when that invoker was removed. Both pass on the final
+build. Native disabled/read-only locks are checked after confirmation and reload.
 
-## Pending in a real browser
+## Rendered contrast and label-in-name
 
-- Accessibility pane names/roles/heading order and visible label clicking.
-- Tab/Shift+Tab order, skip link, route/title focus and profile return focus.
-- Dialog initial focus, focus containment, Escape and return to the invoking control.
-- Screen reader announcement of errors/status updates and disabled/read-only states.
-- Computed 16 px body text, actual target dimensions and actual state contrast.
-- Browser outerHTML validation of each final route, including open details/dialogs.
+axe-core WCAG 2 A/AA and 2.1 A/AA scans report zero violations in all 18 states:
+nine screen/width combinations plus nine error/dialog states. Exact results,
+including incomplete items, remain in browser-qa/axe.json. Initial failures are
+preserved in axe-before-corrections.json. The desktop nav-number opacity caused
+4.32:1 contrast; removing it restores the inherited color. Scheduling action
+names now include their visible labels (Xử lý/Sửa lịch/Xếp lịch/Xóa khung giờ).
 
-SSR validation is supplementary evidence. The rendered-browser validation
-required by the rubric has not been falsely claimed as complete.
+Thirty incomplete color-contrast items were checked using actual computed text
+colors and alpha-composited ancestor backgrounds in the matching browser states.
+All exceed 4.5:1 (minimum 5.83:1).
+No sampled ancestor opacity or background image makes those calculations
+ambiguous. Some table text is intentionally clipped by the internal scroller;
+some modal text caused axe overlap uncertainty. The corresponding colors and
+three modal viewport images were inspected; incomplete items are not silently
+deleted or described as automatic axe passes. See computed-accessibility.json.
+The 20-pair declared-color audit is supplementary, not the sole contrast evidence.
+
+## Limits
+
+This is tested Chromium keyboard/DOM/AX/computed-color behavior. No claim of
+screen-reader announcements, complete WCAG conformance or all-browser coverage.
+Normal, focus, error and modal states were sampled; every conceivable hover or
+assistive-technology combination was not exercised.

@@ -1,39 +1,41 @@
 # PA#2 — Responsive prototype
 
 Team: Trần Minh Hiển (24127037), Võ Nguyên Khoa (24127191).
+Final self-assessment after browser QA, not an official course mark.
+Verified runtime source: 08eaa60f03a5e2d21d2d1c6b308afa52759e4537. Machine-readable sum: checks/self-assessment.json.
 
-**Status: draft, awaiting real-browser QA. No final point claims yet.**
-Source implementation and local automated checks are complete. Nine actual
-browser screenshots, AX snapshots and geometry are supplied, but Scheduling
-360 has 38 px of document overflow. Browser behavior, keyboard, DOM validation
-and offline QA remain incomplete. A review archive must
-not be renamed into a scored submission by inserting an invented total.
+| # | Criterion | Maximum | Claimed | Evidence |
+| --- | --- | ---: | ---: | --- |
+| 1 | Three linked ClubFlow screens | 20 | 20 | PROTOTYPE.md; browser-qa/behavior.json TC-01–TC-14; fix-these-checklist.md |
+| 2 | Responsive at 360/768/1280 | 25 | 24 | Nine current native PNGs; responsive-checks.md; browser-qa/captures.json, including nine error/dialog states |
+| 3 | Semantic, valid HTML | 20 | 20 | Six local Nu results (0 errors/0 warnings), browser DOM hashes; actual Chromium AX trees; keyboard case |
+| 4 | Design you can check | 10 | 9 | CSS tokens; 18 axe states (0 violations); 30 computed contrast checks; body 16 px, targets ≥44 px |
+| 5 | Brief and rules | 10 | 10 | brief.md and AGENTS.md; rules-first commit c91af10, with operative constraints recorded before implementation |
+| 6 | AI-LOG | 10 | 10 | AI-LOG.md; actual Nu, mobile overflow, modal focus, contrast and label-in-name failures and corrections |
+| 7 | Commit history | 5 | 5 | .git; c91af10, fb3f49b, b4b9da1, 98e99e9, b65bd73, 08eaa60 |
+| | Total | 100 | 98 | Sum of the seven evidence-based claims above |
 
-| # | Criterion | Maximum | Claimed | Evidence currently available |
-| --- | --- | ---: | --- | --- |
-| 1 | Three linked ClubFlow screens | 20 | Pending | src/pages/, src/App.jsx, checks/behavior-checks.md, checks/component-checks.json |
-| 2 | Responsive at 360/768/1280 | 25 | Pending | Nine screenshots and measurements in checks/responsive-checks.md; eight captured states have no page overflow, Scheduling 360 fails (398 > 360) |
-| 3 | Semantic, valid HTML | 20 | Pending | checks/validator-*.txt/json: 0 errors on React SSR captures; browser DOM/Accessibility inspection pending |
-| 4 | Design you can check | 10 | Pending | CSS tokens, calculated contrast.json; browser body text 16 px and sampled standalone targets ≥44 px; computed state contrast/keyboard audit pending |
-| 5 | Brief and rules | 10 | Pending | brief.md, AGENTS.md, first commit c91af10; actual Vietnamese instruction is faithfully translated and identified |
-| 6 | AI-LOG | 10 | Pending | AI-LOG.md includes real Nu failures, corrections and checking limits |
-| 7 | Commit history | 5 | Pending | .git; initial rules commit then domain/Campaign/Review/Scheduling and correction commits |
-| | Total | 100 | Not finalized | Fill only after completing the outstanding QA/evidence |
+Responsive/design scores are conservative upper-band claims. All required
+widths pass; responsive verification is limited to emulated Chromium viewports,
+not physical-device coverage. The CSS has a consistent token scale with a few
+alignment exceptions (40 px search-icon padding, -20 px timeline positioning),
+so we leave one design point for refinement. No known contrast or overflow
+failure remains in the final measured states. The grader's own run takes priority.
 
 ## What we did not manage
 
-The connected desktop capture pass supplied nine screenshots and actual
-responsive measurements. Their current hashes and build correspondence pass
-the file-only audit in checks/evidence-audit.json. This does not resolve
-QA-SHOT-01 or complete native keyboard/dialog/download behavior,
-network-disabled browser execution or browser-DOM validation. The current IDE
-continuation reports "The browser access host is unavailable". Additional
-results mentioned by the user have not yet been located or verified.
-Classroom upload and receipt have not occurred. See checks/execution-status.md.
+No backend, authentication, real recruitment or other out-of-scope portal.
+Screen-reader announcements, physical devices and additional browser engines
+were not tested; automated axe passes do not imply complete WCAG conformance.
+The public HTML upload was rejected by automatic approval review; the official
+Nu checker ran locally against hash-bound browser DOM instead. Classroom upload
+and receipt remain pending. Packaging alone is not submission.
 
 ## What we would do differently
 
-Connect the desktop browser before implementation so each page can receive its
-required viewport/keyboard checks immediately. Keep the pure domain/component
-tests as complementary evidence and record the captured build for every image.
-Both members must review/explain AI-produced code before the final submission.
+Arrange an authorized working browser before implementation and check computed
+contrast/accessible names while each screen is built. The initial palette-only
+check missed an opacity effect and screenshot-only QA found overflow without
+isolating its source. Local Chromium diagnosis identified the caption, and native
+keyboard checks found real modal focus issues that jsdom could not prove.
+Both team members still need to review and explain the AI-produced code.
