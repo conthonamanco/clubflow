@@ -20,3 +20,10 @@ Asked for: Implement the approved six-preset data contract, CV decisions, schedu
 Kept: Separate applicant/application IDs, derived status counts, interval overlap checks and deterministic first-fit.
 Changed: Split pure business functions from the React provider so the scheduling and confirmation rules can be checked with Node's test runner.
 Rejected: Seeding on route changes and giving the two applications of one student a shared CV decision. Domain tests are run before the foundation commit; browser checks remain pending until a browser connects.
+
+## 2026-11-08 — Campaign screen
+Tool: Codex.
+Asked for: Build the campaign configuration, dynamic positions, draft saving, preview and publication flow in plan.md.
+Kept: Plain CSS tokens, visible labels, native form controls and real links to Review.
+Changed: Published campaigns use Save Changes and show their actual status; the initial preset already contains received applications, while the Draft preset stays empty after publication.
+Rejected: Automatically adding sample applications on Publish. The existing 14 domain tests pass; full visual and rendered-HTML verification follows integration.
