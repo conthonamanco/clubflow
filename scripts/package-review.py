@@ -1,7 +1,11 @@
 """Create and verify a local review archive, without claiming final submission."""
 from pathlib import Path
 from datetime import datetime, timezone
-import hashlib, json, subprocess, zipfile
+import hashlib, json, subprocess, zipfile, threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.request import urlopen
+from urllib.parse import quote
 
 root = Path(__file__).resolve().parents[1]
 output = root / 'submission'
@@ -38,7 +42,27 @@ for original in included:
 git = subprocess.run(['git', '-c', f'safe.directory={checkout.as_posix()}', 'log', '--format=%h %s'], cwd=checkout, capture_output=True, text=True, encoding='utf-8', check=True)
 fsck = subprocess.run(['git', '-c', f'safe.directory={checkout.as_posix()}', 'fsck', '--full'], cwd=checkout, capture_output=True, text=True, encoding='utf-8')
 assert fsck.returncode == 0, fsck.stderr
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(checkout / 'dist')))
+thread = threading.Thread(target=server.serve_forever, daemon=True)
+thread.start()
+http_files = 0
+try:
+    for path in (checkout / 'dist').rglob('*'):
+        if not path.is_file():
+            continue
+        url = f'http://127.0.0.1:{server.server_port}/' + quote(path.relative_to(checkout / 'dist').as_posix())
+        with urlopen(url, timeout=10) as response:
+            assert response.status == 200
+            assert response.read() == path.read_bytes(), f'HTTP mismatch: {path}'
+        http_files += 1
+finally:
+    server.shutdown()
+    server.server_close()
+    thread.join()
 expected = [f'{page}-{width}.png' for page in ['index','review','scheduling'] for width in [360,768,1280]]
-report = {'artifact': str(archive), 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'bytes': archive.stat().st_size, 'fileCount': len(included), 'byteComparison': 'pass', 'zipCrc': 'pass', 'extractedGitFsck': 'pass', 'gitLog': git.stdout.splitlines(), 'extractedDirectory': str(checkout), 'missingScreenshots': [name for name in expected if not (checkout / 'screenshots' / name).exists()], 'finalScoredSubmission': False, 'classroomSubmitted': False}
+report = {'artifact': str(archive), 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'bytes': archive.stat().st_size, 'fileCount': len(included), 'byteComparison': 'pass', 'zipCrc': 'pass', 'extractedGitFsck': 'pass', 'extractedHttpAssets': {'status': 'pass', 'files': http_files, 'method': 'Local static HTTP response/byte comparison, not browser execution'}, 'gitLog': git.stdout.splitlines(), 'extractedDirectory': str(checkout), 'missingScreenshots': [name for name in expected if not (checkout / 'screenshots' / name).exists()], 'finalScoredSubmission': False, 'classroomSubmitted': False}
 (output / 'package-review.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(report, ensure_ascii=True, indent=2))

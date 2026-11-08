@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "fb77fd2646b7b337befada85a64b73c76afd2edf",
+  "checkedAtUtc": "2026-11-08T08:34:22.669819+00:00",
+  "nodeVersion": "v24.12.0",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "7.3.7"
+  },
+  "domainTests": {
+    "pass": 16,
+    "fail": 0,
+    "report": "checks/domain-tests.txt"
+  },
+  "componentChecks": {
+    "pass": 17,
+    "fail": 0,
+    "report": "checks/component-checks.json"
+  },
+  "htmlCaptureMethod": "React SSR, not browser DOM",
+  "browserResponsiveVerified": false,
+  "screenshotsCaptured": false,
+  "classroomSubmitted": false
+}

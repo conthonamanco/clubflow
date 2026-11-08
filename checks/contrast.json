@@ -1,0 +1,145 @@
+{
+  "method": "WCAG relative luminance computed for declared CSS pairs; not a computed-style browser audit",
+  "pairs": [
+    {
+      "name": "Main text",
+      "text": "#202c29",
+      "background": "#ffffff",
+      "ratio": 14.45,
+      "pass": true
+    },
+    {
+      "name": "Secondary text",
+      "text": "#5b6862",
+      "background": "#ffffff",
+      "ratio": 5.83,
+      "pass": true
+    },
+    {
+      "name": "Secondary on paper",
+      "text": "#5b6862",
+      "background": "#fafaf6",
+      "ratio": 5.57,
+      "pass": true
+    },
+    {
+      "name": "Navigation",
+      "text": "#4f5f56",
+      "background": "#f1f3ed",
+      "ratio": 6.05,
+      "pass": true
+    },
+    {
+      "name": "Primary button",
+      "text": "#ffffff",
+      "background": "#183c35",
+      "ratio": 12.09,
+      "pass": true
+    },
+    {
+      "name": "Primary hover",
+      "text": "#ffffff",
+      "background": "#28564b",
+      "ratio": 8.32,
+      "pass": true
+    },
+    {
+      "name": "Selected filter",
+      "text": "#183c35",
+      "background": "#eff3ec",
+      "ratio": 10.77,
+      "pass": true
+    },
+    {
+      "name": "Input label",
+      "text": "#354a40",
+      "background": "#ffffff",
+      "ratio": 9.52,
+      "pass": true
+    },
+    {
+      "name": "Shortlisted / Confirmed",
+      "text": "#24583b",
+      "background": "#e5f0e8",
+      "ratio": 7.09,
+      "pass": true
+    },
+    {
+      "name": "Conflict / Rejected",
+      "text": "#953526",
+      "background": "#fdece6",
+      "ratio": 6.51,
+      "pass": true
+    },
+    {
+      "name": "Pending / Unassigned",
+      "text": "#80521a",
+      "background": "#fff0d7",
+      "ratio": 5.96,
+      "pass": true
+    },
+    {
+      "name": "Proposed",
+      "text": "#345780",
+      "background": "#e8eff9",
+      "ratio": 6.43,
+      "pass": true
+    },
+    {
+      "name": "Danger text",
+      "text": "#9f3329",
+      "background": "#fff0eb",
+      "ratio": 6.35,
+      "pass": true
+    },
+    {
+      "name": "Warning text",
+      "text": "#785224",
+      "background": "#fff8e9",
+      "ratio": 6.55,
+      "pass": true
+    },
+    {
+      "name": "SOP",
+      "text": "#4f5f51",
+      "background": "#f5f6ef",
+      "ratio": 6.25,
+      "pass": true
+    },
+    {
+      "name": "Row reasons",
+      "text": "#805227",
+      "background": "#fff6ef",
+      "ratio": 6.24,
+      "pass": true
+    },
+    {
+      "name": "Illustration heading",
+      "text": "#183c35",
+      "background": "#dce6d5",
+      "ratio": 9.4,
+      "pass": true
+    },
+    {
+      "name": "Table heading",
+      "text": "#5b6862",
+      "background": "#f2f4ed",
+      "ratio": 5.26,
+      "pass": true
+    },
+    {
+      "name": "Confirmation banner",
+      "text": "#183c35",
+      "background": "#e8f1e3",
+      "ratio": 10.44,
+      "pass": true
+    },
+    {
+      "name": "File icon",
+      "text": "#924828",
+      "background": "#f7e7dc",
+      "ratio": 5.48,
+      "pass": true
+    }
+  ]
+}

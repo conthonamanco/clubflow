@@ -1,0 +1,17 @@
+Nu HTML Checker result: review
+Local checker version: 26.11.4 (70ae341)
+No HTML was uploaded.
+Source: checks/rendered/review.html
+Capture method: React server rendering, NOT a browser DOM capture.
+Browser-rendered verification remains required.
+Errors: 0
+Warnings: 0
+
+info: line 4: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 5: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 6: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 7: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 9: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+info: line 14: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.

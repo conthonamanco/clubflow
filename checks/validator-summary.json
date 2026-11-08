@@ -1,0 +1,20 @@
+[
+  {
+    "page": "index",
+    "errors": 0,
+    "warnings": 0,
+    "source": "React SSR"
+  },
+  {
+    "page": "review",
+    "errors": 0,
+    "warnings": 0,
+    "source": "React SSR"
+  },
+  {
+    "page": "scheduling",
+    "errors": 0,
+    "warnings": 0,
+    "source": "React SSR"
+  }
+]

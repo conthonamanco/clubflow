@@ -1,0 +1,73 @@
+{
+  "method": "React component integration in jsdom; dialog/download APIs simulated. No layout, real focus trap, browser screenshots or network-off validation.",
+  "results": [
+    {
+      "id": "TC-01 simulated direct routes and navigation",
+      "status": "pass"
+    },
+    {
+      "id": "TC-02 publication, explicit demo restore and cancel",
+      "status": "pass"
+    },
+    {
+      "id": "TC-03 invalid publication preserves entered values",
+      "status": "pass"
+    },
+    {
+      "id": "TC-04 review decisions stay application-specific",
+      "status": "pass"
+    },
+    {
+      "id": "TC-05 search, close details, pagination and filtered CSV",
+      "status": "pass"
+    },
+    {
+      "id": "TC-06 generation only persists after Save Changes",
+      "status": "pass"
+    },
+    {
+      "id": "TC-07 manual edit reports both applicant-overlap rows",
+      "status": "pass"
+    },
+    {
+      "id": "TC-08 unavailable resources show real reasons",
+      "status": "pass"
+    },
+    {
+      "id": "TC-09 decisions invalidate an existing saved assignment",
+      "status": "pass"
+    },
+    {
+      "id": "TC-10 changed duration invalidates old slots",
+      "status": "pass"
+    },
+    {
+      "id": "TC-11 confirmation gates show distinct reasons",
+      "status": "pass"
+    },
+    {
+      "id": "TC-12 navigation discard, regenerate cancel and manual save/reload",
+      "status": "pass"
+    },
+    {
+      "id": "TC-13 confirmed lock persists across all routes and remount",
+      "status": "pass"
+    },
+    {
+      "id": "TC-14 no shortlisted applications skips confirmation",
+      "status": "pass"
+    },
+    {
+      "id": "Resetting the same preset clears UI filters; corrupted storage recovers",
+      "status": "pass"
+    },
+    {
+      "id": "Storage write failure never reports a successful save",
+      "status": "pass"
+    },
+    {
+      "id": "Semantic structure: labeled controls, one h1 and sequential headings",
+      "status": "pass"
+    }
+  ]
+}

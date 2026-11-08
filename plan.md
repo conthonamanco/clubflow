@@ -1,7 +1,7 @@
 # Kế hoạch thực hiện PA#2 — ClubFlow Responsive Prototype
 
 **Ngày lập:** 08/11/2026.  
-**Trạng thái:** Kế hoạch triển khai; chưa thực hiện các giai đoạn xây dựng, kiểm thử hoặc nộp bài.  
+**Trạng thái:** Đã triển khai ba màn hình, build và kiểm tra tự động; đang chờ Browser thật để hoàn tất responsive, bằng chứng và chấm điểm. Chưa nộp Classroom.  
 **Học phần:** CSC13008 — 24KTPM1.  
 **Quy mô:** Nhóm 2 thành viên; PA#2 chiếm 3% điểm học phần, chấm trên thang 100.  
 **Hạn nộp:** 22:00, thứ Hai, ngày 09/11/2026, giờ Việt Nam (UTC+07:00).  
@@ -31,7 +31,22 @@ Mục tiêu là hoàn thành đúng ba màn hình theo luồng:
 
 Ba màn hình phải liên kết đúng, có nội dung ClubFlow thực tế, dùng được ở 360, 768 và 1280 px, đạt W3C 0 errors và có bằng chứng kiểm tra. Nhóm sử dụng AI trong quá trình thực hiện, lưu prompt thật, ghi nhật ký và kiểm tra những gì AI tạo ra.
 
-Tài liệu này chỉ là kế hoạch. Các mục chưa được thực hiện đều để ở trạng thái chưa hoàn thành; không xem kế hoạch là bằng chứng kiểm thử hoặc bằng chứng đã đạt điểm.
+Các phần dưới giữ phạm vi và lịch dự kiến đã chốt. Tiến độ thực tế được cập nhật ở mục 1.1; kết quả phải đối chiếu với file trong `checks/`, không dùng kế hoạch làm bằng chứng đã đạt điểm. Các checkbox nghiệm thu chưa xác minh trong Browser vẫn để trống.
+
+### 1.1. Tiến độ thực hiện ngày 08/11/2026
+
+| Hạng mục | Kết quả thực tế | Bằng chứng / phần còn lại |
+| --- | --- | --- |
+| Repository, rules, brief và AI log | Đã tạo và commit rules trước khi triển khai | `AGENTS.md`, `brief.md`, `AI-LOG.md`, `.git`; giữ danh tính Git đang cấu hình của Hiển, ghi rõ Codex thực hiện |
+| Ba màn hình và tích hợp | Đã triển khai React/Vite/CSS thuần; các thao tác chính hoạt động trong kiểm tra component | `src/`; nhật ký kiểm tra tại `checks/component-checks.json`; cần kiểm tra lại trong Browser thật |
+| Nghiệp vụ và dữ liệu | 16 kiểm thử domain đạt; đủ sáu bộ demo, lưu/khôi phục, xếp lịch và khóa Confirmed | `tests/domain.test.js`, `checks/domain-tests.txt` |
+| Build và tài nguyên | Build thành công; HTTP phục vụ đúng năm file build, có CV PDF cục bộ | `dist/`, `checks/build-assets.json`; chưa xác minh khi chặn mạng trong Browser |
+| Semantic và Nu Validator | Ba bản HTML React SSR đạt 0 errors, 0 warnings bằng Nu cục bộ | `checks/validator-*.txt/json`; vẫn cần outerHTML từ Browser và Accessibility pane |
+| Responsive / ảnh | CSS đã có các bố cục và sửa vị trí hình trang trí; chưa đo viewport thật | Chín ô mục 11.1 và chín ảnh vẫn chờ; xem `checks/responsive-checks.md` |
+| Tài liệu và tự chấm | Đã có hướng dẫn, báo cáo kiểm tra và bản nháp tự chấm tiếng Anh | `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md`; chưa claim tổng điểm khi còn thiếu QA |
+| Đóng gói và nộp | Đã tạo và giải nén thử gói review có source, dist và Git; so sánh byte, ZIP CRC và Git fsck đạt | `submission/ClubFlow-review.zip`, `submission/package-review.json`; chưa phải ZIP có tổng điểm, chưa upload Classroom |
+
+Chi tiết và giới hạn kiểm chứng được ghi trong `checks/execution-status.md`. Các kiểm tra jsdom dùng DOM giả lập; không thay ảnh responsive, thao tác bàn phím native hay trình duyệt tắt mạng. Việc gửi HTML ra W3C công khai bị xét duyệt tự động từ chối; đã dùng Nu chính thức chạy cục bộ, không tải nội dung dự án lên dịch vụ ngoài.
 
 ## 2. Phương án kỹ thuật và phạm vi
 
@@ -170,13 +185,13 @@ Ghi chú:
 
 ### 5.1. Việc cần làm trước khi triển khai màn hình
 
-- [ ] Dùng repository của nhóm, xác định người phụ trách từng phần.
-- [ ] Chốt stack, route, cấu trúc dữ liệu và các file dùng chung.
-- [ ] Chốt hợp đồng dữ liệu, thao tác cập nhật state và người phụ trách từng file theo mục 6.5–6.6 và 13.2 trước khi chia việc.
-- [ ] Viết `AGENTS.md` ở root.
-- [ ] Chuẩn bị prompt triển khai thật trong `brief.md`.
-- [ ] Bắt đầu `AI-LOG.md` theo template.
-- [ ] Tạo commit khởi đầu PA#2 chứa rules và định hướng trước khi triển khai các trang.
+- [x] Dùng repository của nhóm, xác định người phụ trách từng phần; ghi riêng việc Codex thực hiện trong phiên này.
+- [x] Chốt stack, route, cấu trúc dữ liệu và các file dùng chung.
+- [x] Chốt hợp đồng dữ liệu, thao tác cập nhật state và các file dùng chung theo mục 6.5–6.6.
+- [x] Viết `AGENTS.md` ở root.
+- [x] Ghi yêu cầu thật và bản dịch được nhận diện rõ trong `brief.md`, không bịa prompt tiếng Anh.
+- [x] Bắt đầu `AI-LOG.md` theo template.
+- [x] Tạo commit khởi đầu PA#2 chứa rules và định hướng trước khi triển khai các trang.
 
 ### 5.2. Nội dung bắt buộc của rules và prompt
 
@@ -485,7 +500,7 @@ Mỗi ca bắt đầu bằng khôi phục bộ dữ liệu được chỉ địn
 | TC-13 | `schedule-valid`: xác nhận, đi qua cả ba route, tải lại và mở trực tiếp từng route | Lịch vẫn Confirmed; cấu hình, quyết định CV, nội dung hồ sơ và lịch bị khóa; không chỉnh/tạo lại lịch bằng action; vẫn xem và xuất lịch được |
 | TC-14 | `no-shortlisted`: mở Scheduling | Hiển thị không cần phỏng vấn; không tạo assignment và không yêu cầu xác nhận lịch rỗng |
 
-Ghi vào `checks/behavior-checks.md`: mã ca, bộ dữ liệu/biến thể, bước thực hiện, kết quả thực tế, đạt/chưa đạt, người kiểm tra và commit/build. Hiện toàn bộ các ca là **chưa chạy**. Dùng các ca thuật toán để kiểm tra trực tiếp hàm khi phù hợp; các ca điều hướng, lưu và khóa phải được kiểm tra thêm trong trình duyệt.
+Ghi vào `checks/behavior-checks.md`: mã ca, bộ dữ liệu/biến thể, bước thực hiện, kết quả thực tế, đạt/chưa đạt, người kiểm tra và commit/build. Các ca đã có kết quả kiểm tra domain/component tại `checks/behavior-checks.md` và `checks/component-checks.json`; lượt xác minh bằng Browser thật vẫn **chưa chạy**. Dùng các ca thuật toán để kiểm tra trực tiếp hàm khi phù hợp; các ca điều hướng, lưu và khóa phải được kiểm tra thêm trong trình duyệt.
 
 ## 11. Giai đoạn 7 — Responsive, semantic, W3C và kiểm tra offline
 

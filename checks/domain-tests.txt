@@ -1,0 +1,24 @@
+﻿✔ all six presets are coherent; default is 10 applications, 9 people, 6 eligible (10.1694ms)
+✔ TC-02: publishing a draft does not manufacture applications (0.834ms)
+✔ TC-03: publication rejects missing fields, invalid dates and fractional quotas (0.8512ms)
+✔ TC-04: decisions affect only one application of the same applicant (0.7119ms)
+✔ TC-06: first-fit is deterministic, respects eligibility and creates no conflicts (15.8561ms)
+✔ TC-07: real applicant, interviewer and room overlaps flag both sessions (0.9855ms)
+✔ TC-07: adjacent sessions sharing resources do not overlap (0.4115ms)
+✔ TC-08: no qualified interviewer, shared time or room leaves applications eligible (8.5761ms)
+✔ TC-09: rejecting a scheduled application removes its slot; newly eligible starts unassigned (2.8352ms)
+✔ TC-10: changing duration, room and availability revalidates existing assignments (3.6983ms)
+✔ TC-11: confirmation independently blocks open period, pending review, unassigned and conflicts (2.5687ms)
+✔ TC-12/13: saved schedule survives JSON roundtrip, confirmation locks every mutation (2.4617ms)
+✔ TC-14: no shortlisted applications skips confirmation (0.6724ms)
+✔ referential integrity, immutable snapshots and safe CSV (0.7381ms)
+✔ TC-05: normalized search, combined filters, sorting and complete filtered CSV (1.3446ms)
+✔ cleared date controls stay renderable and Vietnamese uppercase search normalizes (0.3853ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.1319
