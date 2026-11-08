@@ -1,0 +1,7 @@
+node_modules/
+dist/
+tmp/
+submission/
+*.log
+.env*
+!.env.example
