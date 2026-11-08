@@ -13,3 +13,10 @@ Asked for: Carry out the approved plan; the actual instruction and its translati
 Kept: React/Vite/plain CSS, six demo snapshots and the requested repository layout.
 Changed: Initial filesystem inspection found no source or Git repository, so prepared project rules, dependency manifest and this log before implementation.
 Rejected: Inventing an English user prompt, assigning AI-produced commits to Khoa, or claiming Classroom submission before it happens.
+
+## 2026-11-08 — Shared domain and demo data
+Tool: Codex.
+Asked for: Implement the approved six-preset data contract, CV decisions, scheduling rules and browser persistence.
+Kept: Separate applicant/application IDs, derived status counts, interval overlap checks and deterministic first-fit.
+Changed: Split pure business functions from the React provider so the scheduling and confirmation rules can be checked with Node's test runner.
+Rejected: Seeding on route changes and giving the two applications of one student a shared CV decision. Domain tests are run before the foundation commit; browser checks remain pending until a browser connects.

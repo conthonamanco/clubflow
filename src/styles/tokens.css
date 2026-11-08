@@ -1,0 +1,10 @@
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --ink: #202c29; --muted: #5b6862; --green: #183c35; --green-hover: #28564b;
+  --paper: #fafaf6; --surface: #fff; --line: #dce2da; --tint: #eff3ec;
+  --accent: #e9bda0; --danger: #9f3329; --danger-bg: #fff0eb;
+  --radius: 12px; --radius-sm: 8px; --shadow: 0 4px 24px #1d3d3010;
+  color: var(--ink); background: var(--paper); font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px; font-synthesis: none; text-rendering: optimizeLegibility;
+}
