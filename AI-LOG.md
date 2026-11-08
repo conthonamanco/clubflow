@@ -41,3 +41,17 @@ Asked for: Implement scheduling configuration, first-fit generation, manual edit
 Kept: One common duration, existing rooms, separate interviewer assignments and real conflict reasons from shared functions.
 Changed: Editing uses a working copy; generating/replacing a draft does not persist until Save Changes. Confirmation requires a saved draft and reruns all checks in the domain action.
 Rejected: Treating confirmation as recruitment acceptance, allowing edits after Confirmed, or hiding the mobile table overflow across the whole page. The table gets its own labeled, keyboard-focusable scrolling region.
+
+## 2026-11-08 — Validation and corrections
+Tool: Codex.
+Asked for: Check the completed implementation and fix observed problems before packaging.
+Kept: Local-only assets and pure business tests; 16 domain tests pass after adding date-clearing and uppercase Vietnamese search regressions.
+Changed: Local Nu 26.11.4 found two errors on Review and one on Scheduling: aria-label on generic divs without a valid role. Added group roles and a heading for the demo section. Code review also caught invalid-date rendering, uppercase Đ normalization, stale UI after resetting the same preset, and misleading save-success messages on storage failure; corrected each.
+Rejected: Uploading rendered project HTML after automatic approval review rejected external disclosure to the public W3C service. Used the official Nu checker locally instead. Current HTML captures are React SSR output; browser DOM captures, nine screenshots and visual/keyboard verification are still pending a browser connection. No substitute screenshots are fabricated.
+
+## 2026-11-08 — Component integration and responsive source pass
+Tool: Codex.
+Asked for: Verify the fourteen acceptance flows and correct cross-screen behavior before final browser QA.
+Kept: Real React event/state handling in a temporary jsdom test environment; runtime dependencies remain React and React DOM only.
+Changed: The test harness initially asserted two hash navigations before the asynchronous hashchange event completed; it now waits for the selected navigation item or unsaved dialog. Static layout review found the decorative ring div extended beyond its card, so moved its bounding box inside the illustration. Formatted source for review and classroom explanation.
+Rejected: Calling a simulated DOM a browser or using its output as responsive screenshots. Dialog show/close and download APIs are simulated in these component checks; actual keyboard focus, geometry, offline browser operation and screenshots remain to be checked in Browser.

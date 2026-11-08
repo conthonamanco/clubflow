@@ -27,6 +27,8 @@ Disclose demo time and frontend-only persistence. Do not use real applicant data
 ## Never list
 
 - No additional runtime framework, CSS framework or unplanned dependency.
+- Verification/formatting utilities may be installed under ignored tmp/; keep
+  them outside the application's runtime manifest and disclose their limits.
 - No CDN, external fonts, analytics, remote assets or fake main-flow controls.
 - No global overflow-x:hidden, CSS !important or fixed page width.
 - No navigation-only onclick buttons; use working hash anchors.

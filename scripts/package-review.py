@@ -1,0 +1,44 @@
+"""Create and verify a local review archive, without claiming final submission."""
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib, json, subprocess, zipfile
+
+root = Path(__file__).resolve().parents[1]
+output = root / 'submission'
+output.mkdir(exist_ok=True)
+archive = output / 'ClubFlow-review.zip'
+directories = {'.git', 'src', 'public', 'dist', 'checks', 'screenshots', 'tests', 'scripts'}
+included = []
+for item in root.iterdir():
+    if item.is_dir() and item.name in directories:
+        included.extend(p for p in item.rglob('*') if p.is_file() and not p.is_symlink())
+    elif item.is_file() and (item.suffix in {'.md', '.pdf', '.json', '.html', '.js'} or item.name == '.gitignore'):
+        included.append(item)
+assert any(p.relative_to(root).parts[0] == '.git' for p in included), 'Missing Git history'
+assert (root / 'dist/index.html') in included, 'Missing build'
+with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+    for path in sorted(included):
+        relative = path.relative_to(root)
+        assert not any(part in {'node_modules', 'tmp', 'submission'} for part in relative.parts)
+        assert not path.name.startswith('.env')
+        z.write(path, 'ClubFlow/' + relative.as_posix())
+extracted = root / 'tmp' / 'review-extracted' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+assert extracted.resolve().is_relative_to((root / 'tmp').resolve())
+extracted.mkdir(parents=True)
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None, 'CRC failure'
+    assert all(not Path(name).is_absolute() and '..' not in Path(name).parts for name in z.namelist())
+    z.extractall(extracted)
+checkout = extracted / 'ClubFlow'
+for name in ['AGENTS.md','PROTOTYPE.md','brief.md','AI-LOG.md','SELF_ASSESSMENT_REPORT.md','dist/index.html','.git/HEAD']:
+    assert (checkout / name).is_file(), name
+for original in included:
+    copied = checkout / original.relative_to(root)
+    assert original.read_bytes() == copied.read_bytes(), f'Extracted mismatch: {copied}'
+git = subprocess.run(['git', '-c', f'safe.directory={checkout.as_posix()}', 'log', '--format=%h %s'], cwd=checkout, capture_output=True, text=True, encoding='utf-8', check=True)
+fsck = subprocess.run(['git', '-c', f'safe.directory={checkout.as_posix()}', 'fsck', '--full'], cwd=checkout, capture_output=True, text=True, encoding='utf-8')
+assert fsck.returncode == 0, fsck.stderr
+expected = [f'{page}-{width}.png' for page in ['index','review','scheduling'] for width in [360,768,1280]]
+report = {'artifact': str(archive), 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'bytes': archive.stat().st_size, 'fileCount': len(included), 'byteComparison': 'pass', 'zipCrc': 'pass', 'extractedGitFsck': 'pass', 'gitLog': git.stdout.splitlines(), 'extractedDirectory': str(checkout), 'missingScreenshots': [name for name in expected if not (checkout / 'screenshots' / name).exists()], 'finalScoredSubmission': False, 'classroomSubmitted': False}
+(output / 'package-review.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(report, ensure_ascii=True, indent=2))
