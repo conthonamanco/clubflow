@@ -21,6 +21,8 @@ Open http://127.0.0.1:4173/#/ with JavaScript enabled.
 - [Execution status](checks/execution-status.md): work completed and still pending.
 - [Plan](plan.md): approved scope and schedule.
 
-The source and production build are implemented. Browser visual verification,
-nine responsive screenshots and Classroom submission remain pending. See the
-execution report before treating this folder as a final submission.
+The final build passes the documented local Chromium QA, with nine current
+native screenshots and browser-DOM Nu results. The prepared archive is
+`submission/24127037-24127191_98.zip` (98 is the team's self-assessment, not an
+official mark). Classroom upload and receipt remain pending. See the execution
+report and external `submission/package-final.json` for exact verification scope.

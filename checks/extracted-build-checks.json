@@ -1,0 +1,128 @@
+{
+  "verifiedAtUtc": "2026-11-08T16:08:27.578303+00:00",
+  "runtimeSourceCommit": "08eaa60f03a5e2d21d2d1c6b308afa52759e4537",
+  "method": "Actual first scored archive extracted to a new directory, all included file bytes/CRCs and Git fsck checked, then five HTTP assets and nine Chromium direct-route/width executions verified. Final repack after documentation updates is separately recorded in external submission/package-final.json.",
+  "zipCrc": "pass",
+  "allIncludedFileBytes": "pass",
+  "gitFsck": "pass",
+  "extractedHttpAssets": {
+    "status": "pass",
+    "files": 5,
+    "method": "Local static HTTP response/byte comparison, not browser execution"
+  },
+  "extractedBrowser": {
+    "method": "Real headless Chrome executes extracted production dist served from a separate temporary directory; outside-origin HTTP(S) blocked; no npm runtime/install in extracted folder",
+    "checks": [
+      {
+        "route": "/",
+        "width": 360,
+        "status": "pass",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "h1Count": 1,
+        "mainTextLength": 2218,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/review",
+        "width": 360,
+        "status": "pass",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "h1Count": 1,
+        "mainTextLength": 1529,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/scheduling",
+        "width": 360,
+        "status": "pass",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "h1Count": 1,
+        "mainTextLength": 3333,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/",
+        "width": 768,
+        "status": "pass",
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "h1Count": 1,
+        "mainTextLength": 2218,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/review",
+        "width": 768,
+        "status": "pass",
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "h1Count": 1,
+        "mainTextLength": 1529,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/scheduling",
+        "width": 768,
+        "status": "pass",
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "h1Count": 1,
+        "mainTextLength": 3333,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/",
+        "width": 1280,
+        "status": "pass",
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "h1Count": 1,
+        "mainTextLength": 2218,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/review",
+        "width": 1280,
+        "status": "pass",
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "h1Count": 1,
+        "mainTextLength": 1529,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      },
+      {
+        "route": "/scheduling",
+        "width": 1280,
+        "status": "pass",
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "h1Count": 1,
+        "mainTextLength": 3333,
+        "applications": 10,
+        "background": "rgb(250, 250, 246)",
+        "stylesheets": 1
+      }
+    ],
+    "pageErrors": []
+  },
+  "classroomSubmitted": false
+}

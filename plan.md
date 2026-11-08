@@ -1,7 +1,7 @@
 # Kế hoạch thực hiện PA#2 — ClubFlow Responsive Prototype
 
 **Ngày lập:** 08/11/2026.  
-**Trạng thái:** Đã sửa lỗi tràn ngang, hoàn tất QA cục bộ và chụp lại 9 ảnh PNG thật; tự chấm 98/100. Đang kiểm tra gói cuối; chưa nộp Classroom.
+**Trạng thái:** Đã sửa lỗi tràn ngang, hoàn tất QA cục bộ và chụp lại 9 ảnh PNG thật; tự chấm 98/100. Đã kiểm tra ZIP cuối bằng giải nén và Browser; chưa nộp Classroom.
 **Học phần:** CSC13008 — 24KTPM1.  
 **Quy mô:** Nhóm 2 thành viên; PA#2 chiếm 3% điểm học phần, chấm trên thang 100.  
 **Hạn nộp:** 22:00, thứ Hai, ngày 09/11/2026, giờ Việt Nam (UTC+07:00).  
@@ -44,7 +44,7 @@ Các phần dưới giữ phạm vi và lịch dự kiến đã chốt. Tiến �
 | HTML / Nu | Sáu HTML DOM thật từ trình duyệt đạt 0 errors, 0 warnings, gồm ba trạng thái lỗi/dialog | `checks/validator-*.txt/json`, `checks/rendered/capture-metadata.json` |
 | Build / mạng ngoài | Năm tài nguyên khớp build; ba route chạy khi chặn request ngoài localhost; CSV/CV thật hoạt động | `checks/build-assets.json`, `checks/offline-checks.md` |
 | Tài liệu / tự chấm | Đã cập nhật bốn tài liệu tiếng Anh; tự chấm 98/100 theo bằng chứng | `SELF_ASSESSMENT_REPORT.md`, `checks/self-assessment.json` |
-| Đóng gói / Classroom | Đang tạo và kiểm tra ZIP cuối; chưa upload hoặc có biên nhận Classroom | `submission/package-final.json` sẽ ghi kết quả thực tế |
+| Đóng gói / Classroom | ZIP cuối đã qua CRC, so sánh byte, Git fsck, 5 tài nguyên HTTP và 9 lượt mở bản giải nén bằng Chromium; chưa nộp Classroom | `checks/extracted-build-checks.json`, `submission/package-final.json` |
 
 Source runtime đã kiểm tra: `08eaa60f03a5e2d21d2d1c6b308afa52759e4537`. Người dùng đã cho phép Playwright cục bộ
 khi Browser host không kết nối; công cụ chỉ nằm trong `tmp/`, không đổi dependency
@@ -358,14 +358,14 @@ Các action nghiệp vụ cũng phải kiểm tra khóa Confirmed, không chỉ 
 
 ### 7.1. Nội dung và hành vi
 
-- [ ] Tên đợt tuyển, CLB, mô tả và hướng dẫn nộp hồ sơ.
-- [ ] Thời điểm mở/đóng đơn thống nhất với các trang khác.
-- [ ] Ban và vị trí: tên, chỉ tiêu, mô tả công việc, yêu cầu/kỹ năng.
-- [ ] Thông tin ngày và khung phỏng vấn để chuẩn bị availability.
-- [ ] Save as Draft lưu trạng thái nháp trong phạm vi prototype.
-- [ ] Preview hiển thị nội dung ứng viên sẽ thấy, không mở thêm một màn hình chính ngoài scope.
-- [ ] Publish kiểm tra điều kiện và phản hồi rõ ràng.
-- [ ] Liên kết Applications mở đúng Review của cùng campaign.
+- [x] Tên đợt tuyển, CLB, mô tả và hướng dẫn nộp hồ sơ.
+- [x] Thời điểm mở/đóng đơn thống nhất với các trang khác.
+- [x] Ban và vị trí: tên, chỉ tiêu, mô tả công việc, yêu cầu/kỹ năng.
+- [x] Thông tin ngày và khung phỏng vấn để chuẩn bị availability.
+- [x] Save as Draft lưu trạng thái nháp trong phạm vi prototype.
+- [x] Preview hiển thị nội dung ứng viên sẽ thấy, không mở thêm một màn hình chính ngoài scope.
+- [x] Publish kiểm tra điều kiện và phản hồi rõ ràng.
+- [x] Liên kết Applications mở đúng Review của cùng campaign.
 
 ### 7.2. Điều kiện kiểm tra
 
@@ -383,16 +383,16 @@ Các action nghiệp vụ cũng phải kiểm tra khóa Confirmed, không chỉ 
 
 ### 8.1. Nội dung và hành vi
 
-- [ ] Tiêu đề Application Review đúng, không còn tiêu đề hoặc badge Draft của màn hình tạo đợt.
-- [ ] Thống kê tổng hồ sơ, tổng ứng viên và trạng thái CV.
-- [ ] Tìm kiếm, lọc theo vị trí/trạng thái, sắp xếp và phân trang.
-- [ ] Danh sách thể hiện ứng viên, vị trí, thời điểm nộp, trạng thái.
-- [ ] Chi tiết hồ sơ có thông tin sinh viên, SOP, CV, mốc nộp/duyệt, ghi chú nội bộ.
-- [ ] CV mở được từ file cục bộ.
-- [ ] Shortlist/Reject cập nhật đúng một hồ sơ và số liệu liên quan.
-- [ ] Xuất CSV theo phạm vi lọc, với thông tin phù hợp.
-- [ ] Đóng chi tiết giữ bộ lọc hiện tại.
-- [ ] Khi có Shortlisted, liên kết Continue mở Scheduling cùng đợt.
+- [x] Tiêu đề Application Review đúng, không còn tiêu đề hoặc badge Draft của màn hình tạo đợt.
+- [x] Thống kê tổng hồ sơ, tổng ứng viên và trạng thái CV.
+- [x] Tìm kiếm, lọc theo vị trí/trạng thái, sắp xếp và phân trang.
+- [x] Danh sách thể hiện ứng viên, vị trí, thời điểm nộp, trạng thái.
+- [x] Chi tiết hồ sơ có thông tin sinh viên, SOP, CV, mốc nộp/duyệt, ghi chú nội bộ.
+- [x] CV mở được từ file cục bộ.
+- [x] Shortlist/Reject cập nhật đúng một hồ sơ và số liệu liên quan.
+- [x] Xuất CSV theo phạm vi lọc, với thông tin phù hợp.
+- [x] Đóng chi tiết giữ bộ lọc hiện tại.
+- [x] Khi có Shortlisted, liên kết Continue mở Scheduling cùng đợt.
 
 ### 8.2. Drawer responsive
 
@@ -420,18 +420,18 @@ Không dùng overlay che phần lớn danh sách. Thông tin và thao tác phả
 
 ### 9.1. Nội dung và hành vi
 
-- [ ] Ngày phỏng vấn, khoảng giờ, thời lượng chung 15/20/30 phút.
-- [ ] Phân công interviewer theo vị trí; một người có thể phụ trách nhiều vị trí.
-- [ ] Nhập/chỉnh thời gian rảnh interviewer; sử dụng availability ứng viên từ dữ liệu mẫu.
-- [ ] Chọn phòng từ danh mục có sẵn.
-- [ ] Generate tạo lịch cho hồ sơ Shortlisted bằng cách chọn tuần tự tổ hợp hợp lệ đầu tiên.
-- [ ] Proposed, Conflict, Unassigned và lý do cụ thể.
-- [ ] Edit, Resolve, Assign Slot; kiểm tra lại sau mỗi thay đổi.
-- [ ] Hỏi xác nhận trước khi tạo lại và thay thế bản nháp đang có.
-- [ ] Save Changes lưu nháp, không tự xác nhận.
-- [ ] Xuất bảng lịch ra file có thể mở được.
-- [ ] Approve & Confirm kiểm tra điều kiện và hiển thị tóm tắt trước xác nhận.
-- [ ] Confirmed chuyển các phần liên quan sang read-only.
+- [x] Ngày phỏng vấn, khoảng giờ, thời lượng chung 15/20/30 phút.
+- [x] Phân công interviewer theo vị trí; một người có thể phụ trách nhiều vị trí.
+- [x] Nhập/chỉnh thời gian rảnh interviewer; sử dụng availability ứng viên từ dữ liệu mẫu.
+- [x] Chọn phòng từ danh mục có sẵn.
+- [x] Generate tạo lịch cho hồ sơ Shortlisted bằng cách chọn tuần tự tổ hợp hợp lệ đầu tiên.
+- [x] Proposed, Conflict, Unassigned và lý do cụ thể.
+- [x] Edit, Resolve, Assign Slot; kiểm tra lại sau mỗi thay đổi.
+- [x] Hỏi xác nhận trước khi tạo lại và thay thế bản nháp đang có.
+- [x] Save Changes lưu nháp, không tự xác nhận.
+- [x] Xuất bảng lịch ra file có thể mở được.
+- [x] Approve & Confirm kiểm tra điều kiện và hiển thị tóm tắt trước xác nhận.
+- [x] Confirmed chuyển các phần liên quan sang read-only.
 
 ### 9.2. Ràng buộc xếp lịch
 
@@ -466,12 +466,12 @@ Không diễn giải xác nhận lịch là công bố trúng tuyển. Thống k
 
 ### 10.1. Kiểm tra luồng
 
-- [ ] Mở được trực tiếp cả ba route bằng dữ liệu xác định.
-- [ ] Liên kết chính đi đúng màn hình, đúng campaign.
-- [ ] Không có `href="#"`, route/file thiếu hoặc nút chuyển trang không đúng semantic trên luồng chính.
-- [ ] Chuyển màn hình không tự tạo ứng viên hoặc tự duyệt hồ sơ.
-- [ ] Dữ liệu, thống kê và trạng thái nhất quán sau thao tác.
-- [ ] Không đưa toàn bộ hành động cốt lõi vào “Not wired yet”.
+- [x] Mở được trực tiếp cả ba route bằng dữ liệu xác định.
+- [x] Liên kết chính đi đúng màn hình, đúng campaign.
+- [x] Không có `href="#"`, route/file thiếu hoặc nút chuyển trang không đúng semantic trên luồng chính.
+- [x] Chuyển màn hình không tự tạo ứng viên hoặc tự duyệt hồ sơ.
+- [x] Dữ liệu, thống kê và trạng thái nhất quán sau thao tác.
+- [x] Không đưa toàn bộ hành động cốt lõi vào “Not wired yet”.
 
 ### 10.2. Đủ tám mục “Fix these”
 
@@ -507,7 +507,7 @@ Mỗi ca bắt đầu bằng khôi phục bộ dữ liệu được chỉ địn
 | TC-13 | `schedule-valid`: xác nhận, đi qua cả ba route, tải lại và mở trực tiếp từng route | Lịch vẫn Confirmed; cấu hình, quyết định CV, nội dung hồ sơ và lịch bị khóa; không chỉnh/tạo lại lịch bằng action; vẫn xem và xuất lịch được |
 | TC-14 | `no-shortlisted`: mở Scheduling | Hiển thị không cần phỏng vấn; không tạo assignment và không yêu cầu xác nhận lịch rỗng |
 
-Ghi vào `checks/behavior-checks.md`: mã ca, bộ dữ liệu/biến thể, bước thực hiện, kết quả thực tế, đạt/chưa đạt, người kiểm tra và commit/build. Các ca đã có kết quả kiểm tra domain/component tại `checks/behavior-checks.md` và `checks/component-checks.json`; lượt xác minh bằng Browser thật vẫn **chưa chạy**. Dùng các ca thuật toán để kiểm tra trực tiếp hàm khi phù hợp; các ca điều hướng, lưu và khóa phải được kiểm tra thêm trong trình duyệt.
+Ghi vào `checks/behavior-checks.md`: mã ca, bộ dữ liệu/biến thể, bước thực hiện, kết quả thực tế, đạt/chưa đạt, người kiểm tra và commit/build. Các ca đã có kết quả kiểm tra domain/component tại `checks/behavior-checks.md` và `checks/component-checks.json`; lượt xác minh Chromium thật đã hoàn tất theo phạm vi được ghi rõ trong `checks/browser-qa/behavior.json`. Dùng các ca thuật toán để kiểm tra trực tiếp hàm khi phù hợp; các ca điều hướng, lưu và khóa đã được kiểm tra thêm trong Chromium thật.
 
 ## 11. Giai đoạn 7 — Responsive, semantic, W3C và kiểm tra offline
 
@@ -515,9 +515,9 @@ Ghi vào `checks/behavior-checks.md`: mã ca, bộ dữ liệu/biến thể, bư
 
 | Màn hình | 360 px | 768 px | 1280 px |
 | --- | --- | --- | --- |
-| Campaign | Chưa kiểm tra | Chưa kiểm tra | Chưa kiểm tra |
-| Review | Chưa kiểm tra | Chưa kiểm tra | Chưa kiểm tra |
-| Scheduling | Chưa kiểm tra | Chưa kiểm tra | Chưa kiểm tra |
+| Campaign | Đạt | Đạt | Đạt |
+| Review | Đạt | Đạt | Đạt |
+| Scheduling | Đạt | Đạt | Đạt |
 
 Ở mỗi tổ hợp cần kiểm tra:
 
@@ -539,15 +539,15 @@ Không dùng `overflow-x: hidden` ở `html`, `body` hoặc wrapper để che n�
 
 ### 11.2. Semantic và Accessibility
 
-- [ ] Dùng `header`, `nav`, `main`, `footer` đúng vai trò.
-- [ ] Mỗi màn hình đúng một `h1`, không bỏ cấp heading.
-- [ ] Action dùng button; điều hướng dùng anchor/router link hoặc submit form phù hợp.
-- [ ] Mọi input có label hiển thị, gắn đúng; bấm chữ label kích hoạt input.
-- [ ] Ảnh có alt phù hợp; hình trang trí có alt rỗng nếu thích hợp.
-- [ ] Bảng có header tương ứng và ngữ cảnh rõ ràng.
-- [ ] Focus nhìn thấy; thứ tự focus hợp lý; thao tác chính dùng được bằng bàn phím.
-- [ ] Body text ≥16 px; body text và button đạt tương phản ≥4.5:1.
-- [ ] Kiểm tra Accessibility pane bên cạnh W3C, vì HTML hợp lệ chưa chắc semantic đúng.
+- [x] Dùng `header`, `nav`, `main`, `footer` đúng vai trò.
+- [x] Mỗi màn hình đúng một `h1`, không bỏ cấp heading.
+- [x] Action dùng button; điều hướng dùng anchor/router link hoặc submit form phù hợp.
+- [x] Mọi input có label hiển thị, gắn đúng; bấm chữ label kích hoạt input.
+- [x] Ảnh có alt phù hợp; hình trang trí có alt rỗng nếu thích hợp.
+- [x] Bảng có header tương ứng và ngữ cảnh rõ ràng.
+- [x] Focus nhìn thấy; thứ tự focus hợp lý; thao tác chính dùng được bằng bàn phím.
+- [x] Body text ≥16 px; body text và button đạt tương phản ≥4.5:1.
+- [x] Kiểm tra cây Accessibility thực của Chromium qua CDP, cùng dữ liệu vai trò/nhãn tương ứng trong pane, bên cạnh W3C. Không khai là đã dùng giao diện pane hay trình đọc màn hình.
 
 ### 11.3. W3C đối với React
 
@@ -720,15 +720,15 @@ MSSV đã theo thứ tự tăng dần. `<total>` là tổng điểm thực tế 
 
 ### 16.2. Kiểm tra trước đóng gói
 
-- [ ] Source mở/build được theo tài liệu.
-- [ ] `dist/` là build sau lần sửa cuối và chạy được khi chặn mạng ngoài.
-- [ ] Có rules file tại root.
-- [ ] Đủ bốn tài liệu tiếng Anh.
-- [ ] Có chín ảnh full-page đúng tên và đúng bản cuối.
-- [ ] Có ba kết quả W3C 0 errors từ HTML đã render.
-- [ ] `.git` có lịch sử thật và thông tin tác giả đúng.
-- [ ] Không có `node_modules/`, bí mật hoặc dữ liệu người thật.
-- [ ] Tổng self-assessment bằng số trong tên ZIP.
+- [x] Source mở/build được theo tài liệu.
+- [x] `dist/` là build sau lần sửa cuối và chạy được khi chặn mạng ngoài.
+- [x] Có rules file tại root.
+- [x] Đủ bốn tài liệu tiếng Anh.
+- [x] Có chín ảnh full-page đúng tên và đúng bản cuối.
+- [x] Có ba kết quả W3C 0 errors từ HTML đã render.
+- [x] `.git` có lịch sử thật và thông tin tác giả đúng.
+- [x] Trong ZIP không có `node_modules/`, file tạm, bí mật hoặc dữ liệu ứng viên thật.
+- [x] Tổng self-assessment bằng số trong tên ZIP.
 
 ### 16.3. Cách đóng gói và kiểm tra lại
 
@@ -747,15 +747,17 @@ Mục tiêu nộp trước 20:00 ngày 09/11/2026 để còn hai giờ dự phò
 
 Chỉ xem PA#2 hoàn thành khi:
 
-- [ ] Đủ ba màn hình với các chức năng và liên kết chính.
-- [ ] Khởi tạo/khôi phục dữ liệu rõ ràng; các ca TC-01 đến TC-14 có kết quả đạt trên phiên bản cuối và lưu trong `checks/behavior-checks.md`.
-- [ ] Không còn vấn đề thuộc tám mục “Fix these”.
-- [ ] Đạt kiểm tra ở cả chín tổ hợp màn hình/kích thước.
-- [ ] W3C 0 errors từng màn hình; semantic và Accessibility đã được kiểm tra.
-- [ ] Bản build cuối chạy offline với từng route mở trực tiếp.
-- [ ] Có bằng chứng, prompt thật, AI log và lịch sử commit đối chiếu được.
-- [ ] Self-assessment đủ bảy tiêu chí, có evidence và tổng đúng.
-- [ ] ZIP có `.git`, `dist/` và đủ tài liệu; đã giải nén thử.
+- [x] Đủ ba màn hình với các chức năng và liên kết chính.
+- [x] Khởi tạo/khôi phục dữ liệu rõ ràng; các ca TC-01 đến TC-14 có kết quả đạt trên phiên bản cuối và lưu trong `checks/behavior-checks.md`.
+- [x] Không còn vấn đề thuộc tám mục “Fix these”.
+- [x] Đạt kiểm tra ở cả chín tổ hợp màn hình/kích thước.
+- [x] W3C 0 errors từng màn hình; semantic và Accessibility đã được kiểm tra.
+- [x] Bản build cuối chạy offline với từng route mở trực tiếp.
+- [x] Có bằng chứng, prompt thật, AI log và lịch sử commit đối chiếu được.
+- [x] Self-assessment đủ bảy tiêu chí, có evidence và tổng đúng.
+- [x] ZIP có `.git`, `dist/` và đủ tài liệu; đã giải nén thử.
 - [ ] Bài nộp cuối đã được gửi bằng tài khoản sinh viên trước hạn.
 
-Những checkbox này là tiêu chí hoàn thành dự kiến, chưa phải kết quả thực hiện.
+Các checkbox được đánh dấu theo bằng chứng thực tế trong `checks/`. Phần nộp
+Classroom vẫn để trống: chưa upload, chưa có biên nhận. T01–T10 và phần chuẩn
+bị/kiểm tra ZIP của T11 đã xong trong phạm vi kiểm chứng Chromium đã nêu.

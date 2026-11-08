@@ -1,4 +1,4 @@
-"""Create and verify a local review archive, without claiming final submission."""
+"""Create and verify local review/scored archives; never claim Classroom submission."""
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib, json, subprocess, zipfile, threading, runpy, argparse

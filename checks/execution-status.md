@@ -35,8 +35,10 @@ and excludes node_modules/tmp/submission/credentials. Run:
 `python scripts/package-review.py --final`.
 It verifies extraction, every byte/CRC, Git fsck, five HTTP asset responses and
 nine actual browser route/width loads from the extracted dist. Its actual result
-is recorded externally in submission/package-final.json. Final package validation
-is the next step; it is not yet represented here as a successful upload.
+is recorded externally in submission/package-final.json. The scored archive has now passed all of those checks. See
+checks/extracted-build-checks.json for the first extracted-build observations and
+the external submission/package-final.json for the latest repack/hash. This is
+artifact verification; it is not a successful Classroom upload.
 
 Classroom upload and receipt remain pending; no authorized student session or
 Classroom destination is available in this task. Target archive name:
