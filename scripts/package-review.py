@@ -12,7 +12,7 @@ included = []
 for item in root.iterdir():
     if item.is_dir() and item.name in directories:
         included.extend(p for p in item.rglob('*') if p.is_file() and not p.is_symlink())
-    elif item.is_file() and (item.suffix in {'.md', '.pdf', '.json', '.html', '.js'} or item.name == '.gitignore'):
+    elif item.is_file() and (item.suffix in {'.md', '.pdf', '.json', '.html', '.js'} or item.name in {'.gitignore', '.gitattributes'}):
         included.append(item)
 assert any(p.relative_to(root).parts[0] == '.git' for p in included), 'Missing Git history'
 assert (root / 'dist/index.html') in included, 'Missing build'

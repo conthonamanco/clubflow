@@ -55,3 +55,10 @@ Asked for: Verify the fourteen acceptance flows and correct cross-screen behavio
 Kept: Real React event/state handling in a temporary jsdom test environment; runtime dependencies remain React and React DOM only.
 Changed: The test harness initially asserted two hash navigations before the asynchronous hashchange event completed; it now waits for the selected navigation item or unsaved dialog. Static layout review found the decorative ring div extended beyond its card, so moved its bounding box inside the illustration. Formatted source for review and classroom explanation.
 Rejected: Calling a simulated DOM a browser or using its output as responsive screenshots. Dialog show/close and download APIs are simulated in these component checks; actual keyboard focus, geometry, offline browser operation and screenshots remain to be checked in Browser.
+
+## 2026-11-08 — Artifact integrity
+Tool: Codex.
+Asked for: Preserve the build, local CV and Git history in a reviewable working-folder archive.
+Kept: Working-tree ZIP packaging with dist and hidden .git, without node_modules or temporary tools.
+Changed: Git warned that the ASCII-compatible sample PDF might receive CRLF conversion. Added explicit binary attributes for PDFs/PNGs/ZIPs before packaging to preserve byte offsets and evidence integrity.
+Rejected: Scoring the unfinished responsive/browser requirements or labeling a review ZIP as a submitted assignment. The final self-assessment remains a draft until missing browser evidence is collected.
