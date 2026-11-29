@@ -6,6 +6,7 @@ import { CampaignSetup, InterviewSetup } from './recruitment/setup';
 import { Apply, MyApplication, MyApplications, Notifications } from './recruitment/applicant';
 import { Review } from './recruitment/review';
 import { Schedule } from './recruitment/schedule';
+import { AssignedInterviews, InterviewDetail, Results } from './recruitment/results';
 import { ActionLink, Page } from './recruitment/ui';
 
 function Layout() {
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="executive/setup" element={<InterviewSetup />} />
         <Route path="executive/review" element={<Review />} />
         <Route path="executive/schedule" element={<Schedule />} />
+        <Route path="executive/results" element={<Results />} />
       </Route>
       <Route element={<Protected role="applicant" />}>
         <Route path="applicant" element={<Home role="applicant" />} />
@@ -77,6 +79,8 @@ export default function App() {
       </Route>
       <Route element={<Protected role="interviewer" />}>
         <Route path="interviewer" element={<Home role="interviewer" />} />
+        <Route path="interviewer/interviews" element={<AssignedInterviews />} />
+        <Route path="interviewer/interviews/:id" element={<InterviewDetail />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Route>
