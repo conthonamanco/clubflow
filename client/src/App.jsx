@@ -2,6 +2,7 @@ import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigat
 import { useEffect, useRef } from 'react';
 import { useSession } from './recruitment/api';
 import { Home, homes, Login, PublicCampaign, roleLinks, roleNames } from './recruitment/entry';
+import { CampaignSetup, InterviewSetup } from './recruitment/setup';
 import { ActionLink, Page } from './recruitment/ui';
 
 function Layout() {
@@ -59,6 +60,8 @@ export default function App() {
       <Route path="login" element={<Login />} />
       <Route element={<Protected role="executive" />}>
         <Route path="executive" element={<Home role="executive" />} />
+        <Route path="executive/campaign" element={<CampaignSetup />} />
+        <Route path="executive/setup" element={<InterviewSetup />} />
       </Route>
       <Route element={<Protected role="applicant" />}>
         <Route path="applicant" element={<Home role="applicant" />} />
