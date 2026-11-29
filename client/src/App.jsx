@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useSession } from './recruitment/api';
 import { Home, homes, Login, PublicCampaign, roleLinks, roleNames } from './recruitment/entry';
 import { CampaignSetup, InterviewSetup } from './recruitment/setup';
+import { Apply, MyApplication, MyApplications, Notifications } from './recruitment/applicant';
 import { ActionLink, Page } from './recruitment/ui';
 
 function Layout() {
@@ -65,6 +66,10 @@ export default function App() {
       </Route>
       <Route element={<Protected role="applicant" />}>
         <Route path="applicant" element={<Home role="applicant" />} />
+        <Route path="apply/:positionId" element={<Apply />} />
+        <Route path="applicant/applications" element={<MyApplications />} />
+        <Route path="applicant/applications/:id" element={<MyApplication />} />
+        <Route path="applicant/notifications" element={<Notifications />} />
       </Route>
       <Route element={<Protected role="interviewer" />}>
         <Route path="interviewer" element={<Home role="interviewer" />} />
