@@ -1,0 +1,9 @@
+Project milestone, teams of up to 3 (your PA#1 team), 7% of the course, 100 points. The rubric is attached — read it before you start; for PA#3 it is the brief.
+
+Build the whole main flow of ClubFlow as a React app made with Vite, in client/: from publishing a campaign to the applicant seeing the result, all eleven steps C1–C11, for all three roles. Every piece of data comes from an API that is written down first: your team writes the endpoint contract in docs/api/, builds mock/server.mjs (Node's built-in modules only, four modes: normal, slow, error, empty) that answers exactly as the contract says, and only then has the assistant connect the screens to it. In PA#4 your Express server takes the mock's place without the front end changing. The flow and the Fix these list are in the ClubFlow final project brief, attached.
+
+contract-check.mjs and its README are attached: it is the tool we run for criterion 5. Run it yourself on a freshly started mock before you hand in.
+
+Use your assistant. You are scored on what the app does in a browser, what the contract says, what you told the assistant, and how you checked what it wrote.
+
+Hand in by Monday, November 30, 2026, 22:00: ONE zip per team, submitted by one member from their <StudentID>@student.hcmus.edu.vn account, of the repository folder including its hidden .git folder and client/dist/, without node_modules/, named 24127037-24127191_<Score>.zip with IDs in ascending order (e.g. 24127037-24127191_75.zip), containing FRONTEND.md, AI-LOG.md and SELF_ASSESSMENT_REPORT.md. Late: under 2 hours −20%, 2–24 hours −50%, after 24 hours not accepted.

@@ -118,3 +118,21 @@ Asked for: Finish the prepared assignment artifact after verified source correct
 Kept: Source/dist, hidden .git, nine final images, historical evidence and finalized 98/100 self-assessment. Excluded node_modules/tmp/submission/secrets and the unrelated root preview.
 Changed: Created the scored 24127037-24127191_98.zip, extracted it to a new directory and passed CRCs, every included file byte, Git integrity and all five static HTTP assets. Then actually executed all three routes at 360/768/1280 from the extracted dist with outside-origin requests blocked: all nine passed with populated data and no page errors/overflow. Updated the plan checkboxes and execution report only after those checks ran. A final documentation-only repack is verified again and its current hash/report is external to avoid a self-referential archive hash.
 Rejected: Calling the self-assessment an official grade, equating packaging with submission, inventing an upload receipt or claiming screen-reader/other-engine testing. Classroom upload and receipt remain pending.
+
+## PA#3
+
+### 2026-11-29 · Read the brief and plan PA#3
+
+Tool: Codex
+Asked for: Read the course materials and write an agent plan targeting above 95.
+Kept: The C1–C11 and nine-criterion plan in AGENTS.md.
+Changed: Used PA#2's existing React source and Git history after inspecting the sibling repository.
+Rejected: Using PA#3 as a fresh Git project because it would lose the PA#2 history.
+
+### 2026-11-29 · Restore the prior milestone and move the client
+
+Tool: Codex
+Asked for: Carry out the implementation plan in AGENTS.md.
+Kept: PA#2 history and prior AI log. The PA#2 archive manifest identified commit 24b8488.
+Changed: Selected the archive revision after comparing it with the later PA#2 HEAD, which only records a backup.
+Rejected: The linked-worktree layout because its Git pointer would depend on another directory.
