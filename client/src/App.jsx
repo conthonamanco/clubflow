@@ -4,6 +4,7 @@ import { useSession } from './recruitment/api';
 import { Home, homes, Login, PublicCampaign, roleLinks, roleNames } from './recruitment/entry';
 import { CampaignSetup, InterviewSetup } from './recruitment/setup';
 import { Apply, MyApplication, MyApplications, Notifications } from './recruitment/applicant';
+import { Review } from './recruitment/review';
 import { ActionLink, Page } from './recruitment/ui';
 
 function Layout() {
@@ -63,6 +64,7 @@ export default function App() {
         <Route path="executive" element={<Home role="executive" />} />
         <Route path="executive/campaign" element={<CampaignSetup />} />
         <Route path="executive/setup" element={<InterviewSetup />} />
+        <Route path="executive/review" element={<Review />} />
       </Route>
       <Route element={<Protected role="applicant" />}>
         <Route path="applicant" element={<Home role="applicant" />} />
