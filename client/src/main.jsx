@@ -1,14 +1,10 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import { CampaignProvider } from "./state/CampaignProvider.jsx";
-import App from "./App.jsx";
-import "./styles/tokens.css";
-import "./styles/styles.css";
+import { HashRouter } from 'react-router-dom';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import { SessionProvider } from './recruitment/api';
+import './styles/tokens.css';
+import './styles/recruitment.css';
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <CampaignProvider>
-      <App />
-    </CampaignProvider>
-  </React.StrictMode>,
+createRoot(document.getElementById('root')).render(
+  <HashRouter><SessionProvider><App /></SessionProvider></HashRouter>,
 );
