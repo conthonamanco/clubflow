@@ -1,41 +1,31 @@
-# PA#2 — Responsive prototype
+# Self-assessment — PA#3
 
-Team: Trần Minh Hiển (24127037), Võ Nguyên Khoa (24127191).
-Final self-assessment after browser QA, not an official course mark.
-Verified runtime source: 08eaa60f03a5e2d21d2d1c6b308afa52759e4537. Machine-readable sum: checks/self-assessment.json.
+Submitted by: 24127037 — Trần Minh Hiển
 
-| # | Criterion | Maximum | Claimed | Evidence |
-| --- | --- | ---: | ---: | --- |
-| 1 | Three linked ClubFlow screens | 20 | 20 | PROTOTYPE.md; browser-qa/behavior.json TC-01–TC-14; fix-these-checklist.md |
-| 2 | Responsive at 360/768/1280 | 25 | 24 | Nine current native PNGs; responsive-checks.md; browser-qa/captures.json, including nine error/dialog states |
-| 3 | Semantic, valid HTML | 20 | 20 | Six local Nu results (0 errors/0 warnings), browser DOM hashes; actual Chromium AX trees; keyboard case |
-| 4 | Design you can check | 10 | 9 | CSS tokens; 18 axe states (0 violations); 30 computed contrast checks; body 16 px, targets ≥44 px |
-| 5 | Brief and rules | 10 | 10 | brief.md and AGENTS.md; rules-first commit c91af10, with operative constraints recorded before implementation |
-| 6 | AI-LOG | 10 | 10 | AI-LOG.md; actual Nu, mobile overflow, modal focus, contrast and label-in-name failures and corrections |
-| 7 | Commit history | 5 | 5 | .git; c91af10, fb3f49b, b4b9da1, 98e99e9, b65bd73, 08eaa60 |
-| | Total | 100 | 98 | Sum of the seven evidence-based claims above |
+Submitted by: 24127191 — Võ Nguyên Khoa
 
-Responsive/design scores are conservative upper-band claims. All required
-widths pass; responsive verification is limited to emulated Chromium viewports,
-not physical-device coverage. The CSS has a consistent token scale with a few
-alignment exceptions (40 px search-icon padding, -20 px timeline positioning),
-so we leave one design point for refinement. No known contrast or overflow
-failure remains in the final measured states. The grader's own run takes priority.
+Total we claim: 97 / 100
+
+| Criterion | Max | We claim | Evidence |
+| --- | ---: | ---: | --- |
+| 1. Whole main flow in React | 25 | 25 | `checks/pa3/browser.json`, walkthrough entries C1–C11. The roles walk through both Student A applications, the real overlap and separate Pass/Fail publications. `FRONTEND.md` has the repeatable route and demo sequence. |
+| 2. Routing, sign-in and shared state | 10 | 10 | `client/src/App.jsx`, `client/src/recruitment/api.jsx` and the direct-route matrix. The browser test verifies protected return, wrong-role refusal, reload and sign-out. |
+| 3. API data and states | 10 | 10 | `checks/pa3/browser.json`, modes, request log count and search request count. Retry loads the same account's data after a mock restart. |
+| 4. Forms | 10 | 10 | Browser walkthrough records the campaign date, missing fields, quota, CV type and size, word count, two positions and retained input on a closed window. `client/src/recruitment/ui.jsx` binds field messages and guards in-flight writes. |
+| 5. Contract and mock | 15 | 15 | Contract commit `79b7a72`, mock commit `cb32507`, first API-consuming React commit `889c6e0`. `checks/pa3/contract-check.txt` shows 29/29 passing examples and 23/23 endpoint coverage. |
+| 6. Responsive, semantic and valid | 5 | 5 | `checks/pa3/browser.json` reports 66 direct-open and reload combinations at 360, 768 and 1280 px, with label and tap-target measurements. See `checks/pa3/html.json` for the rendered HTML results. |
+| 7. Brief and project rules | 10 | 10 | `brief.md` preserves the requests in order and identifies their translation. `AGENTS.md` states the stack, API boundary, dependency constraints and verification steps. |
+| 8. AI log | 10 | 8 | `AI-LOG.md` records the real work, including the course checker's PDF note, early browser assertion, sign-out routing race and the wrapped review badge found in Chrome. The log records limited independent team review. |
+| 9. Commit history | 5 | 4 | PA#2 ancestry `24b8488`, relocation `f9aa12f`, the contract and mock checkpoints, and six implementation commits ending at `2b216d1`. The team requested the implementation in one chat instruction. |
 
 ## What we did not manage
 
-No backend, authentication, real recruitment or other out-of-scope portal.
-Screen-reader announcements, physical devices and additional browser engines
-were not tested; automated axe passes do not imply complete WCAG conformance.
-The public HTML upload was rejected by automatic approval review; the official
-Nu checker ran locally against hash-bound browser DOM instead. Classroom upload
-and receipt remain pending. Packaging alone is not submission.
+The milestone has a single team implementation request. The code, checks and fixes
+are recorded in separate commits and log entries. The log does not contain
+independent team review checkpoints for each implementation group.
 
 ## What we would do differently
 
-Arrange an authorized working browser before implementation and check computed
-contrast/accessible names while each screen is built. The initial palette-only
-check missed an opacity effect and screenshot-only QA found overflow without
-isolating its source. Local Chromium diagnosis identified the caption, and native
-keyboard checks found real modal focus issues that jsdom could not prove.
-Both team members still need to review and explain the AI-produced code.
+Review the contract examples as a team before starting screen work. Then give the
+assistant a separate request for each group of steps and record the team's own
+browser checks and follow-up instructions.

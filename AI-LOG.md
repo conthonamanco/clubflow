@@ -160,3 +160,11 @@ Asked for: Implement C8–C11 and verify the complete walk.
 Kept: One campaign-wide duration, row-specific conflict identification, confirmed locks, assigned assessments and independent decisions.
 Changed: In the conflict case, both rows contained both IDs because each named its counterpart. Tightened the browser selector to match the leading application ID and then check the other ID in the conflict message.
 Rejected: Counting only changed statuses without verifying both counterpart application IDs.
+
+### 2026-11-29 · Review the production rendering
+
+Tool: Codex
+Asked for: Rehearse the grading walk and inspect the submitted build.
+Kept: The review list and drawer side by side at desktop width, with the list scrolling inside its own wrapper on narrow screens.
+Changed: The 1280 px review capture wrapped the last letter of “Submitted” inside the table badge. Kept status text on one line and let the table wrapper handle the width.
+Rejected: Hiding page overflow to conceal table constraints.
