@@ -1,0 +1,172 @@
+{
+  "now": "2026-11-18T09:00",
+  "users": [
+    {
+      "name": "Club Executive",
+      "id": "u-exec",
+      "role": "executive",
+      "email": "exec@clubflow.test",
+      "password": "exec-demo"
+    },
+    {
+      "name": "Student A",
+      "id": "u-studenta",
+      "role": "applicant",
+      "email": "studenta@clubflow.test",
+      "password": "studenta-demo"
+    },
+    {
+      "name": "Student B",
+      "id": "u-studentb",
+      "role": "applicant",
+      "email": "studentb@clubflow.test",
+      "password": "studentb-demo"
+    },
+    {
+      "name": "Mai An",
+      "id": "u-content",
+      "role": "interviewer",
+      "email": "content@clubflow.test",
+      "password": "content-demo"
+    },
+    {
+      "name": "Lan Chi",
+      "id": "u-comms",
+      "role": "interviewer",
+      "email": "comms@clubflow.test",
+      "password": "comms-demo"
+    }
+  ],
+  "campaign": {
+    "id": "fall26",
+    "name": "Fall 2026 Recruitment",
+    "club": "Student Activities Board",
+    "description": "Join the team behind campus events and stories.",
+    "opensAt": "2026-11-16T09:00",
+    "closesAt": "2026-11-23T17:00",
+    "instructions": "Choose a position, upload your CV and share your availability.",
+    "departments": [
+      {
+        "id": "media",
+        "name": "Media & Outreach"
+      }
+    ],
+    "positions": [
+      {
+        "id": "content",
+        "departmentId": "media",
+        "title": "Content",
+        "quota": 3,
+        "description": "Write stories for the campus community.",
+        "requirements": "A writing sample."
+      },
+      {
+        "id": "comms",
+        "departmentId": "media",
+        "title": "Communications",
+        "quota": 2,
+        "description": "Coordinate campaign announcements.",
+        "requirements": "Clear written communication."
+      }
+    ]
+  },
+  "setup": {
+    "duration": 20,
+    "slots": [
+      "09:00",
+      "09:20",
+      "09:40",
+      "10:00"
+    ],
+    "interviewers": [
+      {
+        "id": "u-content",
+        "name": "Mai An",
+        "positionIds": [
+          "content"
+        ],
+        "slots": [
+          "09:00",
+          "09:20",
+          "09:40",
+          "10:00"
+        ]
+      },
+      {
+        "id": "u-comms",
+        "name": "Lan Chi",
+        "positionIds": [
+          "comms"
+        ],
+        "slots": [
+          "09:00",
+          "09:20",
+          "09:40",
+          "10:00"
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Room 201",
+        "selected": true
+      },
+      {
+        "id": "r2",
+        "name": "Room 202",
+        "selected": true
+      }
+    ]
+  },
+  "applications": [
+    {
+      "id": "A01",
+      "positionId": "content",
+      "position": "Content",
+      "studentId": "DEMO-A",
+      "name": "Student A",
+      "email": "studenta@clubflow.test",
+      "statement": "I want to help tell stories about student life.",
+      "slots": [
+        "09:00",
+        "09:20",
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-a.pdf",
+      "submittedAt": "2026-11-18T09:00",
+      "status": "submitted",
+      "interview": null,
+      "result": null,
+      "ownerId": "u-studenta",
+      "note": "",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A02",
+      "positionId": "comms",
+      "position": "Communications",
+      "studentId": "DEMO-A",
+      "name": "Student A",
+      "email": "studenta@clubflow.test",
+      "statement": "I want to help tell stories about student life.",
+      "slots": [
+        "09:00",
+        "09:20",
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-a.pdf",
+      "submittedAt": "2026-11-18T09:00",
+      "status": "submitted",
+      "interview": null,
+      "result": null,
+      "ownerId": "u-studenta",
+      "note": "",
+      "decision": null,
+      "assessment": null
+    }
+  ]
+}

@@ -136,3 +136,11 @@ Asked for: Carry out the implementation plan in AGENTS.md.
 Kept: PA#2 history and prior AI log. The PA#2 archive manifest identified commit 24b8488.
 Changed: Selected the archive revision after comparing it with the later PA#2 HEAD, which only records a backup.
 Rejected: The linked-worktree layout because its Git pointer would depend on another directory.
+
+### 2026-11-29 · Specify and exercise the API
+
+Tool: Codex
+Asked for: Specify the API first, then build and verify the mock as directed by AGENTS.md.
+Kept: The shared error shape, fixture timeline and all 23 documented endpoints. The course checker passed 29/29 examples and the four mock modes passed API checks.
+Changed: The default sandbox blocked the checker with EACCES. A localhost run with approved execution confirmed the difference between the course mode and strict mode for a binary PDF.
+Rejected: Forcing strict mode to pass by omitting the PDF body. The course mode checks its status and reports its expected binary-body note.
