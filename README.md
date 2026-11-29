@@ -1,28 +1,14 @@
-# ClubFlow
+# ClubFlow PA#3
 
-A local React prototype for a student club's recruitment workflow.
+ClubFlow is the recruitment workspace for the Student Activities Board.
+Executive, applicant and interviewer accounts share one campaign and follow
+the recruitment process from publication through final notifications.
 
-```powershell
-npm ci
-npm run dev
-```
+- See [FRONTEND.md](FRONTEND.md) for setup, demo credentials and the grading walk.
+- See [docs/api](docs/api/README.md) for the API and executable examples.
+- See [checks/pa3](checks/pa3/README.md) for verification evidence and commands.
+- See [AGENTS.md](AGENTS.md) and [brief.md](brief.md) for the implementation rules and actual team requests.
 
-Open the URL printed by Vite. For the already-built submission, no npm command
-is required:
-
-```powershell
-python -m http.server 4173 --bind 127.0.0.1 --directory dist
-```
-
-Open http://127.0.0.1:4173/#/ with JavaScript enabled.
-
-- [Prototype guide](PROTOTYPE.md): routes, datasets, saving and scope.
-- [Acceptance checks](checks/behavior-checks.md): tested behavior and limits.
-- [Execution status](checks/execution-status.md): work completed and still pending.
-- [Plan](plan.md): approved scope and schedule.
-
-The final build passes the documented local Chromium QA, with nine current
-native screenshots and browser-DOM Nu results. The prepared archive is
-`submission/24127037-24127191_98.zip` (98 is the team's self-assessment, not an
-official mark). Classroom upload and receipt remain pending. See the execution
-report and external `submission/package-final.json` for exact verification scope.
+The PA#2 baseline and its earlier deliverables are available in Git at
+`24b8488`. For PA#3 use the source in `client/`, the dependency-free
+mock in `mock/` and the included production build in `client/dist/`.

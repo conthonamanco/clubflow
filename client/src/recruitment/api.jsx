@@ -39,11 +39,11 @@ export function SessionProvider({ children }) {
   const [notice, setNotice] = useState('');
   const token = session?.token;
 
-  function signOut() {
+  const signOut = useCallback(() => {
     sessionStorage.removeItem(sessionKey);
     setSession(null);
     setNotice('');
-  }
+  }, []);
 
   async function signIn(body) {
     const result = await send('/api/auth/login', { method: 'POST', body });
