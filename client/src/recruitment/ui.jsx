@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useSession, applicationPath } from './api';
 import { Link } from 'react-router-dom';
 
-export function Remote({ paths, children }) {
+export function Remote({ paths, children, fallbackTitle }) {
   const { request } = useSession();
   const key = paths.join(' ');
   const [version, setVersion] = useState(0);
@@ -15,10 +15,15 @@ export function Remote({ paths, children }) {
     );
     return () => controller.abort();
   }, [key, request, version]);
-  if (state?.key !== key || state.version !== version) return <p className="state" role="status">Loading…</p>;
-  if (state.error) return <div className="state error" role="alert">
-    <p>{state.error.message}</p><button onClick={() => setVersion((value) => value + 1)}>Retry</button>
-  </div>;
+  if (state?.key !== key || state.version !== version) return <>
+    {fallbackTitle && <Page title={fallbackTitle} />}<p className="state" role="status">Loading…</p>
+  </>;
+  if (state.error) return <>
+    {fallbackTitle && <Page title={fallbackTitle} />}
+    <div className="state error" role="alert">
+      <p>{state.error.message}</p><button onClick={() => setVersion((value) => value + 1)}>Retry</button>
+    </div>
+  </>;
   return children(...state.values);
 }
 
@@ -94,6 +99,7 @@ export function Status({ value }) {
 }
 
 export function Page({ title, label, children }) {
+  useEffect(() => { document.title = title + ' · ClubFlow'; }, [title]);
   return <>
     <div className="page-head">
       {label && <p className="page-label">{label}</p>}
@@ -118,10 +124,16 @@ export function ActionLink({ to, children, secondary = false }) {
 export function CvButton({ application }) {
   const { request } = useSession();
   const action = useAction();
-  function download() {
+  const [preview, setPreview] = useState('');
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  function open(download) {
     action.run(async () => {
       const blob = await request(applicationPath(application.id, 'cv'), { file: true });
       const href = URL.createObjectURL(blob);
+      if (!download) {
+        setPreview(href);
+        return;
+      }
       const anchor = document.createElement('a');
       anchor.href = href;
       anchor.download = application.cvName;
@@ -131,9 +143,16 @@ export function CvButton({ application }) {
       setTimeout(() => URL.revokeObjectURL(href), 1000);
     });
   }
-  return <><button type="button" className="secondary" disabled={action.pending} onClick={download}>
-    {action.pending ? 'Loading CV…' : 'Download CV'}
-  </button><Feedback action={action} /></>;
+  return <>
+    <div className="actions">
+      <button type="button" className="secondary" disabled={action.pending} aria-expanded={Boolean(preview)}
+        onClick={() => preview ? setPreview('') : open(false)}>{preview ? 'Hide CV preview' : 'View CV'}</button>
+      <button type="button" className="secondary" disabled={action.pending} onClick={() => open(true)}>Download CV</button>
+    </div>
+    {action.pending && <p className="state" role="status">Loading CV…</p>}
+    {preview && <iframe className="cv-preview" title="CV preview" src={preview} />}
+    <Feedback action={action} />
+  </>;
 }
 
 export const validEmail = (email) => email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

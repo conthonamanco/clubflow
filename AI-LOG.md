@@ -144,3 +144,19 @@ Asked for: Specify the API first, then build and verify the mock as directed by 
 Kept: The shared error shape, fixture timeline and all 23 documented endpoints. The course checker passed 29/29 examples and the four mock modes passed API checks.
 Changed: The default sandbox blocked the checker with EACCES. A localhost run with approved execution confirmed the difference between the course mode and strict mode for a binary PDF.
 Rejected: Forcing strict mode to pass by omitting the PDF body. The course mode checks its status and reports its expected binary-body note.
+
+### 2026-11-29 · Connect C1–C7 and test the routes
+
+Tool: Codex
+Asked for: Connect the first seven steps under the rules in AGENTS.md.
+Kept: HashRouter, the published campaign and role routes, API data and the PA#2 CSV helper.
+Changed: A Chromium run timed out after signing out from a protected route. The protected guard and the sign-out button were navigating at the same time. Moved the sign-out action to a dedicated route and reran the browser walk.
+Rejected: The first browser assertion that counted rows as soon as the heading appeared. The route was open and the API was still loading. The check now waits for the expected result before counting.
+
+### 2026-11-29 · Schedule interviews and publish individual results
+
+Tool: Codex
+Asked for: Implement C8–C11 and verify the complete walk.
+Kept: One campaign-wide duration, row-specific conflict identification, confirmed locks, assigned assessments and independent decisions.
+Changed: In the conflict case, both rows contained both IDs because each named its counterpart. Tightened the browser selector to match the leading application ID and then check the other ID in the conflict message.
+Rejected: Counting only changed statuses without verifying both counterpart application IDs.

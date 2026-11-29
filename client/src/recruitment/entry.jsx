@@ -42,7 +42,7 @@ export function CampaignInfo({ campaign, accepting, preview = false }) {
 }
 
 export function PublicCampaign() {
-  return <Remote paths={[API.campaign]}>{({ campaign, accepting }) => <>
+  return <Remote paths={[API.campaign]} fallbackTitle="Club recruitment">{({ campaign, accepting }) => <>
     <Page title={campaign.name} label="Club recruitment" />
     <CampaignInfo campaign={campaign} accepting={accepting} />
   </>}</Remote>;
