@@ -85,3 +85,5 @@ td a { display: inline-flex; min-height: 44px; align-items: center; }
 .panel h2 > a, .panel li > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .cv-preview { display: block; width: 100%; min-height: 24rem; margin: .65rem 0; border: 1px solid var(--line); }
+
+td .badge { white-space: nowrap; }

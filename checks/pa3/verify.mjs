@@ -255,6 +255,7 @@ async function walkthrough() {
     await button(page, 'View CV').click();
     await page.getByTitle('CV preview').waitFor();
     await button(page, 'Hide CV preview').click();
+    await page.screenshot({ path: 'tmp/pa3-review.png', fullPage: true });
     await label(page, 'Internal note').fill('A01 only');
     await button(page, 'Shortlist Candidate').click();
     await exactText(page, 'Application shortlisted.').waitFor();
@@ -300,6 +301,7 @@ async function walkthrough() {
     await page.getByRole('row', { name: /^A01/ }).getByText('Conflict', { exact: true }).waitFor();
     assert.match(await page.getByRole('row', { name: /^A01/ }).innerText(), /Conflict[\s\S]*A02/);
     assert.match(await page.getByRole('row', { name: /^A02/ }).innerText(), /Conflict[\s\S]*A01/);
+    await collectHtml(page, 'schedule-conflict');
     await button(page, 'Save Changes').click();
     await exactText(page, 'Draft saved.').waitFor();
     await page.reload();
@@ -372,11 +374,38 @@ async function walkthrough() {
     await navigate(page, 'Notifications', 'Notifications');
     await link(page, 'Content: Pass · A01').waitFor();
     await link(page, 'Communications: Fail · A02').waitFor();
+    await collectHtml(page, 'notifications-published');
     record('C10–C11: both interviewer scopes, one assessment per interview, Pass and Fail and two applicant notifications.');
   } catch (error) {
     console.error('Walkthrough was at', page.url(), (await page.locator('main').innerText()).slice(0, 700));
     throw error;
   } finally { await close(); }
+}
+
+async function closedApplication() {
+  const stop = await startMock('normal');
+  const { page, close } = await context();
+  try {
+    await signIn(page, 'exec');
+    await go(page, '/executive/campaign');
+    await button(page, 'Close applications').click();
+    await button(page, 'Confirm closing').click();
+    await exactText(page, 'Applications closed.').waitFor();
+    await signedOut(page);
+    await signIn(page, 'b', '/apply/comms', 'Apply for a position');
+    await fillApplication(page);
+    await button(page, 'Submit application').click();
+    await exactText(page, 'Applications are closed.').waitFor();
+    assert.equal(await label(page, 'Student ID').inputValue(), 'DEMO-B');
+    assert.equal(await label(page, 'Motivation statement').inputValue(), 'I want to write about campus clubs.');
+    assert.equal(await page.getByRole('checkbox', { name: '09:00' }).isChecked(), true);
+    const files = await label(page, 'CV (PDF, up to 5 MB)').evaluate((field) => field.files.length);
+    assert.equal(files, 1);
+    record('C5 closed-window refusal retained the selected file, availability and student details.');
+  } finally {
+    await close();
+    await stop();
+  }
 }
 
 async function responsive() {
@@ -430,6 +459,7 @@ async function checkMode(mode) {
       if (role !== 'visitor') await signIn(page, role);
       for (const [route] of entries) {
         await go(page, route);
+        await page.reload();
         if (mode === 'slow') await exactText(page, 'Loading…').first().waitFor();
         await exactText(page, 'Loading…').first().waitFor({ state: 'hidden' });
         if (mode === 'error') await button(page, 'Retry').first().waitFor();
@@ -477,6 +507,7 @@ try {
   } finally { await dev(); }
   try { if (!env.PA3_SKIP_MATRIX) await responsive(); await walkthrough(); }
   finally { await initial(); }
+  await closedApplication();
   if (!env.PA3_SKIP_MATRIX) for (const mode of ['slow', 'empty', 'error']) await checkMode(mode);
   const undocumented = apiCalls.filter(([method, route]) => !endpoints.some(([verb, matcher]) => verb === method && matcher.test(route)));
   assert.deepEqual([...new Set(undocumented.map((item) => item.join(' ')))], []);
