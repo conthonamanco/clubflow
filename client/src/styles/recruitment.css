@@ -27,7 +27,7 @@ button:disabled { opacity: .62; cursor: default; }
 .sidebar nav .page-label { display: none; }
 .sidebar nav a.active, .sidebar nav a:hover { background: #dce8db; }
 main { min-width: 0; padding: clamp(.8rem, 3.5vw, 2.5rem); padding-bottom: 3rem; }
-main:focus { outline: none; }
+main:focus, h2[tabindex]:focus { outline: none; }
 @media (min-width: 1024px) {
   .workspace:has(.sidebar) { grid-template-columns: 14rem minmax(0, 1fr); }
   .sidebar { border-right: 1px solid var(--line); border-bottom: 0; padding: 1.8rem 1rem; }
@@ -77,10 +77,9 @@ th { background: var(--tint); }
 td a { display: inline-flex; min-height: 44px; align-items: center; }
 .detail-grid { display: grid; gap: .9rem; align-items: start; }
 @media (min-width: 1150px) { .detail-grid:has(aside) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
-.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin: 0 0 .75rem; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .45rem; margin: 0 0 .75rem; }
 .metrics div { background: var(--tint); padding: .6rem .75rem; border-radius: var(--radius-sm); min-width: 0; }
 .metrics dd { font-weight: 800; font-size: 1.3rem; }
-@media (min-width: 600px) { .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .panel h2 > a, .panel li > a { display: inline-flex; align-items: center; min-height: 44px; }
 
