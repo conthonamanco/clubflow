@@ -216,3 +216,11 @@ Asked for: R6 in brief.md.
 Kept: The table, the assignment form and the CSV export.
 Changed: The duration was a read-only input, and C8 asks for a choice; it is a select and the API stores it. The tiles after confirmation had `['Conflict', 0], ['Unassigned', 0]` typed in; every tile now counts the rows. Edits call `check` and are gone after a reload unless saved (the mock log shows `check` without `save`). The summary names what blocks confirmation and can close applications, which before meant leaving for another screen.
 Rejected: Its row message “A05 checked. Save Changes to keep it.” stayed on screen after the schedule was confirmed; seen in the browser run. It is now shown only while there are unsaved edits.
+
+### 2026-11-30 · R7 · Remaining screens and the full rehearsal
+
+Tool: Claude Code
+Asked for: R7 in brief.md, then every check of its “Done means” line.
+Kept: The four-mode script of `checks/pa3/verify.mjs`.
+Changed: At 360 px “View published campaign” was 25 px tall and “Interview scheduling” 21 px. The old check passed because its selector listed only some links; it now measures every link and button. A rejected application said “Pending publication” under Final result; it says “Ended at CV screening”. The script also covers the second tab, the past date, the note drafts, the chosen duration, Unassigned and the unsaved edit.
+Rejected: Nothing further. Ran: 63 direct and reloaded routes at three widths, the C1–C11 walk, the four modes with Retry on 13 screens, Nu on 23 rendered pages (0 errors), 59/59 contract examples, 7 unit tests and the build.
