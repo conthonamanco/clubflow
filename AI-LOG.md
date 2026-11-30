@@ -240,3 +240,11 @@ Asked for: Recheck the build against every criterion (brief.md, request 7).
 Kept: Everything else: no console error, no note or decision in an applicant's or interviewer's answer, an invalid token returns to sign-in.
 Changed: `button[type=submit]` found nothing on the sign-in screen: the buttons worked by the HTML default, and our own script pressed them by name, so it never noticed. All 24 buttons without a type now state it.
 Rejected: Raising the claimed total. The commit history of 29 November is what it is. Ran the unit tests, the browser script, Nu and the contract checker again.
+
+### 2026-11-30 · Final self-assessment
+
+Tool: Claude Code
+Asked for: A self-assessment of 97 (brief.md, request 8).
+Kept: 3 of 5 for the commit history and 9 of 10 for the brief.
+Changed: Criteria 1, 4 and 8 are claimed in full, since every check on them passes. The team decided the total; the assistant's own estimate was 94–96.
+Rejected: Rewriting the history or the round 1 prompts to support a higher claim.
