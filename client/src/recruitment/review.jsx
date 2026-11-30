@@ -1,48 +1,61 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { API, applicationPath, useSession } from './api';
 import { ApplicationFacts } from './applicant';
 import { ActionLink, dateLabel, Empty, Feedback, Field, Form, Page, Panel, Remote, Status, useAction } from './ui';
 import { downloadCsv, normalize } from '../domain/utils';
 
-function ReviewDetails({ data, update }) {
+function ReviewDetails({ data, update, draft, setDraft }) {
   const { request } = useSession();
   const [app, setApp] = useState(data.application);
-  const [note, setNote] = useState(app.note);
+  const note = draft ?? app.note;
   const action = useAction();
   function submit(event) {
     event.preventDefault();
     if (note.length > 2000) return action.invalid({ note: 'Use at most 2000 characters.' });
     const status = event.nativeEvent.submitter?.value;
     if (!status) return;
+    const body = status === 'note' ? { note } : { note, status };
     action.run(async () => {
-      const { application } = await request(applicationPath(app.id, 'review'), { method: 'PATCH', body: { note, status } });
+      const { application } = await request(applicationPath(app.id, 'review'), { method: 'PATCH', body });
       setApp(application);
-      setNote(application.note);
+      setDraft(undefined);
       update(application);
-    }, status === 'shortlisted' ? 'Application shortlisted.' : 'Application rejected.');
+    }, { note: 'Note saved.', shortlisted: 'Application shortlisted.', rejected: 'Application rejected.' }[status]);
   }
   return <>
     <ApplicationFacts app={app} />
     <Form action={action} onSubmit={submit}>
       <Field label="Internal note" as="textarea" value={note} maxLength={2000} name="note"
-        disabled={data.confirmed || action.pending} onChange={(event) => setNote(event.target.value)} />
+        disabled={data.confirmed || action.pending} onChange={(event) => setDraft(event.target.value)} />
+      {note !== app.note && <p className="muted" role="status">This note is not saved yet.</p>}
       <Feedback action={action} />
       <div className="actions">
         <button value="shortlisted" disabled={data.confirmed || action.pending}>Shortlist Candidate</button>
         <button value="rejected" className="secondary" disabled={data.confirmed || action.pending}>Reject</button>
+        <button value="note" className="secondary" disabled={data.confirmed || action.pending || note === app.note}>Save note</button>
       </div>
     </Form>
   </>;
 }
 
-const pageSize = 2;
+const pageSize = 5;
 function ReviewList({ data }) {
   const [applications, setApplications] = useState(data.applications);
   const [filters, setFilters] = useState({ search: '', status: '', position: '', sort: 'newest' });
   const [page, setPage] = useState(1);
   const [params] = useSearchParams();
   const id = params.get('application');
+  const [drafts, setDrafts] = useState({});
+  const drawerTitle = useRef(null);
+  const listTitle = useRef(null);
+  const shownId = useRef(id);
+  // Opening a drawer moves there (it is below the list on a narrow screen); closing it returns to the list.
+  useEffect(() => {
+    if (shownId.current === id) return;
+    shownId.current = id;
+    (id ? drawerTitle : listTitle).current?.focus();
+  }, [id]);
   const positions = [...new Set(applications.map((app) => app.position))].sort();
   const counts = Object.fromEntries(['submitted', 'shortlisted', 'rejected'].map((status) => [
     status, applications.filter((app) => app.status === status).length,
@@ -73,16 +86,17 @@ function ReviewList({ data }) {
   return <div className="stack">
     {data.confirmed && <p className="state">Screening is locked because the schedule is confirmed.</p>}
     <dl className="metrics">
-      {[['Total', applications.length], ['Submitted', counts.submitted], ['Shortlisted', counts.shortlisted], ['Rejected', counts.rejected]]
+      {[['Applications', applications.length], ['Applicants', new Set(applications.map((app) => app.studentId)).size], ['Submitted', counts.submitted], ['Shortlisted', counts.shortlisted], ['Rejected', counts.rejected]]
         .map(([label, count]) => <div key={label}><dt>{label}</dt><dd>{count}</dd></div>)}
     </dl>
     <div className="actions">
       <button className="secondary" disabled={!filtered.length} onClick={exportApplications}>Export CSV</button>
-      {counts.shortlisted > 0 && <ActionLink to="/executive/schedule">Continue to Interview Scheduling</ActionLink>}
+      {counts.shortlisted > 0 ? <ActionLink to="/executive/schedule">Continue to Interview Scheduling</ActionLink> :
+        <span className="muted">Shortlist an application to continue to scheduling.</span>}
     </div>
     <div className="detail-grid">
       <Panel>
-        <h2>Applications</h2>
+        <h2 ref={listTitle} tabIndex={-1}>Applications</h2>
         <div className="grid">
           <Field label="Search applications" type="search" value={filters.search} onChange={(event) => filter('search', event.target.value)} />
           <Field as="select" label="Screening status" value={filters.status} onChange={(event) => filter('status', event.target.value)}>
@@ -112,9 +126,10 @@ function ReviewList({ data }) {
       </Panel>
       {id && <aside className="panel" aria-labelledby="review-detail">
         <div className="actions">
-          <h2 id="review-detail">Review {id}</h2><ActionLink secondary to="/executive/review">Close details</ActionLink>
+          <h2 id="review-detail" ref={drawerTitle} tabIndex={-1}>Review {id}</h2><ActionLink secondary to="/executive/review">Close details</ActionLink>
         </div>
         <Remote paths={[applicationPath(id)]}>{(details) => <ReviewDetails key={id} data={details}
+          draft={drafts[id]} setDraft={(text) => setDrafts((previous) => ({ ...previous, [id]: text }))}
           update={(updated) => setApplications((previous) => previous.map((app) => app.id === updated.id ? updated : app))}
         />}</Remote>
       </aside>}

@@ -200,3 +200,11 @@ Asked for: R4 in brief.md.
 Kept: The `useAction` guard against a second submit (a double click on Publish sends one request) and the field paths.
 Changed: After a failed sign-in the message under Email stayed while a valid address was typed, and focus stayed on the button. A `Form` now gives each named field its message, clears it on change and focuses the first wrong field; a faked 400 on `positions.1.quota` lands on that row. A group of checkboxes had its message only on the fieldset, so Tab did not reach it.
 Rejected: One message for every CV fault (“Choose a PDF no larger than 5 MB.”). It did not say which rule was broken.
+
+### 2026-11-30 · R5 · Application review
+
+Tool: Claude Code
+Asked for: R5 in brief.md.
+Kept: The list, the filters in component state and the drawer in the URL.
+Changed: Typing a note on A01, opening A02 and coming back to A01 gave an empty note. Drafts are now kept per application and there is a Save note button, using the optional `status` of the contract. At 360 px the drawer opened below the list, out of view; it now takes the focus. The page size of 2 became 5, because the seed has eight rows.
+Rejected: A browser confirm dialog before leaving an unsaved note. Keeping the text makes the question unnecessary.
