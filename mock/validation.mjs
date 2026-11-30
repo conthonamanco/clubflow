@@ -9,7 +9,7 @@ export const uniqueList = (value, limit, test) => Array.isArray(value) && value.
   new Set(value).size === value.length && value.every(test);
 export const durations = [15, 20, 30];
 
-export function campaignErrors(draft, publish) {
+export function campaignErrors(draft, publish, now = '') {
   const errors = {};
   function field(key, value, max) {
     if (publish && value === '') errors[key] = 'Required.';
@@ -23,6 +23,8 @@ export function campaignErrors(draft, publish) {
   }
   if (publish && !errors.opensAt && !errors.closesAt && draft.closesAt <= draft.opensAt) {
     errors.closesAt = 'Closing must be after opening.';
+  } else if (publish && !errors.closesAt && draft.closesAt <= now) {
+    errors.closesAt = 'Closing must be later than the current time, ' + now.replace('T', ' ') + '.';
   }
   for (const [key, max] of [['departments', 30], ['positions', 50]]) {
     const items = draft[key];

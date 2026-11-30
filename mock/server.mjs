@@ -2,20 +2,19 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { endTime, generateRows, isDate, isTime, scheduleRows } from './scheduling.mjs';
-import { campaignErrors, emailValid, setupErrors, textValid, uniqueList } from './validation.mjs';
+import { campaignErrors, durations, emailValid, setupErrors, textValid, uniqueList } from './validation.mjs';
 
 const dataFile = new URL('./data/seed.json', import.meta.url);
-const { users, campaign, setup: initialSetup, applications } = JSON.parse(await readFile(dataFile, 'utf8'));
+const { now: startTime, users, campaign, setup: initialSetup, applications } = JSON.parse(await readFile(dataFile, 'utf8'));
 const sample = await readFile(new URL('./data/sample-cv.pdf', import.meta.url));
 const mode = process.env.MOCK_MODE ?? 'normal';
 const port = Number(process.env.PORT ?? 3001);
 const uploads = new Map();
-let now = '2026-11-18T09:00';
+let now = startTime;
 let published = campaign;
 let draft = structuredClone(campaign);
 let setup = initialSetup;
 let schedule = null;
-let savedDraft = null;
 let closed = false;
 let interviewsComplete = false;
 const maxFile = 5 * 1024 * 1024;
@@ -37,8 +36,8 @@ const accepting = () => !closed && published.opensAt <= now && now < published.c
 const locked = () => { if (confirmed()) fail(409, 'locked', 'The schedule is confirmed.'); };
 const missing = () => fail(404, 'not_found', 'The requested record was not found.');
 const result = (body, status = 200) => ({ body, status });
-const draftResult = () => result({ campaign: draft, confirmed: confirmed(), accepting: accepting() });
-const scheduleResult = () => result({ schedule, setup });
+const draftResult = () => result({ campaign: draft, confirmed: confirmed(), accepting: accepting(), now });
+const scheduleResult = (value = schedule) => result({ schedule: value, setup });
 
 async function payload(req, multipart = false) {
   const parts = [];
@@ -83,6 +82,12 @@ function interviewFor(app) {
     room: setup.rooms.find((room) => room.id === row.roomId).name,
     interviewer: setup.interviewers.find((person) => person.id === row.interviewerId).name,
     interviewerId: row.interviewerId };
+}
+function assertReadable(user, app) {
+  if (user.role === 'interviewer' && !confirmed()) {
+    fail(409, 'not_confirmed', 'Interviews open to interviewers once the schedule is confirmed.');
+  }
+  if (!canRead(user, app)) fail(403, 'forbidden', 'You do not have access to this application.');
 }
 function canRead(user, app) {
   return user.role === 'executive' || (user.role === 'applicant' && app.ownerId === user.id) ||
@@ -158,8 +163,8 @@ async function campaignRoutes(req, method, path) {
   if (!publish && !(method === 'PUT' && path === '/api/campaign/draft')) missing();
   const body = await payload(req);
   locked();
-  validate(campaignErrors(body, publish));
   if (publish && closed) fail(409, 'closed', 'Applications are closed.');
+  validate(campaignErrors(body, publish, now));
   if (publish && applications.some((app) => !body.positions.some((position) => position.id === app.positionId))) {
     validate({ positions: 'Keep positions that already have applications.' });
   }
@@ -185,7 +190,6 @@ async function setupRoutes(req, method) {
   validate(setupErrors(body, setup, published.positions));
   if (body.duration !== setup.duration) {
     schedule = null;
-    savedDraft = null;
   }
   setup = { duration: body.duration, slots: [...body.slots].sort(),
     interviewers: setup.interviewers.map((person) => {
@@ -212,7 +216,7 @@ async function applicationRoutes(req, method, path) {
   const [, id, action] = match;
   const app = applications.find((candidate) => candidate.id === id);
   if (!app) missing();
-  if (!canRead(user, app)) fail(403, 'forbidden', 'You do not have access to this application.');
+  assertReadable(user, app);
   if (method === 'GET' && !action) return applicationResult(user, app);
   if (method === 'GET' && action === 'cv') {
     const name = encodeURIComponent(app.cvName);
@@ -236,10 +240,10 @@ async function applicationRoutes(req, method, path) {
     const { status, note } = await payload(req);
     locked();
     const fields = {};
-    if (!['shortlisted', 'rejected'].includes(status)) fields.status = 'Choose a screening status.';
+    if (status !== undefined && !['shortlisted', 'rejected'].includes(status)) fields.status = 'Choose a screening status.';
     if (!textValid(note, 2000, false)) fields.note = 'Use at most 2000 characters.';
     validate(fields);
-    Object.assign(app, { status, note });
+    Object.assign(app, { status: status ?? app.status, note });
     refreshRows();
     return applicationResult(user, app);
   }
@@ -258,6 +262,20 @@ async function applicationRoutes(req, method, path) {
   missing();
 }
 
+function rowErrors(rows) {
+  const expected = schedule.rows.map((row) => row.applicationId).sort();
+  const sent = Array.isArray(rows) ? rows.map((row) => row?.applicationId).sort() : [];
+  if (JSON.stringify(sent) !== JSON.stringify(expected)) return { rows: 'Send each application of the draft once.' };
+  const fields = {};
+  for (const { start, interviewerId, roomId } of rows) {
+    if (start === null && interviewerId === null && roomId === null) continue;
+    if (!isTime(start)) fields.start = 'Choose a valid start time.';
+    if (!setup.interviewers.some((person) => person.id === interviewerId)) fields.interviewerId = 'Select an interviewer.';
+    if (!setup.rooms.some((room) => room.id === roomId)) fields.roomId = 'Select a room.';
+  }
+  return fields;
+}
+
 async function scheduleRoutes(req, method, path) {
   requireRole(req, 'executive');
   if (path === '/api/schedule' && method === 'GET') return scheduleResult();
@@ -274,36 +292,30 @@ async function scheduleRoutes(req, method, path) {
     if (!isDate(date) || date <= published.closesAt.slice(0, 10)) fields.date = 'Choose a date after applications close.';
     if (!isTime(start)) fields.start = 'Enter a valid start time.';
     if (!isTime(end) || (isTime(start) && end <= start)) fields.end = 'End must follow start.';
-    if (duration !== setup.duration) fields.duration = 'Use the duration from interview setup.';
+    if (!durations.includes(duration)) fields.duration = 'Choose 15, 20 or 30 minutes.';
     validate(fields);
     if (!applications.some((app) => app.status === 'shortlisted')) fail(409, 'no_shortlist', 'Shortlist an application first.');
+    setup = { ...setup, duration };
     schedule = { date, start, end, duration, status: 'draft', rows: [] };
     schedule.rows = generateRows(schedule, applications, setup);
-    savedDraft = null;
     return scheduleResult();
   }
-  const rowMatch = /^\/api\/schedule\/rows\/([^/]+)$/.exec(path);
-  if (method === 'PATCH' && rowMatch) {
-    const { start, interviewerId, roomId } = await payload(req);
-    locked();
-    const row = schedule?.rows.find((item) => item.applicationId === rowMatch[1]);
-    if (!row) missing();
-    const fields = {};
-    if (!isTime(start)) fields.start = 'Choose a valid start time.';
-    if (!setup.interviewers.some((person) => person.id === interviewerId)) fields.interviewerId = 'Select an interviewer.';
-    if (!setup.rooms.some((room) => room.id === roomId)) fields.roomId = 'Select a room.';
-    validate(fields);
-    Object.assign(row, { start, interviewerId, roomId });
-    refreshRows();
-    return scheduleResult();
-  }
-  if (method === 'POST' && ['/api/schedule/save', '/api/schedule/confirm'].includes(path)) {
+  if (method === 'POST' && ['/api/schedule/check', '/api/schedule/save'].includes(path)) {
+    const { rows } = await payload(req);
     locked();
     if (!schedule) missing();
-    if (path.endsWith('/save')) {
-      savedDraft = structuredClone(schedule);
-      return result({ schedule: savedDraft, setup });
-    }
+    refreshRows();
+    const fields = rowErrors(rows);
+    validate(fields);
+    const edited = { ...schedule, rows: rows.map(({ applicationId, start, interviewerId, roomId }) =>
+      ({ applicationId, start, interviewerId, roomId })) };
+    edited.rows = scheduleRows(edited, applications, setup);
+    if (path.endsWith('/save')) schedule = edited;
+    return scheduleResult(edited);
+  }
+  if (method === 'POST' && path === '/api/schedule/confirm') {
+    locked();
+    if (!schedule) missing();
     refreshRows();
     const ids = [
       ...schedule.rows.filter((row) => row.status !== 'Proposed').map((row) => row.applicationId),
