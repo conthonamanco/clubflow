@@ -10,9 +10,16 @@ import { AssignedInterviews, InterviewDetail, Results } from './recruitment/resu
 import { ActionLink, Page } from './recruitment/ui';
 
 function Layout() {
-  const { user } = useSession();
+  const { user, signOut } = useSession();
   const location = useLocation();
   const navigate = useNavigate();
+  const leaving = location.state?.signOut;
+  // Leave the protected screen first, so its guard cannot store it as the place to return to.
+  useEffect(() => {
+    if (!leaving) return;
+    signOut();
+    navigate('/', { replace: true });
+  }, [leaving, signOut, navigate]);
   const main = useRef(null);
   const initial = useRef(true);
   useEffect(() => {
@@ -27,7 +34,7 @@ function Layout() {
         <div className="actions">
           {user ? <>
             <Link to={homes[user.role]} className="home-link">{roleNames[user.role]} home</Link>
-            <button type="button" className="secondary" onClick={() => navigate('/sign-out', { replace: true })}>Sign out</button>
+            <button type="button" className="secondary" onClick={() => navigate('/', { state: { signOut: true } })}>Sign out</button>
           </> : <ActionLink to="/login" secondary>Sign in</ActionLink>}
         </div>
       </div>
@@ -52,14 +59,11 @@ function Protected({ role }) {
   return <Outlet />;
 }
 
-function SignOut() {
-  const { user, signOut } = useSession();
-  useEffect(() => { if (user) signOut(); }, [user, signOut]);
-  return user ? <Page title="Signing out" /> : <Navigate to="/" replace />;
-}
-
 function NotFound() {
-  return <Page title="Page not found"><ActionLink to="/">View campaign</ActionLink></Page>;
+  return <Page title="Page not found">
+    <p>There is no screen at this address.</p>
+    <ActionLink to="/">View campaign</ActionLink>
+  </Page>;
 }
 
 export default function App() {
@@ -67,7 +71,6 @@ export default function App() {
     <Route element={<Layout />}>
       <Route index element={<PublicCampaign />} />
       <Route path="login" element={<Login />} />
-      <Route path="sign-out" element={<SignOut />} />
       <Route element={<Protected role="executive" />}>
         <Route path="executive" element={<Home role="executive" />} />
         <Route path="executive/campaign" element={<CampaignSetup />} />
