@@ -14,7 +14,7 @@ Total we claim: 97 / 100
 | 4. Forms | 10 | 10 | `Form`, `Field` and `Choices` in `client/src/recruitment/ui.jsx`; limits in `client/src/recruitment/applicant.jsx`; rows in `client/src/recruitment/setup.jsx`; the submit guard is `useAction`. Run in `checks/pa3/verify.mjs`, `walkthrough()`. |
 | 5. Contract and mock | 15 | 15 | `checks/pa3/contract-check.txt`: 59/59 examples, 23/23 endpoints. Contract `79b7a72`, mock `cb32507`, first screen `889c6e0`. The later change is contract first, then mock, then screens, with dated Changes lines in `docs/api/`. |
 | 6. Responsive, semantic and valid | 5 | 5 | `checks/pa3/browser.json`, `responsive` (63 combinations, every link and button measured) and `checks/pa3/html.json` (23 rendered pages, 0 errors). |
-| 7. Brief and project rules | 10 | 9 | `brief.md`, round 2 rules and work orders R1–R7; `AGENTS.md`, Stack and never list. The round 1 requests are three short messages that point at `AGENTS.md`. |
+| 7. Brief and project rules | 10 | 9 | `brief.md`, round 2 rules and work orders R1–R9; `AGENTS.md`, Stack and never list. The round 1 requests are three short messages that point at `AGENTS.md`. |
 | 8. AI log | 10 | 10 | `AI-LOG.md`, entries of 2026-11-30: R1–R9 name the fault, the check that caught it and what was rejected, and each can be found in the commit with the same R number. The C1–C11 entries of 2026-11-29 were added with the fixes, not one by one. |
 | 9. Commit history | 5 | 3 | PA#2 ancestry `24b8488`, relocation `f9aa12f`, contract and mock before screens, one commit per work order R1–R9 in round 2, each recorded in `brief.md` first. The six screen commits of 2026-11-29 come from one request, a minute apart, and carry the assistant's name. |
 

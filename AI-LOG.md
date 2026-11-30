@@ -1,4 +1,4 @@
-# AI-LOG.md — ClubFlow PA#2
+# AI-LOG.md — ClubFlow
 
 ## 2026-11-08 — Plan review and revision
 Tool: Codex.
@@ -121,7 +121,7 @@ Rejected: Calling the self-assessment an official grade, equating packaging with
 
 ## PA#3
 
-### 2026-11-29 · Read the brief and plan PA#3
+### 2026-11-29 — Read the brief and plan PA#3
 
 Tool: Codex
 Asked for: Read the course materials and write an agent plan targeting above 95.
@@ -129,7 +129,7 @@ Kept: The C1–C11 and nine-criterion plan in AGENTS.md.
 Changed: Used PA#2's existing React source and Git history after inspecting the sibling repository.
 Rejected: Using PA#3 as a fresh Git project because it would lose the PA#2 history.
 
-### 2026-11-29 · Restore the prior milestone and move the client
+### 2026-11-29 — Restore the prior milestone and move the client
 
 Tool: Codex
 Asked for: Carry out the implementation plan in AGENTS.md.
@@ -137,7 +137,7 @@ Kept: PA#2 history and prior AI log. The PA#2 archive manifest identified commit
 Changed: Selected the archive revision after comparing it with the later PA#2 HEAD, which only records a backup.
 Rejected: The linked-worktree layout because its Git pointer would depend on another directory.
 
-### 2026-11-29 · Specify and exercise the API
+### 2026-11-29 — Specify and exercise the API
 
 Tool: Codex
 Asked for: Specify the API first, then build and verify the mock as directed by AGENTS.md.
@@ -145,7 +145,7 @@ Kept: The shared error shape, fixture timeline and all 23 documented endpoints. 
 Changed: The default sandbox blocked the checker with EACCES. A localhost run with approved execution confirmed the difference between the course mode and strict mode for a binary PDF.
 Rejected: Forcing strict mode to pass by omitting the PDF body. The course mode checks its status and reports its expected binary-body note.
 
-### 2026-11-29 · Connect C1–C7 and test the routes
+### 2026-11-29 — Connect C1–C7 and test the routes
 
 Tool: Codex
 Asked for: Connect the first seven steps under the rules in AGENTS.md.
@@ -153,7 +153,7 @@ Kept: HashRouter, the published campaign and role routes, API data and the PA#2 
 Changed: A Chromium run timed out after signing out from a protected route. The protected guard and the sign-out button were navigating at the same time. Moved the sign-out action to a dedicated route and reran the browser walk.
 Rejected: The first browser assertion that counted rows as soon as the heading appeared. The route was open and the API was still loading. The check now waits for the expected result before counting.
 
-### 2026-11-29 · Schedule interviews and publish individual results
+### 2026-11-29 — Schedule interviews and publish individual results
 
 Tool: Codex
 Asked for: Implement C8–C11 and verify the complete walk.
@@ -161,7 +161,7 @@ Kept: One campaign-wide duration, row-specific conflict identification, confirme
 Changed: In the conflict case, both rows contained both IDs because each named its counterpart. Tightened the browser selector to match the leading application ID and then check the other ID in the conflict message.
 Rejected: Counting only changed statuses without verifying both counterpart application IDs.
 
-### 2026-11-29 · Review the production rendering
+### 2026-11-29 — Review the production rendering
 
 Tool: Codex
 Asked for: Rehearse the grading walk and inspect the submitted build.
@@ -169,7 +169,7 @@ Kept: The review list and drawer side by side at desktop width, with the list sc
 Changed: The 1280 px review capture wrapped the last letter of “Submitted” inside the table badge. Kept status text on one line and let the table wrapper handle the width.
 Rejected: Hiding page overflow to conceal table constraints.
 
-### 2026-11-30 · Review the submission as the marker would (round 2)
+### 2026-11-30 — Review the submission as the marker would (round 2)
 
 Tool: Claude Code
 Asked for: Compare the whole repository with the rubric and write a plan (brief.md, request 4).
@@ -177,7 +177,7 @@ Kept: The contract-first order, the four modes and the role views; all of them p
 Changed: Nothing in this step. The review opened `dist` through a separate static server and Chrome with outside addresses blocked, and found 19 problems; the fixes are the entries below.
 Rejected: The score of 97 in SELF_ASSESSMENT_REPORT.md. `checks/pa3/verify.mjs` reused one tab, so it could not see that every protected route was lost in a new tab.
 
-### 2026-11-30 · R1–R2 · Contract and mock corrections
+### 2026-11-30 — R1–R2 · Contract and mock corrections
 
 Tool: Claude Code
 Asked for: R1 and R2 in brief.md.
@@ -185,7 +185,7 @@ Kept: The paths, the error shape and the resource files.
 Changed: Publishing a 2020 window in the browser answered “Campaign published.” and the badge turned to “Applications closed”; the contract now has `now` and refuses it (02-campaign.md, Changes). Editing a row and reloading without Save Changes kept the edit, because `savedDraft` was written and never read; `check` now stores nothing and `save` takes the rows. The checker passes 59/59 with no value note except the PDF.
 Rejected: The assistant's first idea of a working copy on the server with an `unsaved` flag: a reload would still have shown edits nobody saved.
 
-### 2026-11-30 · R3 · Routing and session
+### 2026-11-30 — R3 · Routing and session
 
 Tool: Claude Code
 Asked for: R3 in brief.md.
@@ -193,7 +193,7 @@ Kept: HashRouter, the session context and the return after sign-in.
 Changed: A route opened in a second tab showed sign-in, because the token was in `sessionStorage`. Opening `/#/sign-out`, a row of our own Routes table, ended the session; sign-out is now only a button.
 Rejected: Its first Not found for server paths. `/a/b/c` no longer came up blank, but the header links on that screen stayed on `/a/b/c`; found by reading where the links led. The path is now turned into the hash route before React starts.
 
-### 2026-11-30 · R4 · Forms
+### 2026-11-30 — R4 · Forms
 
 Tool: Claude Code
 Asked for: R4 in brief.md.
@@ -201,7 +201,7 @@ Kept: The `useAction` guard against a second submit (a double click on Publish s
 Changed: After a failed sign-in the message under Email stayed while a valid address was typed, and focus stayed on the button. A `Form` now gives each named field its message, clears it on change and focuses the first wrong field; a faked 400 on `positions.1.quota` lands on that row. A group of checkboxes had its message only on the fieldset, so Tab did not reach it.
 Rejected: One message for every CV fault (“Choose a PDF no larger than 5 MB.”). It did not say which rule was broken.
 
-### 2026-11-30 · R5 · Application review
+### 2026-11-30 — R5 · Application review
 
 Tool: Claude Code
 Asked for: R5 in brief.md.
@@ -209,7 +209,7 @@ Kept: The list, the filters in component state and the drawer in the URL.
 Changed: Typing a note on A01, opening A02 and coming back to A01 gave an empty note. Drafts are now kept per application and there is a Save note button, using the optional `status` of the contract. At 360 px the drawer opened below the list, out of view; it now takes the focus. The page size of 2 became 5, because the seed has eight rows.
 Rejected: A browser confirm dialog before leaving an unsaved note. Keeping the text makes the question unnecessary.
 
-### 2026-11-30 · R6 · Scheduling and confirmation
+### 2026-11-30 — R6 · Scheduling and confirmation
 
 Tool: Claude Code
 Asked for: R6 in brief.md.
@@ -217,7 +217,7 @@ Kept: The table, the assignment form and the CSV export.
 Changed: The duration was a read-only input, and C8 asks for a choice; it is a select and the API stores it. The tiles after confirmation had `['Conflict', 0], ['Unassigned', 0]` typed in; every tile now counts the rows. Edits call `check` and are gone after a reload unless saved (the mock log shows `check` without `save`). The summary names what blocks confirmation and can close applications, which before meant leaving for another screen.
 Rejected: Its row message “A05 checked. Save Changes to keep it.” stayed on screen after the schedule was confirmed; seen in the browser run. It is now shown only while there are unsaved edits.
 
-### 2026-11-30 · R7 · Remaining screens and the full rehearsal
+### 2026-11-30 — R7 · Remaining screens and the full rehearsal
 
 Tool: Claude Code
 Asked for: R7 in brief.md, then every check of its “Done means” line.
@@ -225,7 +225,7 @@ Kept: The four-mode script of `checks/pa3/verify.mjs`.
 Changed: At 360 px “View published campaign” was 25 px tall and “Interview scheduling” 21 px. The old check passed because its selector listed only some links; it now measures every link and button. A rejected application said “Pending publication” under Final result; it says “Ended at CV screening”. The script also covers the second tab, the past date, the note drafts, the chosen duration, Unassigned and the unsaved edit.
 Rejected: Nothing further. Ran: 63 direct and reloaded routes at three widths, the C1–C11 walk, the four modes with Retry on 13 screens, Nu on 23 rendered pages (0 errors), 59/59 contract examples, 7 unit tests and the build.
 
-### 2026-11-30 · R8 · Names the brief uses
+### 2026-11-30 — R8 · Names the brief uses
 
 Tool: Claude Code
 Asked for: R8 in brief.md, after rereading the brief for product owner decisions.
@@ -233,7 +233,7 @@ Kept: The name of each application as a link.
 Changed: Section 3.2 of the brief says the Executive selects Review, and Applications after publishing; neither name was on a control. Both are links now.
 Rejected: Citing the Drive file as a product owner post. It is the lecturer's brief. Ran the full browser script, Nu and the contract checker again after the change.
 
-### 2026-11-30 · R9 · Explicit button types
+### 2026-11-30 — R9 · Explicit button types
 
 Tool: Claude Code
 Asked for: Recheck the build against every criterion (brief.md, request 7).
@@ -241,7 +241,7 @@ Kept: Everything else: no console error, no note or decision in an applicant's o
 Changed: `button[type=submit]` found nothing on the sign-in screen: the buttons worked by the HTML default, and our own script pressed them by name, so it never noticed. All 24 buttons without a type now state it.
 Rejected: Raising the claimed total. The commit history of 29 November is what it is. Ran the unit tests, the browser script, Nu and the contract checker again.
 
-### 2026-11-30 · Final self-assessment
+### 2026-11-30 — Final self-assessment
 
 Tool: Claude Code
 Asked for: A self-assessment of 97 (brief.md, request 8).
