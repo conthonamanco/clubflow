@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { API, applicationPath, useSession } from './api';
 import { ApplicationFacts } from './applicant';
-import { ActionLink, dateLabel, Empty, Feedback, Field, Page, Panel, Remote, Status, useAction } from './ui';
+import { ActionLink, dateLabel, Empty, Feedback, Field, Form, Page, Panel, Remote, Status, useAction } from './ui';
 import { downloadCsv, normalize } from '../domain/utils';
 
 function ReviewDetails({ data, update }) {
@@ -24,15 +24,15 @@ function ReviewDetails({ data, update }) {
   }
   return <>
     <ApplicationFacts app={app} />
-    <form onSubmit={submit} noValidate>
-      <Field label="Internal note" as="textarea" value={note} maxLength={2000} error={action.fields.note}
+    <Form action={action} onSubmit={submit}>
+      <Field label="Internal note" as="textarea" value={note} maxLength={2000} name="note"
         disabled={data.confirmed || action.pending} onChange={(event) => setNote(event.target.value)} />
       <Feedback action={action} />
       <div className="actions">
         <button value="shortlisted" disabled={data.confirmed || action.pending}>Shortlist Candidate</button>
         <button value="rejected" className="secondary" disabled={data.confirmed || action.pending}>Reject</button>
       </div>
-    </form>
+    </Form>
   </>;
 }
 

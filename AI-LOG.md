@@ -192,3 +192,11 @@ Asked for: R3 in brief.md.
 Kept: HashRouter, the session context and the return after sign-in.
 Changed: A route opened in a second tab showed sign-in, because the token was in `sessionStorage`. Opening `/#/sign-out`, a row of our own Routes table, ended the session; sign-out is now only a button.
 Rejected: Its first Not found for server paths. `/a/b/c` no longer came up blank, but the header links on that screen stayed on `/a/b/c`; found by reading where the links led. The path is now turned into the hash route before React starts.
+
+### 2026-11-30 · R4 · Forms
+
+Tool: Claude Code
+Asked for: R4 in brief.md.
+Kept: The `useAction` guard against a second submit (a double click on Publish sends one request) and the field paths.
+Changed: After a failed sign-in the message under Email stayed while a valid address was typed, and focus stayed on the button. A `Form` now gives each named field its message, clears it on change and focuses the first wrong field; a faked 400 on `positions.1.quota` lands on that row. A group of checkboxes had its message only on the fieldset, so Tab did not reach it.
+Rejected: One message for every CV fault (“Choose a PDF no larger than 5 MB.”). It did not say which rule was broken.

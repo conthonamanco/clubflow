@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { API, useSession } from './api';
-import { ActionLink, dateLabel, Empty, Feedback, Field, Page, Panel, Remote, Status, useAction } from './ui';
+import { ActionLink, dateLabel, Empty, Feedback, Field, Form, Page, Panel, Remote, Status, useAction } from './ui';
 import { downloadCsv } from '../domain/utils';
 
 function endTime(time, duration) {
@@ -29,19 +29,19 @@ function AssignmentEditor({ row, setup, apply, cancel, action }) {
   }
   return <Panel>
     <h2>Assign interview · {row.applicationId}</h2>
-    <form onSubmit={submit} noValidate>
+    <Form action={action} onSubmit={submit}>
       <div className="grid">
-        <Field as="select" label="Assignment start" value={form.start} error={action.fields.start}
+        <Field as="select" label="Assignment start" value={form.start} name="start"
           onChange={(event) => change('start', event.target.value)}>
           <option value="">Choose a start</option>
           {setup.slots.map((slot) => <option key={slot}>{slot}</option>)}
         </Field>
-        <Field as="select" label="Interviewer" value={form.interviewerId} error={action.fields.interviewerId}
+        <Field as="select" label="Interviewer" value={form.interviewerId} name="interviewerId"
           onChange={(event) => change('interviewerId', event.target.value)}>
           <option value="">Choose an interviewer</option>
           {setup.interviewers.map((person) => <option value={person.id} key={person.id}>{person.name}</option>)}
         </Field>
-        <Field as="select" label="Room" value={form.roomId} error={action.fields.roomId}
+        <Field as="select" label="Room" value={form.roomId} name="roomId"
           onChange={(event) => change('roomId', event.target.value)}>
           <option value="">Choose a room</option>
           {setup.rooms.filter((room) => room.selected).map((room) => <option value={room.id} key={room.id}>{room.name}</option>)}
@@ -52,7 +52,7 @@ function AssignmentEditor({ row, setup, apply, cancel, action }) {
         <button disabled={action.pending}>Apply assignment</button>
         <button type="button" className="secondary" disabled={action.pending} onClick={cancel}>Cancel edit</button>
       </div>
-    </form>
+    </Form>
   </Panel>;
 }
 
@@ -123,19 +123,19 @@ function ScheduleEditor({ data, campaign, accepting }) {
     </div>
     <Panel>
       <h2>Scheduling parameters</h2>
-      <form onSubmit={generate} noValidate>
+      <Form action={action} onSubmit={generate}>
         <div className="grid">
           {[['date', 'Interview date', 'date'], ['start', 'Window start', 'time'], ['end', 'Window end', 'time']]
             .map(([key, label, type]) => <Field key={key} label={label} type={type} value={form[key]} disabled={disabled}
-              error={action.fields[key]} onChange={(event) => setForm({ ...form, [key]: event.target.value })} />)}
+              name={key} onChange={(event) => setForm({ ...form, [key]: event.target.value })} />)}
           <Field label="Campaign slot duration (minutes)" value={form.duration} readOnly disabled={confirmed}
-            error={action.fields.duration} />
+            name="duration" />
         </div>
         <div className="actions">
           <button disabled={disabled || !setup.slots.length}>{schedule ? 'Regenerate schedule' : 'Generate draft'}</button>
           {!confirmed && <ActionLink secondary to="/executive/setup">Change slot duration in setup</ActionLink>}
         </div>
-      </form>
+      </Form>
     </Panel>
     <dl className="metrics">
       {(confirmed ? [['Confirmed', rows.length], ['Conflict', 0], ['Unassigned', 0]] : Object.entries(counts))

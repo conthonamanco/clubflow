@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API, useSession } from './api';
 import { CampaignInfo } from './entry';
-import { ActionLink, Choices, choices, Empty, Feedback, Field, Page, Panel, Remote, Status, useAction, withoutId } from './ui';
+import { ActionLink, Choices, choices, dateLabel, Empty, Feedback, Field, Form, ListError, Page, Panel, Remote, Status, useAction, withoutId } from './ui';
 
 const baseFields = [
   ['name', 'Campaign name'], ['club', 'Host club'],
@@ -10,7 +10,7 @@ const baseFields = [
   ['description', 'Description', 'textarea'], ['instructions', 'Application instructions', 'textarea'],
 ];
 
-function draftFields(form, publish) {
+function draftFields(form, publish, now) {
   const errors = {};
   for (const [name, , type] of baseFields) {
     if (publish && !form[name].trim()) errors[name] = 'Required.';
@@ -18,6 +18,7 @@ function draftFields(form, publish) {
   }
   if (!publish) return errors;
   if (form.opensAt && form.closesAt && form.closesAt <= form.opensAt) errors.closesAt = 'Closing must be after opening.';
+  else if (form.closesAt && form.closesAt <= now) errors.closesAt = 'Closing must be later than the current time, ' + dateLabel(now) + '.';
   if (!form.departments.length) errors.departments = 'Add a department.';
   if (!form.positions.length) errors.positions = 'Add a position.';
   form.departments.forEach((department, index) => {
@@ -48,6 +49,7 @@ function CampaignEditor({ data }) {
   const updateRow = (group, id, key, value) => field(group,
     form[group].map((row) => row.id === id ? { ...row, [key]: value } : row));
   const removeRow = (group, id) => {
+    action.clear(group, true);
     setForm((previous) => ({
       ...previous,
       [group]: previous[group].filter((row) => row.id !== id),
@@ -61,12 +63,13 @@ function CampaignEditor({ data }) {
     const row = group === 'departments' ? { id, name: '' } : {
       id, departmentId: form.departments[0]?.id ?? '', title: '', quota: '', description: '', requirements: '',
     };
+    action.clear(group);
     field(group, [...form[group], row]);
   }
   function save(event) {
     event.preventDefault();
     const publish = event.nativeEvent.submitter?.value === 'publish';
-    const errors = draftFields(form, publish);
+    const errors = draftFields(form, publish, data.now);
     if (Object.keys(errors).length) return action.invalid(errors);
     const body = withoutId({
       ...form,
@@ -89,11 +92,14 @@ function CampaignEditor({ data }) {
     }, 'Applications closed.');
   }
 
+  const listProps = (group) => action.fields[group] ?
+    { 'aria-describedby': group + '-error', 'data-invalid': true } : {};
+
   const rowField = (group, row, index, key, label, mode) => <Field
     label={label} as={mode === 'textarea' ? mode : undefined} type={mode === 'number' ? mode : undefined}
     min={mode === 'number' ? 1 : undefined} max={mode === 'number' ? 1000 : undefined}
     maxLength={mode === 'textarea' ? 4000 : mode === 'number' ? undefined : 120}
-    value={row[key] ?? ''} disabled={disabled} error={action.fields[group + '.' + index + '.' + key]}
+    value={row[key] ?? ''} disabled={disabled} name={group + '.' + index + '.' + key}
     onChange={(event) => updateRow(group, row.id, key, event.target.value)}
   />;
 
@@ -104,34 +110,33 @@ function CampaignEditor({ data }) {
       <ActionLink to="/executive/setup" secondary>Interview setup</ActionLink>
     </div>
     {locked && <p className="state">Campaign editing is locked because the schedule is confirmed.</p>}
-    <form onSubmit={save} noValidate className="stack">
+    <Form action={action} onSubmit={save} className="stack">
       <Panel>
         <h2>Campaign details</h2>
         <div className="grid">{baseFields.map(([key, label, type]) => <Field key={key}
           label={label} as={type === 'textarea' ? type : undefined} type={type === 'datetime-local' ? type : undefined}
           maxLength={type === 'textarea' ? 4000 : type ? undefined : 120} value={form[key]} disabled={disabled}
-          error={action.fields[key]} onChange={(event) => field(key, event.target.value)} />)}</div>
+          name={key} onChange={(event) => field(key, event.target.value)} />)}</div>
       </Panel>
       <Panel>
         <h2>Departments</h2>
         {!form.departments.length && <Empty>No departments in this draft.</Empty>}
-        {action.fields.departments && <p className="field-error">{action.fields.departments}</p>}
         {form.departments.map((row, index) => <fieldset key={row.id}>
           <legend>Department {index + 1}</legend>{rowField('departments', row, index, 'name', 'Department name')}
           <button type="button" className="secondary" disabled={disabled} onClick={() => removeRow('departments', row.id)}>Remove department</button>
         </fieldset>)}
-        <button type="button" className="secondary" disabled={disabled || form.departments.length >= 30} onClick={() => add('departments')}>Add department</button>
+        <ListError name="departments" id="departments-error" />
+        <button type="button" className="secondary" disabled={disabled || form.departments.length >= 30} {...listProps('departments')} onClick={() => add('departments')}>Add department</button>
       </Panel>
       <Panel>
         <h2>Positions</h2>
         {!form.positions.length && <Empty>No positions in this draft.</Empty>}
-        {action.fields.positions && <p className="field-error">{action.fields.positions}</p>}
         {form.positions.map((row, index) => <fieldset key={row.id}>
           <legend>{row.title || 'Position ' + (index + 1)}</legend>
           <div className="grid">
             {rowField('positions', row, index, 'title', 'Position title')}
             <Field as="select" label="Department" value={row.departmentId} disabled={disabled}
-              error={action.fields['positions.' + index + '.departmentId']}
+              name={'positions.' + index + '.departmentId'}
               onChange={(event) => updateRow('positions', row.id, 'departmentId', event.target.value)}>
               <option value="">Choose a department</option>
               {form.departments.map((item) => <option value={item.id} key={item.id}>{item.name || 'Unnamed department'}</option>)}
@@ -142,7 +147,8 @@ function CampaignEditor({ data }) {
           </div>
           <button type="button" className="secondary" disabled={disabled} onClick={() => removeRow('positions', row.id)}>Remove position</button>
         </fieldset>)}
-        <button type="button" className="secondary" disabled={disabled || form.positions.length >= 50} onClick={() => add('positions')}>Add position</button>
+        <ListError name="positions" id="positions-error" />
+        <button type="button" className="secondary" disabled={disabled || form.positions.length >= 50} {...listProps('positions')} onClick={() => add('positions')}>Add position</button>
       </Panel>
       <Feedback action={action} />
       <div className="actions">
@@ -152,7 +158,7 @@ function CampaignEditor({ data }) {
         {accepting && !locked && <button type="button" className="secondary" aria-expanded={closePrompt} disabled={action.pending}
           onClick={() => setClosePrompt(!closePrompt)}>Close applications</button>}
       </div>
-    </form>
+    </Form>
     {closePrompt && <Panel><p>Closing ends new applications for all positions.</p>
       <button disabled={action.pending} onClick={closeApplications}>Confirm closing</button>
     </Panel>}
@@ -201,20 +207,20 @@ function InterviewEditor({ initial, campaign, confirmed }) {
       setSlotsText(data.setup.slots.join(', '));
     }, 'Interview setup saved.');
   }
-  return <form onSubmit={submit} noValidate className="stack">
+  return <Form action={action} onSubmit={submit} className="stack">
     {confirmed && <p className="state">Interview setup is read-only because the schedule is confirmed.</p>}
     <Panel>
       <h2>Club availability</h2>
       <div className="grid">
         <Field as="select" label="Slot duration" disabled={disabled} value={setup.duration}
-          error={action.fields.duration} onChange={(event) => setSetup({ ...setup, duration: Number(event.target.value) })}>
+          name="duration" onChange={(event) => setSetup({ ...setup, duration: Number(event.target.value) })}>
           {[15, 20, 30].map((item) => <option value={item} key={item}>{item} minutes</option>)}
         </Field>
         <Field label="Club slots (HH:mm, comma-separated)" disabled={disabled} value={slotsText}
-          error={action.fields.slots} onChange={(event) => setSlotsText(event.target.value)} />
+          name="slots" onChange={(event) => setSlotsText(event.target.value)} />
       </div>
       <Choices legend="Interview rooms" items={roomChoices} selected={selectedRooms} disabled={disabled}
-        error={action.fields.roomIds} change={(ids) => setSetup({
+        name="roomIds" change={(ids) => setSetup({
           ...setup, rooms: setup.rooms.map((room) => ({ ...room, selected: ids.includes(room.id) })),
         })} />
     </Panel>
@@ -224,10 +230,10 @@ function InterviewEditor({ initial, campaign, confirmed }) {
       {setup.interviewers.map((person, index) => <div key={person.id} className="position">
         <h3>{person.name}</h3>
         <Choices legend={person.name + ' — positions'} items={positionChoices} selected={person.positionIds}
-          disabled={disabled} error={action.fields['interviewers.' + index + '.positionIds']}
+          disabled={disabled} name={'interviewers.' + index + '.positionIds'}
           change={(value) => updateInterviewer(person.id, 'positionIds', value)} />
         <Choices legend={person.name + ' — available slots'} items={choices(validSlots)} selected={person.slots}
-          disabled={disabled} error={action.fields['interviewers.' + index + '.slots']}
+          disabled={disabled} name={'interviewers.' + index + '.slots'}
           change={(value) => updateInterviewer(person.id, 'slots', value)} />
       </div>)}
     </Panel>
@@ -236,7 +242,7 @@ function InterviewEditor({ initial, campaign, confirmed }) {
       <button disabled={disabled || !setup.rooms.length}>Save interview setup</button>
       <ActionLink to="/executive/review" secondary>Application review</ActionLink>
     </div>
-  </form>;
+  </Form>;
 }
 
 export function InterviewSetup() {
