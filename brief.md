@@ -93,3 +93,6 @@ was changed. They are committed before the work they describe.
 
 - **R9 · Explicit button types (all forms).** Every button states `submit` or `button`.
   Only `client/` changes.
+
+8. “Then edit it to reach 97, and self-assess 97.” Only the self-assessment changes; the
+   team chose the total after being told the expected range.
