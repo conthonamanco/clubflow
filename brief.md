@@ -80,3 +80,10 @@ was changed. They are committed before the work they describe.
   there, and compute every count from the rows, also after confirmation.
 - **R7 · Remaining screens (C10, all).** Explain an interview opened before confirmation
   and bring every standalone link to 44 px at 360 px.
+
+6. The team sent a Drive link when asked for product owner posts. It is the final
+   project brief already in this repository, so no post is cited.
+
+- **R8 · Names the brief uses (C3, C7).** Each row of the review list gets a link named
+  Review that opens the drawer, and the campaign screen a link named Applications. The
+  rules above apply; only `client/` changes.
