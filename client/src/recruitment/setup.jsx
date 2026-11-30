@@ -108,6 +108,7 @@ function CampaignEditor({ data }) {
       <Status value={locked ? 'Confirmed' : accepting ? 'Applications open' : 'Applications closed'} />
       <Link to="/">View published campaign</Link>
       <ActionLink to="/executive/setup" secondary>Interview setup</ActionLink>
+      <ActionLink to="/executive/review" secondary>Applications</ActionLink>
     </div>
     {locked && <p className="state">Campaign editing is locked because the schedule is confirmed.</p>}
     <Form action={action} onSubmit={save} className="stack">

@@ -112,10 +112,11 @@ function ReviewList({ data }) {
         </div>
         {shown.length ? <div className="table-wrap" tabIndex={0} role="region" aria-label="Application review table">
           <table><caption>{filtered.length} matching applications</caption><thead><tr>
-            <th scope="col">Application</th><th scope="col">Position</th><th scope="col">Received</th><th scope="col">Status</th>
+            <th scope="col">Application</th><th scope="col">Position</th><th scope="col">Received</th><th scope="col">Status</th><th scope="col">Action</th>
           </tr></thead><tbody>{shown.map((app) => <tr key={app.id}>
             <td><Link to={'?application=' + app.id} aria-current={id === app.id ? 'true' : undefined}>{app.id} · {app.name}</Link></td>
             <td>{app.position}</td><td>{dateLabel(app.submittedAt)}</td><td><Status value={app.status} /></td>
+            <td><Link to={'?application=' + app.id} aria-label={'Review ' + app.id}>Review</Link></td>
           </tr>)}</tbody></table>
         </div> : <Empty>{applications.length ? 'No applications match these filters.' : 'No applications to review.'}</Empty>}
         {filtered.length > 0 && <div className="actions">

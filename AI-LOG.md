@@ -224,3 +224,11 @@ Asked for: R7 in brief.md, then every check of its “Done means” line.
 Kept: The four-mode script of `checks/pa3/verify.mjs`.
 Changed: At 360 px “View published campaign” was 25 px tall and “Interview scheduling” 21 px. The old check passed because its selector listed only some links; it now measures every link and button. A rejected application said “Pending publication” under Final result; it says “Ended at CV screening”. The script also covers the second tab, the past date, the note drafts, the chosen duration, Unassigned and the unsaved edit.
 Rejected: Nothing further. Ran: 63 direct and reloaded routes at three widths, the C1–C11 walk, the four modes with Retry on 13 screens, Nu on 23 rendered pages (0 errors), 59/59 contract examples, 7 unit tests and the build.
+
+### 2026-11-30 · R8 · Names the brief uses
+
+Tool: Claude Code
+Asked for: R8 in brief.md, after rereading the brief for product owner decisions.
+Kept: The name of each application as a link.
+Changed: Section 3.2 of the brief says the Executive selects Review, and Applications after publishing; neither name was on a control. Both are links now.
+Rejected: Citing the Drive file as a product owner post. It is the lecturer's brief. Ran the full browser script, Nu and the contract checker again after the change.
