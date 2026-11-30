@@ -208,3 +208,11 @@ Asked for: R5 in brief.md.
 Kept: The list, the filters in component state and the drawer in the URL.
 Changed: Typing a note on A01, opening A02 and coming back to A01 gave an empty note. Drafts are now kept per application and there is a Save note button, using the optional `status` of the contract. At 360 px the drawer opened below the list, out of view; it now takes the focus. The page size of 2 became 5, because the seed has eight rows.
 Rejected: A browser confirm dialog before leaving an unsaved note. Keeping the text makes the question unnecessary.
+
+### 2026-11-30 · R6 · Scheduling and confirmation
+
+Tool: Claude Code
+Asked for: R6 in brief.md.
+Kept: The table, the assignment form and the CSV export.
+Changed: The duration was a read-only input, and C8 asks for a choice; it is a select and the API stores it. The tiles after confirmation had `['Conflict', 0], ['Unassigned', 0]` typed in; every tile now counts the rows. Edits call `check` and are gone after a reload unless saved (the mock log shows `check` without `save`). The summary names what blocks confirmation and can close applications, which before meant leaving for another screen.
+Rejected: Its row message “A05 checked. Save Changes to keep it.” stayed on screen after the schedule was confirmed; seen in the browser run. It is now shown only while there are unsaved edits.
