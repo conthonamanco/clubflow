@@ -1,6 +1,7 @@
 {
   "walkthrough": [
-    "All 66 direct route and reload combinations passed at 360, 768 and 1280 px.",
+    "All 63 direct route and reload combinations passed at 360, 768 and 1280 px.",
+    "A second tab stays signed in, unknown addresses show Not found, and an interview explains itself before C9.",
     "C1, C2, C5, C6: public apply, protected return, two positions, duplicate, role guards and PDF/word limits.",
     "C3–C4: draft, preview, publish, missing fields, invalid dates, row controls, setup persistence.",
     "C7: searchable and sortable pagination, filter persistence, CV, CSV and independent reviews.",
@@ -34,17 +35,6 @@
     },
     {
       "role": "visitor",
-      "route": "/sign-out",
-      "width": 360,
-      "clientWidth": 360,
-      "scrollWidth": 360,
-      "protrusions": [],
-      "short": [],
-      "headings": 1,
-      "labels": true
-    },
-    {
-      "role": "visitor",
       "route": "/unknown",
       "width": 360,
       "clientWidth": 360,
@@ -276,17 +266,6 @@
     },
     {
       "role": "visitor",
-      "route": "/sign-out",
-      "width": 768,
-      "clientWidth": 768,
-      "scrollWidth": 768,
-      "protrusions": [],
-      "short": [],
-      "headings": 1,
-      "labels": true
-    },
-    {
-      "role": "visitor",
       "route": "/unknown",
       "width": 768,
       "clientWidth": 768,
@@ -508,17 +487,6 @@
     {
       "role": "visitor",
       "route": "/login",
-      "width": 1280,
-      "clientWidth": 1280,
-      "scrollWidth": 1280,
-      "protrusions": [],
-      "short": [],
-      "headings": 1,
-      "labels": true
-    },
-    {
-      "role": "visitor",
-      "route": "/sign-out",
       "width": 1280,
       "clientWidth": 1280,
       "scrollWidth": 1280,
@@ -762,42 +730,41 @@
       "/apply/content",
       "/interviewer/interviews/A02",
       "/executive/campaign",
-      "/apply/comms",
       "/interviewer/interviews/A01",
+      "/apply/comms",
       "/executive/setup",
       "/applicant/applications",
       "/executive/review",
       "/applicant/applications/A01",
       "/applicant/applications/A02",
-      "/executive/review?application=A01",
       "/applicant/notifications",
+      "/executive/review?application=A01",
       "/executive/schedule",
       "/executive/results"
     ],
     "error": [
       "/",
-      "/executive/campaign",
       "/apply/content",
-      "/interviewer/interviews",
+      "/executive/campaign",
       "/interviewer/interviews/A02",
-      "/interviewer/interviews/A01",
-      "/executive/setup",
+      "/interviewer/interviews",
       "/apply/comms",
+      "/executive/setup",
+      "/interviewer/interviews/A01",
       "/executive/review",
       "/applicant/applications",
-      "/executive/review?application=A01",
       "/applicant/applications/A01",
-      "/applicant/applications/A02",
+      "/executive/review?application=A01",
       "/executive/schedule",
-      "/executive/results",
-      "/applicant/notifications"
+      "/applicant/applications/A02",
+      "/applicant/notifications",
+      "/executive/results"
     ],
     "retry": "Recovered in the same session with no navigation."
   },
   "html": [
     "public.html",
     "login.html",
-    "sign-out.html",
     "unknown.html",
     "executive.html",
     "executive-campaign.html",
@@ -823,6 +790,6 @@
   "unexpectedRequests": [],
   "pageErrors": [],
   "searchRequests": 0,
-  "browserRequests": 358,
-  "mockLogLines": 360
+  "browserRequests": 382,
+  "mockLogLines": 382
 }

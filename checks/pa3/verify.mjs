@@ -24,7 +24,7 @@ const roles = {
   comms: ['comms@clubflow.test', 'comms-demo', 'Interviewer home'],
 };
 const routes = {
-  visitor: [['/', 'Fall 2026 Recruitment'], ['/login', 'Sign in to ClubFlow'], ['/sign-out', 'Fall 2026 Recruitment'], ['/unknown', 'Page not found']],
+  visitor: [['/', 'Fall 2026 Recruitment'], ['/login', 'Sign in to ClubFlow'], ['/unknown', 'Page not found']],
   exec: [['/executive', 'Executive home'], ['/executive/campaign', 'Create Recruitment Campaign'],
     ['/executive/setup', 'Interview setup'], ['/executive/review', 'Application Review'],
     ['/executive/review?application=A01', 'Application Review'], ['/executive/schedule', 'Interview Scheduling'],
@@ -177,22 +177,22 @@ async function walkthrough() {
     const before = apiCalls.length;
     await fillApplication(page, { words: Array(301).fill('word').join(' '), invalid: true });
     await button(page, 'Submit application').click();
-    await exactText(page, 'Enter 1–300 words.').waitFor();
-    await exactText(page, 'Choose a PDF no larger than 5 MB.').waitFor();
+    await exactText(page, 'Use at most 300 words; this has 301.').waitFor();
+    await exactText(page, 'The CV must be a PDF file.').waitFor();
     assert.equal(apiCalls.slice(before).filter(([method]) => method === 'POST').length, 0);
     await fillApplication(page, { size: 5 * 1024 * 1024 + 1 });
     await button(page, 'Submit application').click();
-    await exactText(page, 'Choose a PDF no larger than 5 MB.').waitFor();
+    await exactText(page, 'The CV must be at most 5 MB.').waitFor();
     await fillApplication(page, { size: 5 * 1024 * 1024, words: Array(300).fill('word').join(' ') });
     await button(page, 'Submit application').click();
-    await heading(page, 'Application A03').waitFor();
+    await heading(page, 'Application A09').waitFor();
     await exactText(page, 'Application submitted.').waitFor();
     await go(page, '/apply/comms');
     await fillApplication(page);
     await button(page, 'Submit application').click();
-    await heading(page, 'Application A04').waitFor();
+    await heading(page, 'Application A10').waitFor();
     await navigate(page, 'My applications', 'My applications');
-    await link(page, 'A04 · Communications').waitFor();
+    await link(page, 'A10 · Communications').waitFor();
     assert.equal(await page.getByRole('row').count(), 3);
     assert.equal(await page.getByText('A01', { exact: false }).count(), 0);
     await signedOut(page);
@@ -217,7 +217,14 @@ async function walkthrough() {
     await closing.fill('2026-11-14T17:00');
     await button(page, 'Publish Campaign').click();
     await exactText(page, 'Closing must be after opening.').waitFor();
+    await label(page, 'Application opening').fill('2020-01-01T09:00');
+    await closing.fill('2020-01-02T09:00');
+    await button(page, 'Publish Campaign').click();
+    await page.getByText('Closing must be later than the current time', { exact: false }).waitFor();
+    await label(page, 'Application opening').fill('2026-11-16T09:00');
+    assert.equal(await page.getByText('Closing must be later', { exact: false }).count(), 1);
     await closing.fill('2026-11-23T17:00');
+    assert.equal(await page.getByText('Closing must be later', { exact: false }).count(), 0);
     await button(page, 'Add department').click();
     await button(page, 'Remove department').last().click();
     await button(page, 'Add position').click();
@@ -257,6 +264,16 @@ async function walkthrough() {
     await button(page, 'Hide CV preview').click();
     await page.screenshot({ path: 'tmp/pa3-review.png', fullPage: true });
     await label(page, 'Internal note').fill('A01 only');
+    await link(page, 'A02 · Student A').click();
+    await page.getByRole('heading', { name: 'Review A02' }).waitFor();
+    await label(page, 'Internal note').waitFor();
+    assert.equal(await label(page, 'Internal note').inputValue(), '');
+    await link(page, 'A01 · Student A').click();
+    await page.getByRole('heading', { name: 'Review A01' }).waitFor();
+    await label(page, 'Internal note').waitFor();
+    assert.equal(await label(page, 'Internal note').inputValue(), 'A01 only');
+    await button(page, 'Save note').click();
+    await exactText(page, 'Note saved.').waitFor();
     await button(page, 'Shortlist Candidate').click();
     await exactText(page, 'Application shortlisted.').waitFor();
     assert.match(await page.getByRole('row', { name: /^A02/ }).innerText(), /Submitted/);
@@ -264,26 +281,38 @@ async function walkthrough() {
     assert.equal(await label(page, 'Search applications').inputValue(), 'Student A');
     const csv = await download(page, button(page, 'Export CSV'), 'clubflow-applications.csv');
     assert.match(csv.toString(), /A01/);
-    assert.doesNotMatch(csv.toString(), /A03/);
+    assert.doesNotMatch(csv.toString(), /A09/);
     await label(page, 'Search applications').fill('');
     await button(page, 'Next').click();
     await exactText(page, 'Page 2 of 2').waitFor();
     await label(page, 'Sort by').selectOption('name');
     await label(page, 'Screening status').selectOption('submitted');
     await review(page, 'A02', 'Shortlist Candidate');
-    await review(page, 'A03', 'Reject');
-    await review(page, 'A04', 'Reject');
+    await review(page, 'A09', 'Reject');
+    await review(page, 'A10', 'Reject');
     record('C7: searchable and sortable pagination, filter persistence, CV, CSV and independent reviews.');
 
     await navigate(page, 'Continue to Interview Scheduling', 'Interview Scheduling');
+    await label(page, 'Interview duration').selectOption('30');
     await button(page, 'Generate draft').click();
+    await page.getByRole('row', { name: /^A01/ }).getByText('09:00–09:30').waitFor();
+    await label(page, 'Interview duration').selectOption('20');
+    await label(page, 'Window end').fill('09:20');
+    await button(page, 'Regenerate schedule').click();
+    await page.getByRole('row', { name: /^A02/ }).getByText('Unassigned', { exact: true }).waitFor();
+    await label(page, 'Window end').fill('10:20');
+    await button(page, 'Regenerate schedule').click();
     await exactText(page, 'Interview draft generated.').waitFor();
+    await page.getByRole('row', { name: /^A02/ }).getByRole('button').click();
+    await label(page, 'Assignment start').selectOption('10:00');
+    await button(page, 'Apply assignment').click();
+    await exactText(page, 'Unsaved changes').waitFor();
+    await page.reload();
+    await page.getByRole('row', { name: /^A02/ }).getByText('09:20–09:40').waitFor();
     await button(page, 'Approve & Confirm Schedule').click();
     await button(page, 'Confirm schedule').click();
     await page.getByText('Close applications before confirming.', { exact: false }).waitFor();
-    await go(page, '/executive/campaign');
-    await button(page, 'Close applications').click();
-    await button(page, 'Confirm closing').click();
+    await button(page, 'Close applications now').click();
     await exactText(page, 'Applications closed.').waitFor();
     const { page: blank, close: closeBlank } = await context();
     try {
@@ -382,6 +411,25 @@ async function walkthrough() {
   } finally { await close(); }
 }
 
+async function session() {
+  const { page, close } = await context();
+  try {
+    await signIn(page, 'exec');
+    const tab = await page.context().newPage();
+    await go(tab, '/executive/review?application=A01');
+    await heading(tab, 'Application Review').waitFor();
+    for (const unknown of ['/no-such', '/a/b/c', '/#/nope']) {
+      await tab.goto(origin + unknown);
+      await heading(tab, 'Page not found').waitFor();
+    }
+    await go(tab, '/executive/setup');
+    await signedOut(tab);
+    await signIn(tab, 'content', '/interviewer/interviews/A01', 'Assigned interview A01');
+    await exactText(tab, 'Interviews open to interviewers once the schedule is confirmed.').waitFor();
+    record('A second tab stays signed in, unknown addresses show Not found, and an interview explains itself before C9.');
+  } finally { await close(); }
+}
+
 async function closedApplication() {
   const stop = await startMock('normal');
   const { page, close } = await context();
@@ -427,7 +475,7 @@ async function responsive() {
             const protrusions = [...document.querySelectorAll('body *')].filter((element) =>
               !element.closest('.table-wrap') && visible(element) && element.getBoundingClientRect().right > clientWidth + 1)
               .map((element) => element.tagName);
-            const short = [...document.querySelectorAll('button, .button, nav a, .brand, .home-link, td a')]
+            const short = [...document.querySelectorAll('button, a, input:not([type=checkbox]), select')]
               .filter((element) => visible(element) && element.getBoundingClientRect().height < 43.9)
               .map((element) => element.textContent.trim());
             return { clientWidth, scrollWidth, protrusions, short, headings: document.querySelectorAll('h1').length,
@@ -505,7 +553,7 @@ try {
     assert.equal((await fetch('http://localhost:5173/api/campaign')).status, 200);
     assert.equal((await fetch(apiOrigin + '/api/campaign')).status, 200);
   } finally { await dev(); }
-  try { if (!env.PA3_SKIP_MATRIX) await responsive(); await walkthrough(); }
+  try { if (!env.PA3_SKIP_MATRIX) await responsive(); await session(); await walkthrough(); }
   finally { await initial(); }
   await closedApplication();
   if (!env.PA3_SKIP_MATRIX) for (const mode of ['slow', 'empty', 'error']) await checkMode(mode);

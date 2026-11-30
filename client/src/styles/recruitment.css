@@ -86,3 +86,6 @@ td a { display: inline-flex; min-height: 44px; align-items: center; }
 .cv-preview { display: block; width: 100%; min-height: 24rem; margin: .65rem 0; border: 1px solid var(--line); }
 
 td .badge { white-space: nowrap; }
+
+/* Links that stand on their own outside running text. */
+.actions > a:not(.button), .state > a { display: inline-flex; align-items: center; min-height: 44px; }
