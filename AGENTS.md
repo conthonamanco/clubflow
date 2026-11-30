@@ -2,6 +2,26 @@
 
 Build the React front end for the team's ClubFlow recruitment app. Aim for the top band of all nine criteria, with a working target of **96–100/100**. Determine the claimed score from the final build and the evidence. The PA#3 rubric defines what earns marks. The ClubFlow final project brief defines the recruitment rules and the eight “Fix these” items. Use `Task.txt` for this team's submission details and the supplied `contract-check.mjs` and its README for executable example syntax.
 
+## Stack and never list
+
+**Stack.** React 19 + Vite in `client/`; React Router (`HashRouter`); plain bundled CSS with tokens in `client/src/styles/tokens.css`; controlled React forms with native inputs; one request helper in `client/src/recruitment/api.jsx`; contract in `docs/api/`; mock in `mock/` with Node built-in modules only.
+
+**Never**
+
+1. Never call an endpoint that is not in the table of `docs/api/README.md`. Stop and say which one is missing.
+2. Never edit `docs/api/` or `mock/` during a screen task. A contract or mock change is its own task and commit, with a dated line in `## Changes`.
+3. Never write an absolute API URL in browser code. Only relative `/api/...` paths.
+4. Never write campaigns, people, rooms, slots, statuses or counts into a component. Derive counts from the rows the API returned.
+5. Never leave a data screen without a loading state, an error with Retry and an empty state.
+6. Never send one request per keystroke, or the same request twice for one screen.
+7. Never read the role from the URL or a form control. It comes from the sign-in answer, through `useSession()`.
+8. Never make opening a URL change data or sign the user out.
+9. Never add a dependency, a CSS framework, a CDN link or a web font without asking the team.
+10. Never use a `<div>` as a button or link, skip a heading level, or use a placeholder as a label.
+11. Never hide page overflow to conceal clipped content. A wide table scrolls in its own wrapper.
+12. Never show an internal note to an applicant or interviewer, "verified" wording, or a template footer.
+13. Never rewrite Git history or invent prompts, log entries, check results or human contributions.
+
 ## 1. Establish the baseline and record the work
 
 1. The PA3 directory initially holds the assignment materials and this plan. The sibling `../PA2/` contains the team's Git repository, React app at the root, package lock, project rules, brief, AI log and reports. Inspect its status and identify the submitted PA#2 revision before implementation. Start a **standalone PA#3 working copy with its own full Git history** at that revision. Work in PA3. Preserve the assignment files, this plan and the original PA#2 working tree, including local changes. Verify that `git log` in the submission repo reaches the PA#2 commits and that its `.git` is a directory. A linked worktree's external Git pointer would break in the zip.
