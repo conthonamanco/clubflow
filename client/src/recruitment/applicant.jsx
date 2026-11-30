@@ -79,8 +79,13 @@ export function Apply() {
   </Page>;
 }
 
-export function InterviewFacts({ interview }) {
-  if (!interview) return <span className="muted">No confirmed interview</span>;
+function Outcome({ app }) {
+  if (app.result) return <Status value={app.result} />;
+  return <span className="muted">{app.status === 'rejected' ? 'Ended at CV screening' : 'Not published yet'}</span>;
+}
+
+export function InterviewFacts({ interview, status }) {
+  if (!interview) return <span className="muted">{status === 'rejected' ? 'No interview' : 'No confirmed interview yet'}</span>;
   return <span>{interview.date} · {interview.start}–{interview.end} · {interview.room}<br />{interview.interviewer}</span>;
 }
 
@@ -94,8 +99,8 @@ export function MyApplications() {
         </tr></thead><tbody>
           {applications.map((app) => <tr key={app.id}>
             <td><Link to={'/applicant/applications/' + app.id}>{app.id} · {app.position}</Link></td>
-            <td><Status value={app.status} /></td><td><InterviewFacts interview={app.interview} /></td>
-            <td>{app.result ? <Status value={app.result} /> : 'Pending publication'}</td>
+            <td><Status value={app.status} /></td><td><InterviewFacts interview={app.interview} status={app.status} /></td>
+            <td><Outcome app={app} /></td>
           </tr>)}
         </tbody></table>
       </div>
@@ -129,8 +134,8 @@ export function MyApplication() {
       <Remote paths={[applicationPath(id)]}>{({ application }) => <Panel>
         <h2>{application.position}</h2>
         <ApplicationFacts app={application} />
-        <p><strong>Interview</strong><br /><InterviewFacts interview={application.interview} /></p>
-        <p><strong>Final result</strong><br />{application.result ? <Status value={application.result} /> : 'Pending publication'}</p>
+        <p><strong>Interview</strong><br /><InterviewFacts interview={application.interview} status={application.status} /></p>
+        <p><strong>Final result</strong><br /><Outcome app={application} /></p>
       </Panel>}</Remote>
     </div>
   </Page>;
