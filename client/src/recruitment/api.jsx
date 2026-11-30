@@ -34,20 +34,20 @@ const SessionContext = createContext(null);
 
 export function SessionProvider({ children }) {
   const [session, setSession] = useState(() => {
-    try { return JSON.parse(sessionStorage.getItem(sessionKey)); } catch { return null; }
+    try { return JSON.parse(localStorage.getItem(sessionKey)); } catch { return null; }
   });
   const [notice, setNotice] = useState('');
   const token = session?.token;
 
   const signOut = useCallback(() => {
-    sessionStorage.removeItem(sessionKey);
+    localStorage.removeItem(sessionKey);
     setSession(null);
     setNotice('');
   }, []);
 
   async function signIn(body) {
     const result = await send('/api/auth/login', { method: 'POST', body });
-    sessionStorage.setItem(sessionKey, JSON.stringify(result));
+    localStorage.setItem(sessionKey, JSON.stringify(result));
     setSession(result);
     setNotice('');
     return result.user;
@@ -58,7 +58,7 @@ export function SessionProvider({ children }) {
       return await send(path, { ...options, token });
     } catch (error) {
       if (token && error.status === 401) {
-        sessionStorage.removeItem(sessionKey);
+        localStorage.removeItem(sessionKey);
         setSession(null);
         setNotice('Your session ended. Sign in to continue.');
       }

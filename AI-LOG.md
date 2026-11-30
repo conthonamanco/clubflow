@@ -168,3 +168,27 @@ Asked for: Rehearse the grading walk and inspect the submitted build.
 Kept: The review list and drawer side by side at desktop width, with the list scrolling inside its own wrapper on narrow screens.
 Changed: The 1280 px review capture wrapped the last letter of “Submitted” inside the table badge. Kept status text on one line and let the table wrapper handle the width.
 Rejected: Hiding page overflow to conceal table constraints.
+
+### 2026-11-30 · Review the submission as the marker would (round 2)
+
+Tool: Claude Code
+Asked for: Compare the whole repository with the rubric and write a plan (brief.md, request 4).
+Kept: The contract-first order, the four modes and the role views; all of them passed an independent run.
+Changed: Nothing in this step. The review opened `dist` through a separate static server and Chrome with outside addresses blocked, and found 19 problems; the fixes are the entries below.
+Rejected: The score of 97 in SELF_ASSESSMENT_REPORT.md. `checks/pa3/verify.mjs` reused one tab, so it could not see that every protected route was lost in a new tab.
+
+### 2026-11-30 · R1–R2 · Contract and mock corrections
+
+Tool: Claude Code
+Asked for: R1 and R2 in brief.md.
+Kept: The paths, the error shape and the resource files.
+Changed: Publishing a 2020 window in the browser answered “Campaign published.” and the badge turned to “Applications closed”; the contract now has `now` and refuses it (02-campaign.md, Changes). Editing a row and reloading without Save Changes kept the edit, because `savedDraft` was written and never read; `check` now stores nothing and `save` takes the rows. The checker passes 59/59 with no value note except the PDF.
+Rejected: The assistant's first idea of a working copy on the server with an `unsaved` flag: a reload would still have shown edits nobody saved.
+
+### 2026-11-30 · R3 · Routing and session
+
+Tool: Claude Code
+Asked for: R3 in brief.md.
+Kept: HashRouter, the session context and the return after sign-in.
+Changed: A route opened in a second tab showed sign-in, because the token was in `sessionStorage`. Opening `/#/sign-out`, a row of our own Routes table, ended the session; sign-out is now only a button.
+Rejected: Its first Not found for server paths. `/a/b/c` no longer came up blank, but the header links on that screen stayed on `/a/b/c`; found by reading where the links led. The path is now turned into the hash route before React starts.
