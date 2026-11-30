@@ -52,7 +52,7 @@ function AssignmentEditor({ row, setup, apply, cancel, action }) {
       </div>
       <Feedback action={action} />
       <div className="actions">
-        <button disabled={action.pending}>Apply assignment</button>
+        <button type="submit" disabled={action.pending}>Apply assignment</button>
         <button type="button" className="secondary" disabled={action.pending} onClick={cancel}>Cancel edit</button>
       </div>
     </Form>
@@ -170,7 +170,7 @@ function ScheduleEditor({ data, campaign, accepting: initiallyAccepting, applica
           </Field>
         </div>
         <div className="actions">
-          <button disabled={disabled || !setup.slots.length}>{schedule ? 'Regenerate schedule' : 'Generate draft'}</button>
+          <button type="submit" disabled={disabled || !setup.slots.length}>{schedule ? 'Regenerate schedule' : 'Generate draft'}</button>
           {!confirmed && <ActionLink secondary to="/executive/setup">Change slots, interviewers or rooms</ActionLink>}
         </div>
       </Form>
@@ -192,7 +192,7 @@ function ScheduleEditor({ data, campaign, accepting: initiallyAccepting, applica
           <td>{interviewerName(row.interviewerId)}</td><td>{roomName(row.roomId)}</td>
           <td><Status value={confirmed ? 'Confirmed' : row.status} />
             {row.reason && <p>{row.reason}</p>}</td>
-          {!confirmed && <td><button className="secondary" disabled={disabled} onClick={() => setEditing(row.applicationId)}>
+          {!confirmed && <td><button type="button" className="secondary" disabled={disabled} onClick={() => setEditing(row.applicationId)}>
             {row.status === 'Conflict' ? 'Resolve' : row.status === 'Unassigned' ? '+ Assign Slot' : 'Edit'}
           </button></td>}
         </tr>)}</tbody></table>
@@ -202,9 +202,9 @@ function ScheduleEditor({ data, campaign, accepting: initiallyAccepting, applica
     {editRow && !confirmed && <AssignmentEditor key={editing} row={editRow} setup={setup} action={rowAction}
       apply={assign} cancel={() => setEditing(null)} />}
     {schedule && <div className="actions">
-      <button className="secondary" disabled={!rows.length} onClick={exportSchedule}>Export schedule CSV</button>
-      <button className="secondary" disabled={disabled} onClick={save}>Save Changes</button>
-      <button disabled={disabled} aria-expanded={confirming} onClick={() => setConfirming(!confirming)}>Approve &amp; Confirm Schedule</button>
+      <button type="button" className="secondary" disabled={!rows.length} onClick={exportSchedule}>Export schedule CSV</button>
+      <button type="button" className="secondary" disabled={disabled} onClick={save}>Save Changes</button>
+      <button type="button" disabled={disabled} aria-expanded={confirming} onClick={() => setConfirming(!confirming)}>Approve &amp; Confirm Schedule</button>
     </div>}
     {confirming && <Panel>
       <h2>Confirmation summary</h2>
@@ -215,8 +215,8 @@ function ScheduleEditor({ data, campaign, accepting: initiallyAccepting, applica
       {edited && <p>Your unsaved changes are saved first.</p>}
       <p>Confirmation locks the schedule, campaign and screening decisions.</p>
       <div className="actions">
-        <button disabled={disabled} onClick={confirm}>Confirm schedule</button>
-        {accepting && <button className="secondary" disabled={disabled} onClick={closeApplications}>Close applications now</button>}
+        <button type="button" disabled={disabled} onClick={confirm}>Confirm schedule</button>
+        {accepting && <button type="button" className="secondary" disabled={disabled} onClick={closeApplications}>Close applications now</button>}
       </div>
     </Panel>}
     <Feedback action={action} />

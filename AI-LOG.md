@@ -232,3 +232,11 @@ Asked for: R8 in brief.md, after rereading the brief for product owner decisions
 Kept: The name of each application as a link.
 Changed: Section 3.2 of the brief says the Executive selects Review, and Applications after publishing; neither name was on a control. Both are links now.
 Rejected: Citing the Drive file as a product owner post. It is the lecturer's brief. Ran the full browser script, Nu and the contract checker again after the change.
+
+### 2026-11-30 · R9 · Explicit button types
+
+Tool: Claude Code
+Asked for: Recheck the build against every criterion (brief.md, request 7).
+Kept: Everything else: no console error, no note or decision in an applicant's or interviewer's answer, an invalid token returns to sign-in.
+Changed: `button[type=submit]` found nothing on the sign-in screen: the buttons worked by the HTML default, and our own script pressed them by name, so it never noticed. All 24 buttons without a type now state it.
+Rejected: Raising the claimed total. The commit history of 29 November is what it is. Ran the unit tests, the browser script, Nu and the contract checker again.

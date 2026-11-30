@@ -21,7 +21,7 @@ export function Remote({ paths, children, fallbackTitle }) {
   if (state.error) return <>
     {fallbackTitle && <Page title={fallbackTitle} />}
     <div className="state error" role="alert">
-      <p>{state.error.message}</p><button onClick={() => setVersion((value) => value + 1)}>Retry</button>
+      <p>{state.error.message}</p><button type="button" onClick={() => setVersion((value) => value + 1)}>Retry</button>
     </div>
   </>;
   return children(...state.values);

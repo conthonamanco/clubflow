@@ -31,9 +31,9 @@ function ReviewDetails({ data, update, draft, setDraft }) {
       {note !== app.note && <p className="muted" role="status">This note is not saved yet.</p>}
       <Feedback action={action} />
       <div className="actions">
-        <button value="shortlisted" disabled={data.confirmed || action.pending}>Shortlist Candidate</button>
-        <button value="rejected" className="secondary" disabled={data.confirmed || action.pending}>Reject</button>
-        <button value="note" className="secondary" disabled={data.confirmed || action.pending || note === app.note}>Save note</button>
+        <button type="submit" value="shortlisted" disabled={data.confirmed || action.pending}>Shortlist Candidate</button>
+        <button type="submit" value="rejected" className="secondary" disabled={data.confirmed || action.pending}>Reject</button>
+        <button type="submit" value="note" className="secondary" disabled={data.confirmed || action.pending || note === app.note}>Save note</button>
       </div>
     </Form>
   </>;
@@ -90,7 +90,7 @@ function ReviewList({ data }) {
         .map(([label, count]) => <div key={label}><dt>{label}</dt><dd>{count}</dd></div>)}
     </dl>
     <div className="actions">
-      <button className="secondary" disabled={!filtered.length} onClick={exportApplications}>Export CSV</button>
+      <button type="button" className="secondary" disabled={!filtered.length} onClick={exportApplications}>Export CSV</button>
       {counts.shortlisted > 0 ? <ActionLink to="/executive/schedule">Continue to Interview Scheduling</ActionLink> :
         <span className="muted">Shortlist an application to continue to scheduling.</span>}
     </div>
@@ -120,9 +120,9 @@ function ReviewList({ data }) {
           </tr>)}</tbody></table>
         </div> : <Empty>{applications.length ? 'No applications match these filters.' : 'No applications to review.'}</Empty>}
         {filtered.length > 0 && <div className="actions">
-          <button className="secondary" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button>
+          <button type="button" className="secondary" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button>
           <span>Page {current} of {pages}</span>
-          <button className="secondary" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button>
+          <button type="button" className="secondary" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button>
         </div>}
       </Panel>
       {id && <aside className="panel" aria-labelledby="review-detail">

@@ -153,15 +153,15 @@ function CampaignEditor({ data }) {
       </Panel>
       <Feedback action={action} />
       <div className="actions">
-        <button className="secondary" value="draft" disabled={disabled}>Save as Draft</button>
+        <button type="submit" className="secondary" value="draft" disabled={disabled}>Save as Draft</button>
         <button type="button" className="secondary" aria-expanded={preview} onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Preview Campaign'}</button>
-        <button value="publish" disabled={disabled}>Publish Campaign</button>
+        <button type="submit" value="publish" disabled={disabled}>Publish Campaign</button>
         {accepting && !locked && <button type="button" className="secondary" aria-expanded={closePrompt} disabled={action.pending}
           onClick={() => setClosePrompt(!closePrompt)}>Close applications</button>}
       </div>
     </Form>
     {closePrompt && <Panel><p>Closing ends new applications for all positions.</p>
-      <button disabled={action.pending} onClick={closeApplications}>Confirm closing</button>
+      <button type="button" disabled={action.pending} onClick={closeApplications}>Confirm closing</button>
     </Panel>}
     {preview && <CampaignInfo campaign={form} preview />}
   </div>;
@@ -240,7 +240,7 @@ function InterviewEditor({ initial, campaign, confirmed }) {
     </Panel>
     <Feedback action={action} />
     <div className="actions">
-      <button disabled={disabled || !setup.rooms.length}>Save interview setup</button>
+      <button type="submit" disabled={disabled || !setup.rooms.length}>Save interview setup</button>
       <ActionLink to="/executive/review" secondary>Application review</ActionLink>
     </div>
   </Form>;
