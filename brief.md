@@ -87,3 +87,9 @@ was changed. They are committed before the work they describe.
 - **R8 · Names the brief uses (C3, C7).** Each row of the review list gets a link named
   Review that opens the drawer, and the campaign screen a link named Applications. The
   rules above apply; only `client/` changes.
+
+7. “Check the rubric criteria again: is it enough for 98–99?” The recheck found that no
+   submit button carried `type="submit"`.
+
+- **R9 · Explicit button types (all forms).** Every button states `submit` or `button`.
+  Only `client/` changes.
