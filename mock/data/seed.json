@@ -49,6 +49,10 @@
       {
         "id": "media",
         "name": "Media & Outreach"
+      },
+      {
+        "id": "creative",
+        "name": "Creative Studio"
       }
     ],
     "positions": [
@@ -67,6 +71,14 @@
         "quota": 2,
         "description": "Coordinate campaign announcements.",
         "requirements": "Clear written communication."
+      },
+      {
+        "id": "design",
+        "departmentId": "creative",
+        "title": "Design",
+        "quota": 1,
+        "description": "Prepare posters and social media visuals.",
+        "requirements": "Two or three sample designs."
       }
     ]
   },
@@ -96,7 +108,8 @@
         "id": "u-comms",
         "name": "Lan Chi",
         "positionIds": [
-          "comms"
+          "comms",
+          "design"
         ],
         "slots": [
           "09:00",
@@ -122,6 +135,7 @@
   "applications": [
     {
       "id": "A01",
+      "ownerId": "u-studenta",
       "positionId": "content",
       "position": "Content",
       "studentId": "DEMO-A",
@@ -135,23 +149,23 @@
         "10:00"
       ],
       "cvName": "student-a.pdf",
-      "submittedAt": "2026-11-18T09:00",
+      "submittedAt": "2026-11-17T20:05",
       "status": "submitted",
       "interview": null,
       "result": null,
-      "ownerId": "u-studenta",
       "note": "",
       "decision": null,
       "assessment": null
     },
     {
       "id": "A02",
+      "ownerId": "u-studenta",
       "positionId": "comms",
       "position": "Communications",
       "studentId": "DEMO-A",
       "name": "Student A",
       "email": "studenta@clubflow.test",
-      "statement": "I want to help tell stories about student life.",
+      "statement": "I enjoy planning announcements and answering questions.",
       "slots": [
         "09:00",
         "09:20",
@@ -159,12 +173,143 @@
         "10:00"
       ],
       "cvName": "student-a.pdf",
-      "submittedAt": "2026-11-18T09:00",
+      "submittedAt": "2026-11-17T20:12",
       "status": "submitted",
       "interview": null,
       "result": null,
-      "ownerId": "u-studenta",
       "note": "",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A03",
+      "ownerId": "u-studentc",
+      "positionId": "content",
+      "position": "Content",
+      "studentId": "DEMO-C",
+      "name": "Student C",
+      "email": "studentc@clubflow.test",
+      "statement": "I edit my class newsletter.",
+      "slots": [
+        "09:20",
+        "09:40"
+      ],
+      "cvName": "student-c.pdf",
+      "submittedAt": "2026-11-16T10:15",
+      "status": "rejected",
+      "interview": null,
+      "result": null,
+      "note": "No writing sample in the CV.",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A04",
+      "ownerId": "u-studentd",
+      "positionId": "comms",
+      "position": "Communications",
+      "studentId": "DEMO-D",
+      "name": "Student D",
+      "email": "studentd@clubflow.test",
+      "statement": "I manage the page of my dormitory.",
+      "slots": [
+        "10:00"
+      ],
+      "cvName": "student-d.pdf",
+      "submittedAt": "2026-11-16T13:40",
+      "status": "rejected",
+      "interview": null,
+      "result": null,
+      "note": "Little writing experience so far.",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A05",
+      "ownerId": "u-studente",
+      "positionId": "content",
+      "position": "Content",
+      "studentId": "DEMO-E",
+      "name": "Student E",
+      "email": "studente@clubflow.test",
+      "statement": "I write short reviews of campus concerts.",
+      "slots": [
+        "09:00"
+      ],
+      "cvName": "student-e.pdf",
+      "submittedAt": "2026-11-16T16:20",
+      "status": "rejected",
+      "interview": null,
+      "result": null,
+      "note": "Good sample, free at 09:00 only.",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A06",
+      "ownerId": "u-studentf",
+      "positionId": "design",
+      "position": "Design",
+      "studentId": "DEMO-F",
+      "name": "Student F",
+      "email": "studentf@clubflow.test",
+      "statement": "I draw posters for the chess club.",
+      "slots": [
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-f.pdf",
+      "submittedAt": "2026-11-17T08:30",
+      "status": "rejected",
+      "interview": null,
+      "result": null,
+      "note": "Portfolio link does not open.",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A07",
+      "ownerId": "u-studentg",
+      "positionId": "design",
+      "position": "Design",
+      "studentId": "DEMO-G",
+      "name": "Student G",
+      "email": "studentg@clubflow.test",
+      "statement": "I am learning layout and typography.",
+      "slots": [
+        "09:00",
+        "09:20"
+      ],
+      "cvName": "student-g.pdf",
+      "submittedAt": "2026-11-17T11:00",
+      "status": "rejected",
+      "interview": null,
+      "result": null,
+      "note": "One sample design only.",
+      "decision": null,
+      "assessment": null
+    },
+    {
+      "id": "A08",
+      "ownerId": "u-studenth",
+      "positionId": "comms",
+      "position": "Communications",
+      "studentId": "DEMO-H",
+      "name": "Student H",
+      "email": "studenth@clubflow.test",
+      "statement": "I answer questions in the freshman group.",
+      "slots": [
+        "09:00",
+        "09:20",
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-h.pdf",
+      "submittedAt": "2026-11-17T15:45",
+      "status": "rejected",
+      "interview": null,
+      "result": null,
+      "note": "No example announcement.",
       "decision": null,
       "assessment": null
     }

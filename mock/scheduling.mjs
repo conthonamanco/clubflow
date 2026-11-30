@@ -44,15 +44,18 @@ export function scheduleRows(schedule, applications, setup) {
   });
   for (const row of rows) {
     if (!row.start) continue;
-    const owner = eligible.find((app) => app.id === row.applicationId).ownerId;
-    const conflicts = rows.filter((other) => other !== row && other.start &&
-      row.start < endTime(other.start, schedule.duration) && other.start < endTime(row.start, schedule.duration) &&
-      (row.interviewerId === other.interviewerId || row.roomId === other.roomId ||
-        eligible.find((app) => app.id === other.applicationId).ownerId === owner));
-    if (conflicts.length) {
+    const ownerOf = (entry) => eligible.find((app) => app.id === entry.applicationId).ownerId;
+    const overlaps = rows.filter((other) => other !== row && other.start &&
+      row.start < endTime(other.start, schedule.duration) && other.start < endTime(row.start, schedule.duration))
+      .map((other) => ({ id: other.applicationId, shared: [
+        ownerOf(other) === ownerOf(row) && 'applicant',
+        other.interviewerId === row.interviewerId && 'interviewer',
+        other.roomId === row.roomId && 'room',
+      ].filter(Boolean) })).filter(({ shared }) => shared.length);
+    if (overlaps.length) {
       row.status = 'Conflict';
-      row.reason = 'Overlaps another interview.';
-      row.conflicts = conflicts.map((other) => other.applicationId);
+      row.reason = 'Overlaps ' + overlaps.map(({ id, shared }) => id + ' (same ' + shared.join(', ') + ')').join(' and ') + '.';
+      row.conflicts = overlaps.map(({ id }) => id);
     }
   }
   return rows;
