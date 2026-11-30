@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API, applicationPath, useSession } from './api';
-import { ActionLink, Choices, choices, CvButton, dateLabel, Empty, Feedback, Field, Page, Panel, Remote, Status, useAction, validEmail } from './ui';
+import { ActionLink, Choices, choices, CvButton, dateLabel, Empty, Feedback, Field, Form, Page, Panel, Remote, Status, useAction, validEmail } from './ui';
 
 function ApplyForm({ position, campaign, accepting, slots }) {
   const { user, request } = useSession();
@@ -16,10 +16,12 @@ function ApplyForm({ position, campaign, accepting, slots }) {
     if (!form.name.trim() || form.name.length > 120) errors.name = 'Enter your name.';
     if (!form.studentId.trim() || form.studentId.length > 40) errors.studentId = 'Enter your student ID.';
     if (!validEmail(form.email.trim())) errors.email = 'Enter a valid email.';
-    if (!wordCount || wordCount > 300) errors.statement = 'Enter 1–300 words.';
+    if (!wordCount) errors.statement = 'Enter a statement of 1–300 words.';
+    else if (wordCount > 300) errors.statement = 'Use at most 300 words; this has ' + wordCount + '.';
     if (!form.slots.length) errors.slots = 'Choose at least one interview slot.';
-    if (!form.cv || !/\.pdf$/i.test(form.cv.name) || (form.cv.type && form.cv.type !== 'application/pdf') ||
-      form.cv.size > 5 * 1024 * 1024) errors.cv = 'Choose a PDF no larger than 5 MB.';
+    if (!form.cv) errors.cv = 'Choose your CV.';
+    else if (!/\.pdf$/i.test(form.cv.name) || (form.cv.type && form.cv.type !== 'application/pdf')) errors.cv = 'The CV must be a PDF file.';
+    else if (form.cv.size > 5 * 1024 * 1024) errors.cv = 'The CV must be at most 5 MB.';
     if (Object.keys(errors).length) return action.invalid(errors);
     const body = new FormData();
     for (const key of ['name', 'studentId', 'email', 'statement', 'cv']) body.set(key, form[key]);
@@ -37,33 +39,33 @@ function ApplyForm({ position, campaign, accepting, slots }) {
       }
     });
   }
-  return <form className="stack" onSubmit={submit} noValidate>
+  return <Form action={action} className="stack" onSubmit={submit}>
     <Panel>
       <h2>{position.title}</h2>
       <p>{campaign.name} · Applications close {dateLabel(campaign.closesAt)}</p>
       {!accepting && <p className="state">Applications are closed. You can still open an existing application from My applications.</p>}
       <div className="grid">
-        <Field label="Full name" value={form.name} error={action.fields.name} maxLength={120}
+        <Field label="Full name" value={form.name} name="name" maxLength={120}
           onChange={(event) => change('name', event.target.value)} />
-        <Field label="Student ID" value={form.studentId} error={action.fields.studentId} maxLength={40}
+        <Field label="Student ID" value={form.studentId} name="studentId" maxLength={40}
           onChange={(event) => change('studentId', event.target.value)} />
-        <Field label="Email" type="email" value={form.email} error={action.fields.email} maxLength={254}
+        <Field label="Email" type="email" value={form.email} name="email" maxLength={254}
           onChange={(event) => change('email', event.target.value)} />
       </div>
-      <Field label="Motivation statement" as="textarea" value={form.statement} error={action.fields.statement}
+      <Field label="Motivation statement" as="textarea" value={form.statement} name="statement"
         onChange={(event) => change('statement', event.target.value)} />
       <p className="muted">{wordCount} / 300 words</p>
       <Field label="CV (PDF, up to 5 MB)" type="file" accept=".pdf,application/pdf"
-        error={action.fields.cv} onChange={(event) => change('cv', event.target.files[0])} />
+        name="cv" onChange={(event) => change('cv', event.target.files[0])} />
       <Choices legend="Interview availability" selected={form.slots} items={choices(slots)}
-        error={action.fields.slots} change={(value) => change('slots', value)} />
+        name="slots" change={(value) => change('slots', value)} />
     </Panel>
     <Feedback action={action} />
     <div className="actions">
       <button disabled={action.pending}>{action.pending ? 'Submitting…' : 'Submit application'}</button>
       <ActionLink to="/applicant/applications" secondary>My applications</ActionLink>
     </div>
-  </form>;
+  </Form>;
 }
 
 export function Apply() {

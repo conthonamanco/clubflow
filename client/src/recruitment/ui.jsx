@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { useSession, applicationPath } from './api';
 import { Link } from 'react-router-dom';
 
@@ -32,6 +32,7 @@ export function useAction() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(null);
   const [message, setMessage] = useState('');
+  const [failures, setFailures] = useState(0);
   async function run(operation, success = '') {
     if (busy.current) return;
     busy.current = true;
@@ -44,6 +45,7 @@ export function useAction() {
       return value;
     } catch (problem) {
       setError(problem);
+      if (Object.keys(problem.fields ?? {}).length) setFailures((count) => count + 1);
     } finally {
       busy.current = false;
       setPending(false);
@@ -52,8 +54,37 @@ export function useAction() {
   function invalid(fields) {
     setMessage('');
     setError({ message: 'Check the highlighted fields.', fields });
+    setFailures((count) => count + 1);
   }
-  return { run, invalid, pending, error, message, fields: error?.fields ?? {} };
+  // Drop the message of a field the user is correcting; `deep` also drops the rows below it.
+  function clear(name, deep = false) {
+    setError((previous) => {
+      const entries = Object.entries(previous?.fields ?? {});
+      const rest = entries.filter(([key]) => key !== name && !(deep && key.startsWith(name + '.')));
+      if (rest.length === entries.length) return previous;
+      return rest.length ? { message: previous.message, details: previous.details, fields: Object.fromEntries(rest) } : null;
+    });
+  }
+  return { run, invalid, clear, failures, pending, error, message, fields: error?.fields ?? {} };
+}
+
+const FormContext = createContext(null);
+
+// A form whose named fields show the messages of `action` and whose first wrong field gets the focus.
+export function Form({ action, children, ...props }) {
+  const form = useRef(null);
+  useEffect(() => {
+    if (action.failures) form.current.querySelector('[aria-invalid="true"], [data-invalid]')?.focus();
+  }, [action.failures]);
+  return <FormContext.Provider value={action}>
+    <form ref={form} noValidate {...props}>{children}</form>
+  </FormContext.Provider>;
+}
+
+// The message of a whole list, read with the button that adds to it.
+export function ListError({ name, id }) {
+  const error = useContext(FormContext).fields[name];
+  return error ? <p className="field-error" id={id}>{error}</p> : null;
 }
 
 export function Feedback({ action }) {
@@ -66,23 +97,33 @@ export function Feedback({ action }) {
   </>;
 }
 
-export function Field({ label, error, as: Control = 'input', children, ...props }) {
+export function Field({ label, name, as: Control = 'input', children, onChange, ...props }) {
   const id = useId();
+  const form = useContext(FormContext);
+  const error = name && form?.fields[name];
   return <div className="field">
     <label htmlFor={id}>{label}</label>
-    <Control {...props} id={id} aria-invalid={error ? true : undefined} aria-describedby={error ? id + '-error' : undefined}>
+    <Control {...props} id={id} name={name} onChange={(event) => { if (name) form?.clear(name); onChange?.(event); }}
+      aria-invalid={error ? true : undefined} aria-describedby={error ? id + '-error' : undefined}>
       {children}
     </Control>
     {error && <span id={id + '-error'} className="field-error">{error}</span>}
   </div>;
 }
 
-export function Choices({ legend, items, selected, change, error, disabled }) {
+export function Choices({ legend, items, selected, change, name, disabled }) {
   const id = useId();
+  const form = useContext(FormContext);
+  const error = form?.fields[name];
+  function choose(values) {
+    form?.clear(name);
+    change(values);
+  }
   return <fieldset disabled={disabled} aria-describedby={error ? id + '-error' : undefined}>
     <legend>{legend}</legend>
     {items.length ? <div className="choices">{items.map(({ value, label }) => <label key={value}>
-      <input type="checkbox" checked={selected.includes(value)} onChange={(event) => change(
+      <input type="checkbox" name={name} checked={selected.includes(value)} aria-invalid={error ? true : undefined}
+        aria-describedby={error ? id + '-error' : undefined} onChange={(event) => choose(
         event.target.checked ? [...selected, value] : selected.filter((entry) => entry !== value),
       )} />
       {label}

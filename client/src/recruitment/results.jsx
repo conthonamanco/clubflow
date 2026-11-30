@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { API, applicationPath, useSession } from './api';
 import { ApplicationFacts, InterviewFacts } from './applicant';
-import { ActionLink, Empty, Feedback, Field, Page, Panel, Remote, Status, useAction } from './ui';
+import { ActionLink, Empty, Feedback, Field, Form, Page, Panel, Remote, Status, useAction } from './ui';
 
 export function AssignedInterviews() {
   return <Page title="Assigned interviews" label="Interviewer">
@@ -40,15 +40,15 @@ function Assessment({ app, complete }) {
     <h2>Assessment</h2>
     {saved ? <><p><strong>Rating</strong> {saved.rating} / 5</p><p>{saved.feedback}</p></> :
       !complete ? <p className="state">Assessments open once the executive records the interview round as complete.</p> :
-      <form onSubmit={submit} noValidate>
-        <Field as="select" label="Interview rating" value={rating} error={action.fields.rating}
+      <Form action={action} onSubmit={submit}>
+        <Field as="select" label="Interview rating" value={rating} name="rating"
           onChange={(event) => setRating(event.target.value)}>
           <option value="">Choose a rating</option>{[1, 2, 3, 4, 5].map((number) => <option key={number}>{number}</option>)}
         </Field>
-        <Field as="textarea" label="Assessment feedback" value={feedback} maxLength={2000} error={action.fields.feedback}
+        <Field as="textarea" label="Assessment feedback" value={feedback} maxLength={2000} name="feedback"
           onChange={(event) => setFeedback(event.target.value)} />
         <button disabled={action.pending}>Submit assessment</button>
-      </form>}
+      </Form>}
     <Feedback action={action} />
   </Panel>;
 }
@@ -97,16 +97,16 @@ function Decision({ app }) {
     {!app.assessment ? <p className="state">Waiting for the assigned interviewer's assessment.</p> : <>
       <p><strong>Rating</strong> {app.assessment.rating} / 5</p>
       <p>{app.assessment.feedback}</p>
-      {published ? <p>Published <Status value={published} /></p> : <form onSubmit={save} noValidate>
+      {published ? <p>Published <Status value={published} /></p> : <Form action={action} onSubmit={save}>
         <Field as="select" label={'Decision for ' + app.id} value={decision} disabled={action.pending}
-          error={action.fields.decision} onChange={(event) => setDecision(event.target.value)}>
+          name="decision" onChange={(event) => setDecision(event.target.value)}>
           <option value="">Choose Pass or Fail</option><option>Pass</option><option>Fail</option>
         </Field>
         <div className="actions">
           <button className="secondary" disabled={action.pending}>Save decision</button>
           <button type="button" disabled={action.pending || !saved || decision !== saved} onClick={publish}>Publish result</button>
         </div>
-      </form>}
+      </Form>}
     </>}
     <Feedback action={action} />
   </section>;

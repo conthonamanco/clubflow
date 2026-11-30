@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { API, useSession } from './api';
-import { ActionLink, dateLabel, Empty, Feedback, Field, Page, Panel, Remote, Status, useAction, validEmail } from './ui';
+import { ActionLink, dateLabel, Empty, Feedback, Field, Form, Page, Panel, Remote, Status, useAction, validEmail } from './ui';
 
 export const homes = { executive: '/executive', applicant: '/applicant', interviewer: '/interviewer' };
 export const roleNames = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' };
@@ -61,7 +61,8 @@ export function Login() {
     event.preventDefault();
     const fields = {};
     if (!validEmail(email.trim())) fields.email = 'Enter a valid email.';
-    if (!password || password.length > 128) fields.password = 'Enter a password of up to 128 characters.';
+    if (!password) fields.password = 'Enter your password.';
+    else if (password.length > 128) fields.password = 'Use at most 128 characters.';
     if (Object.keys(fields).length) return action.invalid(fields);
     action.run(async () => {
       const signedIn = await signIn({ email: email.trim(), password });
@@ -71,12 +72,12 @@ export function Login() {
   return <Page title="Sign in to ClubFlow" label="Account">
     <Panel className="narrow">
       {notice && <p className="state" role="status">{notice}</p>}
-      <form onSubmit={submit} noValidate>
-        <Field label="Email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} error={action.fields.email} />
-        <Field label="Password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} error={action.fields.password} />
+      <Form action={action} onSubmit={submit}>
+        <Field label="Email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} name="email" />
+        <Field label="Password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} name="password" />
         <Feedback action={action} />
         <button disabled={action.pending}>{action.pending ? 'Signing in…' : 'Sign in'}</button>
-      </form>
+      </Form>
     </Panel>
   </Page>;
 }
