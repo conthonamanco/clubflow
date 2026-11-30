@@ -76,7 +76,7 @@ export function Login() {
         <Field label="Email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} name="email" />
         <Field label="Password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} name="password" />
         <Feedback action={action} />
-        <button disabled={action.pending}>{action.pending ? 'Signing in…' : 'Sign in'}</button>
+        <button type="submit" disabled={action.pending}>{action.pending ? 'Signing in…' : 'Sign in'}</button>
       </Form>
     </Panel>
   </Page>;

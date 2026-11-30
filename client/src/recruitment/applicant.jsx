@@ -62,7 +62,7 @@ function ApplyForm({ position, campaign, accepting, slots }) {
     </Panel>
     <Feedback action={action} />
     <div className="actions">
-      <button disabled={action.pending}>{action.pending ? 'Submitting…' : 'Submit application'}</button>
+      <button type="submit" disabled={action.pending}>{action.pending ? 'Submitting…' : 'Submit application'}</button>
       <ActionLink to="/applicant/applications" secondary>My applications</ActionLink>
     </div>
   </Form>;

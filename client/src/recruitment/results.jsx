@@ -47,7 +47,7 @@ function Assessment({ app, complete }) {
         </Field>
         <Field as="textarea" label="Assessment feedback" value={feedback} maxLength={2000} name="feedback"
           onChange={(event) => setFeedback(event.target.value)} />
-        <button disabled={action.pending}>Submit assessment</button>
+        <button type="submit" disabled={action.pending}>Submit assessment</button>
       </Form>}
     <Feedback action={action} />
   </Panel>;
@@ -103,7 +103,7 @@ function Decision({ app }) {
           <option value="">Choose Pass or Fail</option><option>Pass</option><option>Fail</option>
         </Field>
         <div className="actions">
-          <button className="secondary" disabled={action.pending}>Save decision</button>
+          <button type="submit" className="secondary" disabled={action.pending}>Save decision</button>
           <button type="button" disabled={action.pending || !saved || decision !== saved} onClick={publish}>Publish result</button>
         </div>
       </Form>}
@@ -129,7 +129,7 @@ function FinalResults({ data }) {
       <h2>Interview round</h2>
       {complete ? <Status value="Interviews complete" /> : <>
         <p>Mark the round complete after all scheduled interviews have taken place.</p>
-        <button disabled={action.pending} onClick={finish}>Mark interviews complete</button>
+        <button type="button" disabled={action.pending} onClick={finish}>Mark interviews complete</button>
       </>}
       <Feedback action={action} />
     </Panel>
