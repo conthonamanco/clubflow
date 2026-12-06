@@ -1,0 +1,130 @@
+// Applications and CVs (docs/api/04-applications.md).
+import { randomUUID } from 'node:crypto';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { Router } from 'express';
+import multer from 'multer';
+import { config } from '../config.js';
+import { requireRole } from '../middleware/auth.js';
+import { fail, missing, validate } from '../middleware/errors.js';
+import { pool, transaction } from '../db/pool.js';
+import { loadState } from '../db/campaign.js';
+import * as store from '../db/applications.js';
+import { applicationView, readProblem } from '../services/applicationView.js';
+import { emailValid, textValid, uniqueList } from '../services/validation.js';
+
+export const applicationsRouter = Router();
+
+export const maxCvBytes = 5 * 1024 * 1024;
+const cvMessage = 'Choose a PDF no larger than 5 MB.';
+// The CV stays in memory until every check has passed; multer stops reading at 5 MiB + 1 byte.
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: maxCvBytes, files: 1, fields: 20, fieldSize: 100 * 1024, parts: 30 },
+});
+
+export async function loadReadable(user, id) {
+  const state = await loadState();
+  const row = await store.getApplication(pool, id);
+  if (!row) missing();
+  const problem = readProblem(user, row, state.confirmed);
+  if (problem === 'not_confirmed') fail(403, 'not_confirmed', 'Interviews open to interviewers once the schedule is confirmed.');
+  if (problem) fail(403, 'forbidden', 'You do not have access to this application.');
+  return { state, row };
+}
+
+export const applicationAnswer = (user, row, state) => ({
+  application: applicationView(user, row), confirmed: state.confirmed, interviewsComplete: state.interviewsComplete,
+});
+
+applicationsRouter.get('/', async (req, res) => {
+  const { user } = req;
+  const state = await loadState();
+  const rows = await store.listApplications(pool, {
+    ownerId: user.role === 'applicant' ? user.id : null,
+    interviewerId: user.role === 'interviewer' ? user.id : null,
+  });
+  res.json({
+    applications: rows.map((row) => applicationView(user, row)),
+    confirmed: state.confirmed, interviewsComplete: state.interviewsComplete,
+  });
+});
+
+// The display name of an uploaded file: its last path part only. It is never used as a path.
+const displayName = (name) => String(name).split(/[\\/]/).pop().slice(-200) || 'cv.pdf';
+
+function fieldErrors(data, file, clubSlots) {
+  const fields = {};
+  for (const [key, limit] of [['studentId', 40], ['name', 120]]) {
+    if (!textValid(data[key], limit)) fields[key] = 'Enter text up to ' + limit + ' characters.';
+  }
+  if (!emailValid(data.email)) fields.email = 'Enter a valid email.';
+  if (!textValid(data.statement, 50000) || data.statement.trim().split(/\s+/).length > 300) {
+    fields.statement = 'Enter a statement of at most 300 words.';
+  }
+  let slots = null;
+  try { slots = typeof data.slots === 'string' ? JSON.parse(data.slots) : null; } catch { slots = null; }
+  if (!uniqueList(slots, 96, (time) => clubSlots.includes(time)) || !slots.length) fields.slots = 'Choose at least one club slot.';
+  const isPdf = file && /\.pdf$/i.test(file.originalname) && file.size <= maxCvBytes &&
+    file.buffer.subarray(0, 5).toString('latin1') === '%PDF-';
+  if (!isPdf) fields.cv = cvMessage;
+  return { fields, slots };
+}
+
+applicationsRouter.post('/', requireRole('applicant'), upload.single('cv'), async (req, res) => {
+  const user = req.user;
+  const data = req.body && typeof req.body === 'object' ? req.body : {};
+  const fileName = randomUUID() + '.pdf';
+  const target = path.join(config.uploadDir, fileName);
+  let written = false;
+  try {
+    const id = await transaction(async (db) => {
+      const state = await loadState(db, { lock: true });
+      if (typeof data.positionId !== 'string' || !(await store.positionExists(db, data.positionId))) missing();
+      const existing = await store.findOwnApplication(db, user.id, data.positionId);
+      if (existing) fail(409, 'duplicate', 'You already applied for this position.', {}, { id: existing });
+      if (!state.accepting) fail(409, 'closed', 'Applications are closed.');
+      const { fields, slots } = fieldErrors(data, req.file, state.row.slots);
+      validate(fields);
+      const newId = await store.nextApplicationId(db);
+      await store.insertApplication(db, {
+        id: newId, positionId: data.positionId, ownerId: user.id, studentId: data.studentId, name: data.name,
+        email: data.email, statement: data.statement, slots, cvName: displayName(req.file.originalname),
+        cvFile: fileName, submittedAt: state.now,
+      });
+      await mkdir(config.uploadDir, { recursive: true });
+      await writeFile(target, req.file.buffer, { flag: 'wx' });
+      written = true;
+      return newId;
+    });
+    res.status(201).json({ id });
+  } catch (error) {
+    if (written) await rm(target, { force: true });
+    if (error.code === '23505') {
+      const existing = await store.findOwnApplication(pool, user.id, data.positionId);
+      fail(409, 'duplicate', 'You already applied for this position.', {}, { id: existing });
+    }
+    throw error;
+  }
+});
+
+applicationsRouter.get('/:id', async (req, res) => {
+  const { state, row } = await loadReadable(req.user, req.params.id);
+  res.json(applicationAnswer(req.user, row, state));
+});
+
+applicationsRouter.get('/:id/cv', async (req, res) => {
+  const { row } = await loadReadable(req.user, req.params.id);
+  res.set({
+    'Content-Type': 'application/pdf',
+    'Content-Disposition': "inline; filename*=UTF-8''" + encodeURIComponent(row.cv_name),
+  });
+  // The stored name was made by the server (seed-Axx.pdf or a UUID); `root` keeps it inside UPLOAD_DIR.
+  await new Promise((resolve, reject) => {
+    res.sendFile(row.cv_file, { root: config.uploadDir, headers: { 'Content-Type': 'application/pdf' } }, (error) => {
+      if (!error) resolve();
+      else if (error.code === 'ENOENT' || error.status === 404) reject(new Error('CV file missing for ' + row.id));
+      else reject(error);
+    });
+  });
+});

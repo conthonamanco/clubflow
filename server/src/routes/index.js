@@ -2,6 +2,7 @@
 import { Router } from 'express';
 import { authenticate } from '../middleware/auth.js';
 import { authRouter } from './auth.js';
+import { applicationsRouter } from './applications.js';
 import { campaignRouter, setupRouter } from './campaign.js';
 
 export const apiRouter = Router();
@@ -11,3 +12,4 @@ apiRouter.use(['/campaign/draft', '/campaign/publish', '/campaign/close', '/setu
   '/notifications'], authenticate);
 apiRouter.use('/campaign', campaignRouter);
 apiRouter.use('/setup', setupRouter);
+apiRouter.use('/applications', applicationsRouter);

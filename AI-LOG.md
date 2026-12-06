@@ -252,3 +252,11 @@ Asked for: Tests first for R1 and for a 400 per field on the campaign and setup 
 Kept: The PA#3 validation rules and messages, moved unchanged to `services/validation.js`.
 Changed: The R1 removal test assumed Design had no applications; the seed has two, so the test was red for the wrong reason after the code. Corrected in its own commit: a fourth position without applications is published, linked to Lan Chi, then removed. The contract lists Mai An before Lan Chi, an order no column held: `interviewers.sort` added to the schema and the seed. The draft is kept in `jsonb`, which reorders keys, so answers are rebuilt in the contract's key order.
 Rejected: Changing the expected order in the test or the contract. Checked: `npm test` 23/23; `git diff -- server/test docs/api` empty after the code; `checks/pa4/contract-each.mjs` passes 01, 02 and 03, each on a fresh seed.
+
+### 2026-12-07 — T6 · Applications and uploads
+
+Tool: Claude Code
+Asked for: Tests first for R2, R3, S5 and the reading half of S4; then the list, `POST /api/applications` with multer, one application and its CV (T6).
+Kept: The PA#3 order of checks (position 404, duplicate 409, closed 409, then the fields) and its messages.
+Changed: The S4 own-list test checked ownership by the e-mail in the form, but R3's race requests send Student B's e-mail as Student A, and the form's e-mail is stored as given; the test now reads `owner_id` (own commit). The contract asks for a name ending in `.pdf`, so a PDF named `../../index.js` gets 400; a PDF named `../../evil.pdf` is stored as `<uuid>.pdf` with the display name `evil.pdf`. The campaign row is locked while an application is made, so two equal requests get 201 and 409 instead of both passing the duplicate check; the unique key still answers 409 if anything slips through.
+Rejected: Writing the CV with its own name, or before the row exists: the file is written last inside the transaction and removed if the transaction fails. Checked: `npm test` 32/32; `git diff -- server/test docs/api` empty after the code.
