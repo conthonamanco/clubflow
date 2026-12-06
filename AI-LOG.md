@@ -282,3 +282,17 @@ Asked for: BACKEND.md with nine sections and a check per R1–R8 and S1–S5, a 
 Kept: Checks in contract example format; `checks/pa4/backend-checks.mjs` sends each check on a fresh seed and server.
 Changed: S5 check against the rubric exposed the T6 refusal: a real PDF named `../../index.js` must be stored under a server-made name. Fixed as contract `9fe9766`, red test `3b9c7dc`, code `8b8e778`. New S5 test broke the S4 own-list test (extra application for Student B); test moved to the end of the file, no assertion changed (`34f8cde`). Test names in the first BACKEND.md draft written from memory; replaced with real names, runner now checks all 35.
 Rejected: Loosening the S4 list test to accept A12. Checked: `git diff -- server/test docs/api` after each step; clean copy (`checks/pa4/rehearsal.md`): `npm test` 52/52, seed twice same state, 6 contract files and 13 checks with 0 FAIL, no secret in history.
+
+### 2026-12-07 — AI-LOG and self-assessment format
+Tool: Claude Code.
+Asked for: Check the AI-LOG format, keep entries short and free of pronouns, and keep the self-assessment to PA#4.
+Kept: PA#2 and PA#3 entries above `## PA#4`, as the rubric asks.
+Changed: T1–T10 rewritten in the course template (heading, then Tool, Asked for, Kept, Changed, Rejected); self-assessment shortened, total still 98.
+Rejected: Deleting the earlier entries: rubric page 5 says to keep the earlier entries above. Checked: pronoun scan of `## PA#4` and of the self-assessment body, none left.
+
+### 2026-12-07 — Zip and submission check
+Tool: Claude Code.
+Asked for: Zip the repository, then check the whole submission against PA#4 and the list of files to hand in.
+Kept: Zip of the folder with `.git` and `client/dist/`, without `node_modules/`, `server/.env`, uploads, `tmp/` and `submission/`.
+Changed: Requests sent from the unzipped copy found two 500 answers: a multipart body cut short, and a null character in a text field or an id (PostgreSQL rejects 0x00). Both fixed test first: red `c398583`, fix `87209fb`; red `634d29e`, fix `22cb1d0`. 617 odd requests to every endpoint then gave no 500. `checks/pa4/test-history.mjs` added: every id red at the first commit holding a test for the id; the four first-version failures match the T5, T6 and T10 entries.
+Rejected: The first zip, built before the two fixes; zip rebuilt. Checked: `git diff -- server/test docs/api` shows only the two new tests; `npm test` 54/54; 13 BACKEND.md checks and 6 contract files with 0 FAIL; history scan clean.

@@ -80,11 +80,11 @@ Each check below starts from a fresh `npm run seed` and `npm start`; where it ne
 | R6 | `server/src/services/scheduling.js` | `schedule.test.js`: `R6 two interviews of Student A at 09:00 are a Conflict on both rows, naming each other`; `R6 one interviewer or one room in two overlapping interviews is a Conflict; interviews that only touch are not` | [R6](#r6--every-edit-is-checked-again) |
 | R7 | `server/src/routes/schedule.js` (confirm), the `locked` check in `server/src/routes/campaign.js`, `applications.js` and `schedule.js` | `schedule.test.js`: `R7 confirmation is refused while applications are open, an application is unreviewed or a row is in Conflict`; `R7 after confirmation the campaign, the screening, the setup and the schedule answer 409 locked` | [R7](#r7--confirmation-has-conditions-and-then-nothing-changes) |
 | R8 | `server/src/routes/applications.js` (assessment, decision, result), `server/src/db/applications.js` | `results.test.js`: `R8 before confirmation and before completion, nothing can be assessed, decided or published`; `R8 only the assigned Interviewer assesses, once, with a rating of 1 to 5 and feedback`; `R8 a decision needs an assessment, is Pass or Fail, stays hidden from the applicant and changes one application`; `R8 publishing a result is final, tells only that applicant, and leaves the other application alone` | [R8](#r8--assessments-and-results) |
-| S1 | `server/src/db/*.js`: every query a constant string with `$n` parameters | `security-s1-s3.test.js`: `S1 sign-in with SQL injection in either field fails, never 500, and the users table survives`; `S1 no query in server/src is a template string or joined with +` | [S1](#s1--a-query-built-from-strings) |
+| S1 | `server/src/db/*.js`: every query a constant string with `$n` parameters; `server/src/middleware/text.js`: a null character refused on its field; application ids checked in `server/src/routes/applications.js` | `security-s1-s3.test.js`: `S1 sign-in with SQL injection in either field fails, never 500, and the users table survives`; `S1 no query in server/src is a template string or joined with +`; `S1 a null character in a field or an id gets 400 or 404, never 500, and nothing changes` | [S1](#s1--a-query-built-from-strings) |
 | S2 | `server/src/config.js`, `.gitignore` | `security-s1-s3.test.js`: `S2 without JWT_SECRET the server stops with a message; with it, it starts and signs in`; `S2 no secret value or fallback in server/src, and process.env is read in config.js only` | [S2](#s2--a-secret-in-the-code) |
 | S3 | `server/src/app.js` (no `cors()`, no CORS header) | `security-s1-s3.test.js`: `S3 a request from another origin gets no Access-Control-Allow-Origin, on an answer and on a preflight` | [S3](#s3--cors-open-to-every-origin) |
 | S4 | `server/src/services/applicationView.js` (what each role sees), `server/src/db/applications.js` (lists filtered by owner or assignment in the query), `server/src/middleware/auth.js` (roles) | `applications.test.js`: `S4 an Applicant sees only their own applications, without the note, the decision or the assessment`; `S4 another Applicant gets 403 on A01 and its CV, an unknown id 404, and the Executive sees the note`; `S4 an Interviewer reads nothing before the schedule is confirmed`; `schedule.test.js`: `S4 Student A gets 403 on every Executive endpoint, and sees an own interview without the note`; `S4 after confirmation an Interviewer reads only assigned applications, without the note or the decision`; `results.test.js`: `S4 notifications are for Applicants only, and the note never reaches an Applicant or an Interviewer` | [S4](#s4--no-ownership-check) |
-| S5 | `server/src/routes/applications.js`: multer in memory with a 5 MiB limit, the `%PDF-` check, `<uuid>.pdf` | `applications.test.js`: `S5 a CV of 5 MiB + 1 byte and an HTML file named cv.pdf are refused and nothing is written`; `S5 a PDF of exactly 5 MiB named ../../evil.pdf is stored under a name the server makes, and served as application/pdf`; `S5 a real PDF named ../../index.js is stored under a name the server makes up, and src/index.js is untouched` | [S5](#s5--an-upload-with-no-limits) |
+| S5 | `server/src/routes/applications.js`: multer in memory with a 5 MiB limit, the `%PDF-` check, `<uuid>.pdf` | `applications.test.js`: `S5 a CV of 5 MiB + 1 byte and an HTML file named cv.pdf are refused and nothing is written`; `S5 a PDF of exactly 5 MiB named ../../evil.pdf is stored under a name the server makes, and served as application/pdf`; `S5 a real PDF named ../../index.js is stored under a name the server makes up, and src/index.js is untouched`; `S5 a multipart body that cannot be read gets 400 bad_body, never 500, and nothing is stored` | [S5](#s5--an-upload-with-no-limits) |
 
 Sign-in, tokens and roles are tested in `auth.test.js` (every protected endpoint answers 401 to no token, another secret, `alg: none`, an expired token and an edited payload). The test names in this table are checked against `server/test/` by `checks/pa4/backend-checks.mjs`.
 
@@ -1016,6 +1016,34 @@ Content-Type: application/json
 {"token": "…", "user": {"id": "u-exec", "name": "…", "role": "executive"}}
 ```
 
+A null character, which PostgreSQL text cannot hold, is refused on its field before any query; an id that cannot name an application is a 404.
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email": "exec\u0000@clubflow.test", "password": "exec-demo"}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "validation", "message": "Check the highlighted fields.", "fields": {"email": "Remove the null character."}, "details": {}}}
+```
+
+```http
+GET /api/applications/A01%00
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error": {"code": "not_found", "message": "The requested record was not found.", "fields": {}, "details": {}}}
+```
+
 Injection text in query strings is ignored: Student B still gets only A09.
 
 ```http
@@ -1479,6 +1507,19 @@ Content-Type: application/json
 {"application": {"id": "A10", "cvName": "index.js.pdf", …}, "confirmed": false, "interviewsComplete": false}
 ```
 
+A multipart body cut short is a 400, not a 500, and nothing is stored.
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications -H "Authorization: Bearer {{token:studentA}}" -H "Content-Type: multipart/form-data; boundary=x" --data-binary 'garbage'
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "bad_body", "message": "The request body cannot be read.", "fields": {}, "details": {}}}
+```
+
 It is served as a PDF, never as HTML or JavaScript.
 
 ```http
@@ -1493,7 +1534,7 @@ Content-Type: application/pdf
 
 ## 6. Uploads
 
-- **What:** one file, the CV of `POST /api/applications` (field `cv`, `multipart/form-data`). Accepted when its first bytes are `%PDF-` and it is at most 5 MiB (5 242 880 bytes); its name and declared type are not trusted. Anything else is 400 with `fields.cv`. multer keeps the upload in memory with limits (one file, 5 MiB, 20 fields, 100 KB per field), so a refused file is never written.
+- **What:** one file, the CV of `POST /api/applications` (field `cv`, `multipart/form-data`). Accepted when its first bytes are `%PDF-` and it is at most 5 MiB (5 242 880 bytes); its name and declared type are not trusted. Anything else is 400 with `fields.cv`; a form that cannot be read is 400 `bad_body`. multer keeps the upload in memory with limits (one file, 5 MiB, 20 fields, 100 KB per field), so a refused file is never written.
 - **Where:** the folder named by `UPLOAD_DIR` (`server/uploads/`, ignored by Git, outside `server/src/`), under a name the server makes up: `<uuid>.pdf`, written with the `wx` flag only after every check has passed and inside the transaction that stores the application; if storing fails the file is removed. The seed writes `seed-A01.pdf` … `seed-A09.pdf`. The name the applicant sent is kept only for display (`cvName`, last part only, ending in `.pdf`).
 - **Who opens it:** `GET /api/applications/:id/cv` with a token — the Executive, the applicant who owns the application, and the interviewer assigned to it once the schedule is confirmed. Everyone else gets 403 (404 for an unknown id, 401 without a token). It is sent with `Content-Type: application/pdf` and `Content-Disposition: inline; filename*=UTF-8''<name>`, from `UPLOAD_DIR` only (`sendFile` with `root`).
 
