@@ -1,0 +1,190 @@
+=== test names in the table: 35/35 found in server/test/
+
+=== R1 (fresh seed, server answered after 527 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R1.md:5  POST /api/campaign/publish → 400 (8 ms)
+PASS  check-R1.md:22  GET /api/campaign → 200 (4 ms)
+
+
+2/2 examples answered as written; 0 FAIL line(s)
+
+=== R2 (fresh seed, server answered after 464 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R2.md:5  POST /api/applications → 400 (15 ms)
+PASS  check-R2.md:18  POST /api/applications → 400 (18 ms)
+PASS  check-R2.md:31  GET /api/applications → 200 (10 ms)
+PASS  check-R2.md:45  POST /api/campaign/close → 200 (18 ms)
+PASS  check-R2.md:57  POST /api/applications → 409 (5 ms)
+
+
+5/5 examples answered as written; 0 FAIL line(s)
+
+=== R3 (fresh seed, server answered after 457 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R3.md:5  POST /api/applications → 409 (15 ms)
+PASS  check-R3.md:18  POST /api/applications → 201 (9 ms)
+
+
+2/2 examples answered as written; 0 FAIL line(s)
+
+=== R4 (fresh seed, server answered after 464 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R4.md:5  PATCH /api/applications/A01/review → 200 (27 ms)
+PASS  check-R4.md:22  GET /api/applications/A02 → 200 (5 ms)
+PASS  check-R4.md:36  PATCH /api/applications/A01/review → 200 (7 ms)
+PASS  check-R4.md:51  GET /api/applications/A02 → 200 (4 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+
+=== R5 (fresh seed, server answered after 458 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R5.md:5  PATCH /api/applications/A01/review → 200 (28 ms)
+PASS  check-R5.md:20  PATCH /api/applications/A02/review → 200 (6 ms)
+PASS  check-R5.md:35  PATCH /api/applications/A09/review → 200 (6 ms)
+PASS  check-R5.md:52  POST /api/schedule/generate → 200 (12 ms)
+PASS  check-R5.md:69  GET /api/applications/A09 → 200 (4 ms)
+PASS  check-R5.md:83  POST /api/schedule/check → 200 (7 ms)
+
+
+6/6 examples answered as written; 0 FAIL line(s)
+
+=== R6 (fresh seed, server answered after 462 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R6.md:5  PATCH /api/applications/A01/review → 200 (19 ms)
+PASS  check-R6.md:20  PATCH /api/applications/A02/review → 200 (6 ms)
+PASS  check-R6.md:35  PATCH /api/applications/A09/review → 200 (7 ms)
+PASS  check-R6.md:50  POST /api/schedule/generate → 200 (13 ms)
+PASS  check-R6.md:67  POST /api/schedule/check → 200 (5 ms)
+PASS  check-R6.md:84  POST /api/schedule/check → 200 (6 ms)
+PASS  check-R6.md:101  POST /api/schedule/check → 200 (5 ms)
+
+
+7/7 examples answered as written; 0 FAIL line(s)
+
+=== R7 (fresh seed, server answered after 470 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R7.md:5  PATCH /api/applications/A01/review → 200 (16 ms)
+PASS  check-R7.md:20  PATCH /api/applications/A02/review → 200 (7 ms)
+PASS  check-R7.md:35  POST /api/schedule/generate → 200 (13 ms)
+PASS  check-R7.md:52  POST /api/schedule/confirm → 409 (6 ms)
+PASS  check-R7.md:66  POST /api/campaign/close → 200 (5 ms)
+PASS  check-R7.md:78  POST /api/schedule/confirm → 409 (5 ms)
+PASS  check-R7.md:92  PATCH /api/applications/A09/review → 200 (7 ms)
+PASS  check-R7.md:107  POST /api/schedule/save → 200 (6 ms)
+PASS  check-R7.md:122  POST /api/schedule/confirm → 409 (5 ms)
+PASS  check-R7.md:136  POST /api/schedule/save → 200 (6 ms)
+PASS  check-R7.md:151  POST /api/schedule/confirm → 200 (5 ms)
+PASS  check-R7.md:165  PUT /api/campaign/draft → 409 (3 ms)
+PASS  check-R7.md:180  PATCH /api/applications/A02/review → 409 (4 ms)
+PASS  check-R7.md:195  POST /api/schedule/save → 409 (4 ms)
+PASS  check-R7.md:210  POST /api/schedule/generate → 409 (4 ms)
+
+
+15/15 examples answered as written; 0 FAIL line(s)
+
+=== R8 (fresh seed, server answered after 461 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-R8.md:5  PATCH /api/applications/A01/review → 200 (15 ms)
+PASS  check-R8.md:20  PATCH /api/applications/A02/review → 200 (7 ms)
+PASS  check-R8.md:35  PATCH /api/applications/A09/review → 200 (7 ms)
+PASS  check-R8.md:50  POST /api/schedule/generate → 200 (14 ms)
+PASS  check-R8.md:65  POST /api/campaign/close → 200 (4 ms)
+PASS  check-R8.md:77  POST /api/schedule/confirm → 200 (6 ms)
+PASS  check-R8.md:91  POST /api/applications/A01/assessment → 409 (7 ms)
+PASS  check-R8.md:106  POST /api/schedule/complete → 200 (18 ms)
+PASS  check-R8.md:120  POST /api/applications/A01/assessment → 403 (5 ms)
+PASS  check-R8.md:137  POST /api/applications/A01/assessment → 201 (18 ms)
+PASS  check-R8.md:152  POST /api/applications/A01/assessment → 409 (5 ms)
+PASS  check-R8.md:169  PUT /api/applications/A01/decision → 200 (5 ms)
+PASS  check-R8.md:184  POST /api/applications/A01/result → 200 (6 ms)
+PASS  check-R8.md:198  GET /api/applications/A01 → 200 (3 ms)
+PASS  check-R8.md:210  GET /api/notifications → 200 (1 ms)
+PASS  check-R8.md:222  GET /api/applications/A02 → 200 (3 ms)
+
+
+16/16 examples answered as written; 0 FAIL line(s)
+
+=== S1 (fresh seed, server answered after 464 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-S1.md:11  POST /api/auth/login → 400 (57 ms)
+PASS  check-S1.md:27  POST /api/auth/login → 401 (65 ms)
+PASS  check-S1.md:41  POST /api/auth/login → 400 (2 ms)
+PASS  check-S1.md:57  POST /api/auth/login → 200 (65 ms)
+PASS  check-S1.md:73  GET /api/applications?status=%27%20OR%20%271%27%3D%271&sort=name%3B%20DROP%20TABLE%20users%3B%20-- → 200 (10 ms)
+
+
+5/5 examples answered as written; 0 FAIL line(s)
+
+=== S2 (commands)
+PASS  S2  no a .env file in any commit of any branch
+PASS  S2  no a connection string with a password in any commit of any branch
+PASS  S2  no a JWT_SECRET with a value in any commit of any branch
+PASS  S2  no a JWT in any commit of any branch
+PASS  S2  started with an empty JWT_SECRET: exit 1, "ClubFlow server: JWT_SECRET is not set. Copy server/.env.example to server/.env and give JWT_SECRET a value."
+
+=== S3 (fresh seed, server answered after 559 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-S3.md:9  GET /api/campaign → 200 (48 ms)
+PASS  check-S3.md:21  POST /api/auth/login → 200 (78 ms)
+
+
+2/2 examples answered as written; 0 FAIL line(s)
+
+=== S4 (fresh seed, server answered after 465 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-S4.md:5  GET /api/applications/A01 → 403 (11 ms)
+PASS  check-S4.md:17  GET /api/applications/A01/cv → 403 (5 ms)
+PASS  check-S4.md:29  GET /api/applications → 200 (5 ms)
+PASS  check-S4.md:43  GET /api/applications/A01/cv → 401 (1 ms)
+PASS  check-S4.md:56  GET /api/applications/A01 → 403 (4 ms)
+PASS  check-S4.md:70  PATCH /api/applications/A01/review → 403 (2 ms)
+PASS  check-S4.md:85  POST /api/schedule/generate → 403 (1 ms)
+PASS  check-S4.md:100  POST /api/schedule/confirm → 403 (1 ms)
+PASS  check-S4.md:112  PUT /api/applications/A01/decision → 403 (2 ms)
+PASS  check-S4.md:127  POST /api/applications/A01/result → 403 (2 ms)
+PASS  check-S4.md:141  GET /api/applications/A01 → 200 (4 ms)
+PASS  check-S4.md:155  GET /api/applications/A01 → 200 (3 ms)
+PASS  check-S4.md:169  PATCH /api/applications/A01/review → 200 (6 ms)
+PASS  check-S4.md:184  PATCH /api/applications/A02/review → 200 (6 ms)
+PASS  check-S4.md:199  PATCH /api/applications/A09/review → 200 (5 ms)
+PASS  check-S4.md:214  POST /api/schedule/generate → 200 (11 ms)
+PASS  check-S4.md:229  POST /api/campaign/close → 200 (3 ms)
+PASS  check-S4.md:241  POST /api/schedule/confirm → 200 (5 ms)
+PASS  check-S4.md:255  GET /api/applications/A01 → 403 (2 ms)
+PASS  check-S4.md:267  GET /api/applications/A01/cv → 403 (2 ms)
+PASS  check-S4.md:279  POST /api/schedule/complete → 200 (3 ms)
+PASS  check-S4.md:291  POST /api/applications/A01/assessment → 403 (4 ms)
+PASS  check-S4.md:308  GET /api/applications → 200 (3 ms)
+PASS  check-S4.md:320  GET /api/applications/A01/cv → 200 (6 ms)
+        note : the example shows no body, the answer has %PDF-1.4 %���� ReportLab Generated PDF document (opensource)
+
+
+24/24 examples answered as written; 0 FAIL line(s)
+
+=== S5 (fresh seed, server answered after 463 ms)
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  check-S5.md:5  POST /api/applications → 400 (19 ms)
+PASS  check-S5.md:18  POST /api/applications → 400 (11 ms)
+PASS  check-S5.md:31  GET /api/applications → 200 (8 ms)
+PASS  check-S5.md:45  POST /api/applications → 201 (8 ms)
+PASS  check-S5.md:56  GET /api/applications/A10 → 200 (4 ms)
+PASS  check-S5.md:70  GET /api/applications/A10/cv → 200 (6 ms)
+        note : the example shows no body, the answer has %PDF-1.4 %contract-check stand-in
+
+
+6/6 examples answered as written; 0 FAIL line(s)
+
+Checks: 13, FAIL lines: 0
