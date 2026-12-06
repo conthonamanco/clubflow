@@ -11,7 +11,8 @@ after(async () => { await api.stop(); });
 
 const dist = path.join(serverRoot, '..', 'client', 'dist');
 
-test('The built front end in client/dist is served at /, on the same origin as /api', { skip: !existsSync(path.join(dist, 'index.html')) && 'client/dist is not built' }, async () => {
+test('The built front end in client/dist is served at /, on the same origin as /api', async () => {
+  assert.ok(existsSync(path.join(dist, 'index.html')), 'client/dist is missing: run npm run build in client/');
   const page = await api.call('GET', '/');
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-type'), /text\/html/);
