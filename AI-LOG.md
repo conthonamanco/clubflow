@@ -276,3 +276,11 @@ Asked for: Tests first for R8 and the rest of S4; then complete, assessment, dec
 Kept: The PA#3 order: the role, the record, the assignment, then the state (409) before the fields (400); messages unchanged.
 Changed: `complete` moves the server clock to the end of the last interview (`2026-11-24T10:20`), as 02-campaign.md says, instead of comparing with the real date; the clock stays in the database, so a restart keeps it. The assessment stores the interviewer from the token; an `interviewerId` in the body is ignored, and the test sends one to show it.
 Rejected: Sending the decision or a notification before the result is published. Checked: `npm test` 49/49; `git diff -- server/test docs/api` empty after the code; `checks/pa4/contract-each.mjs` passes all six files (70 examples, 23/23 endpoints, 0 FAIL), each on a fresh seed.
+
+### 2026-12-07 — T9 · Contract and front end on the server
+
+Tool: Claude Code
+Asked for: Every contract file passing on a fresh seed, the PA#3 front end walked through C1–C11 on the server, data kept after a restart, and a 401 after a new `JWT_SECRET` (T9).
+Kept: The PA#3 client unchanged: relative `/api` paths, the 401 handling and the messages already fit the server, so `client/dist/` was not rebuilt.
+Changed: The server also sends `client/dist/` at `/`, so the walk needs no second server (test first). The walk found a real bug: stopping `npm start` left `node` on port 3001, and the next start crashed with a `TypeError`, because Express 5 passes a listen error to the callback; `index.js` now prints the port and exits 1 (test first). The first restart check was therefore not a restart; it was repeated after the old process was stopped. FRONTEND.md now runs on the server and uses A10 and Student B's A09.
+Rejected: Calling the restart check done after the first attempt. Checked: `checks/pa4/contract-each.mjs`: 6 files, 70 examples, 23/23 endpoints, 0 FAIL; `npm test` 51/51; C1–C11 walked in the browser (`checks/pa4/browser-walk.md`).
