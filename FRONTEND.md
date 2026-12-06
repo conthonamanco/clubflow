@@ -1,4 +1,4 @@
-# ClubFlow PA#3 front end
+# ClubFlow front end (PA#3, running on the PA#4 server)
 
 ## Team
 
@@ -9,38 +9,15 @@
 
 ## How to run it
 
-Use a Node version supported by the installed Vite version. Verification used Node 24.
-
-From the repository root in one terminal:
+PA#4: the front end runs on the Express server in `server/`; `BACKEND.md` says how to set it up. From `server/`, after `npm run seed`:
 
 ```sh
-node mock/server.mjs
+npm start
 ```
 
-In a second terminal:
+Open `http://localhost:3001/`: the server sends the built `client/dist/` and answers `/api` on the same origin. To work on the client, run `npm ci` and `npm run dev` in `client/` instead: Vite (dev and preview) forwards relative `/api` requests to port 3001.
 
-```sh
-cd client
-npm ci
-npm run dev
-```
-
-Open the localhost URL printed by Vite. For production preview, run
-`npm run build` and `npx vite preview` from `client/`. Both Vite modes
-proxy relative `/api` requests to port 3001. The included `client/dist/` also
-works on an offline static server that forwards `/api` to the mock.
-
-Change `MOCK_MODE` to `slow`, `error`, or `empty` and restart only the
-mock to check those modes. In PowerShell, use
-`$env:MOCK_MODE = 'slow'` before starting it and
-`Remove-Item Env:MOCK_MODE` to return to the normal default.
-A mock restart resets business data but preserves valid demo tokens. In
-error mode, sign-in remains available. To test Retry, start in error mode,
-open a data route, restart in normal mode and press Retry on the same page.
-
-From the root, with a fresh normal mock, run
-`node tools/contract-check.mjs --base http://localhost:3001`. Restart the mock
-before each full run because the examples change its data.
+The PA#3 mock in `mock/` still follows the PA#3 contract and still runs with `node mock/server.mjs`, with `MOCK_MODE` set to `slow`, `error` or `empty`; it is not the PA#4 back end.
 
 ## Demo accounts
 
@@ -55,7 +32,7 @@ before each full run because the examples change its data.
 
 ## Routes
 
-Every path opens directly on a freshly started mock, in a new tab and after a reload.
+Every path opens directly on a freshly seeded server, in a new tab and after a reload.
 
 | Path | Role | Steps | Endpoints | Notes |
 | --- | --- | --- | --- | --- |
@@ -78,22 +55,22 @@ Every path opens directly on a freshly started mock, in a new tab and after a re
 | `/#/applicant/notifications` | Applicant | C11 | GET /api/notifications | Shows “No notifications yet” until a result is published (after C11). |
 | `/#/interviewer` | Interviewer | C2 | none | Home. |
 | `/#/interviewer/interviews` | Interviewer | C10 | GET /api/applications | Shows a message until the schedule is confirmed (after C9). |
-| `/#/interviewer/interviews/A01` | Interviewer (int-content) | C10 | GET /api/applications/:id, GET /api/applications/:id/cv, POST /api/applications/:id/assessment | After C9; before that the API answers 409 and the screen says why. |
-| `/#/interviewer/interviews/A02` | Interviewer (int-comms) | C10 | as above | After C9; before that the API answers 409 and the screen says why. |
+| `/#/interviewer/interviews/A01` | Interviewer (int-content) | C10 | GET /api/applications/:id, GET /api/applications/:id/cv, POST /api/applications/:id/assessment | After C9; before that the API answers 403 `not_confirmed` and the screen says why. |
+| `/#/interviewer/interviews/A02` | Interviewer (int-comms) | C10 | as above | After C9; before that the API answers 403 `not_confirmed` and the screen says why. |
 | `/#/unknown` | Public | — | none | Not found. `/no-such` and `/a/b/c` give the same screen. |
 
 Signed out, every Executive, Applicant and Interviewer route goes to `/#/login` and comes back after sign-in. Another role's route shows “Access denied” with a link home. Sign out is a button in the header; no address signs anyone out.
 
 ### Walk of C1–C11
 
-The mock's clock starts at 2026-11-18 09:00. Applications close on 2026-11-23 and interviews are on 2026-11-24.
+The server's clock starts at `APP_NOW`, 2026-11-18 09:00, on every seed. Applications close on 2026-11-23 and interviews are on 2026-11-24.
 
-1. **C1, C2, C5, C6.** Open `/#/`, press Apply under Design and sign in as **studentA**: the app returns to the form. Submit it with a PDF and at least one slot: A09 is created. Apply for Content: the existing A01 opens. **studentB** has no application and can apply for every position.
+1. **C1, C2, C5, C6.** Open `/#/`, press Apply under Design and sign in as **studentA**: the app returns to the form. Submit it with a PDF and at least one slot: A10 is created. Apply for Content: the existing A01 opens. **studentB** has A09 (Communications) and can apply for Content and Design.
 2. **C3, C4.** As **exec**, Campaign setup: clear the name or set the closing date before the opening date, then Publish Campaign. Correct it, Save as Draft, Preview Campaign, Publish Campaign. Then Interview setup.
-3. **C7.** Application review: shortlist A01 and A02, and decide every other Submitted application (A09 if you created it). A03–A08 are already rejected. Continue to Interview Scheduling.
+3. **C7.** Application review: shortlist A01 and A02, and decide every other Submitted application (A09, and A10 if you created it). A03–A08 are already rejected. Continue to Interview Scheduling.
 4. **C8.** Generate draft: both rows are Proposed. Edit A02 to 09:00 with Room 202: both rows become Conflict and name each other. For **Unassigned**, set the window to 09:00–09:20 and regenerate; or shortlist A05, who is free at 09:00 only, then move A01 to 09:40 and use + Assign Slot on A05.
 5. **C9.** Approve & Confirm Schedule lists what blocks it. Close applications now, Confirm schedule (refused, naming the applications), Resolve, Confirm schedule. Campaign, screening and schedule are now read-only.
-6. **C10, C11.** Final results: Mark interviews complete (the mock's clock moves past the interviews). Sign in as **int-content** for A01 and **int-comms** for A02 and submit the assessments. As **exec**, save and publish Pass for A01, then Fail for A02. As **studentA**, see each result and the two notifications.
+6. **C10, C11.** Final results: Mark interviews complete (the server's clock moves past the interviews). Sign in as **int-content** for A01 and **int-comms** for A02 and submit the assessments. As **exec**, save and publish Pass for A01, then Fail for A02. As **studentA**, see each result and the two notifications.
 
 ## Product owner decisions
 

@@ -1,0 +1,121 @@
+=== 01-auth.md (fresh seed, server answered after 503 ms)
+contract-check — 70 example(s) in 7 file(s) of docs\api, sent to http://localhost:3101
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  01-auth.md:25  POST /api/auth/login → 200 (119 ms)
+PASS  01-auth.md:41  POST /api/auth/login → 401 (62 ms)
+PASS  01-auth.md:57  POST /api/auth/login → 401 (59 ms)
+PASS  01-auth.md:73  POST /api/auth/login → 400 (2 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+
+=== 02-campaign.md (fresh seed, server answered after 472 ms)
+contract-check — 70 example(s) in 7 file(s) of docs\api, sent to http://localhost:3101
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  02-campaign.md:23  GET /api/campaign → 200 (46 ms)
+PASS  02-campaign.md:49  GET /api/campaign/draft → 200 (4 ms)
+PASS  02-campaign.md:63  GET /api/campaign/draft → 401 (2 ms)
+PASS  02-campaign.md:76  GET /api/campaign/draft → 403 (2 ms)
+PASS  02-campaign.md:126  PUT /api/campaign/draft → 200 (6 ms)
+PASS  02-campaign.md:143  PUT /api/campaign/draft → 400 (3 ms)
+PASS  02-campaign.md:176  POST /api/campaign/publish → 400 (3 ms)
+PASS  02-campaign.md:193  POST /api/campaign/publish → 400 (3 ms)
+PASS  02-campaign.md:210  POST /api/campaign/publish → 200 (10 ms)
+
+
+9/9 examples answered as written; 0 FAIL line(s)
+
+=== 03-setup.md (fresh seed, server answered after 569 ms)
+contract-check — 70 example(s) in 7 file(s) of docs\api, sent to http://localhost:3101
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  03-setup.md:22  GET /api/setup → 200 (10 ms)
+PASS  03-setup.md:36  GET /api/setup → 200 (4 ms)
+PASS  03-setup.md:77  PUT /api/setup → 400 (5 ms)
+PASS  03-setup.md:94  PUT /api/setup → 200 (10 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+
+=== 04-applications.md (fresh seed, server answered after 465 ms)
+contract-check — 70 example(s) in 7 file(s) of docs\api, sent to http://localhost:3101
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  04-applications.md:35  GET /api/applications → 200 (12 ms)
+PASS  04-applications.md:49  GET /api/applications → 200 (5 ms)
+PASS  04-applications.md:63  GET /api/applications → 200 (3 ms)
+PASS  04-applications.md:77  GET /api/applications → 200 (4 ms)
+PASS  04-applications.md:91  GET /api/applications → 401 (2 ms)
+PASS  04-applications.md:131  POST /api/applications → 409 (9 ms)
+PASS  04-applications.md:144  POST /api/applications → 400 (4 ms)
+PASS  04-applications.md:157  POST /api/applications → 404 (3 ms)
+PASS  04-applications.md:170  POST /api/applications → 201 (7 ms)
+PASS  04-applications.md:200  GET /api/applications/A01 → 200 (4 ms)
+PASS  04-applications.md:214  GET /api/applications/A01 → 403 (3 ms)
+PASS  04-applications.md:228  GET /api/applications/A99 → 404 (2 ms)
+PASS  04-applications.md:242  GET /api/applications/A01 → 403 (2 ms)
+PASS  04-applications.md:271  GET /api/applications/A01/cv → 200 (5 ms)
+        note : the example shows no body, the answer has %PDF-1.4 %���� ReportLab Generated PDF document (opensource)
+PASS  04-applications.md:304  PATCH /api/applications/A01/review → 400 (4 ms)
+PASS  04-applications.md:321  PATCH /api/applications/A01/review → 200 (6 ms)
+PASS  04-applications.md:338  PATCH /api/applications/A01/review → 200 (5 ms)
+PASS  04-applications.md:355  PATCH /api/applications/A02/review → 200 (5 ms)
+PASS  04-applications.md:372  PATCH /api/applications/A10/review → 200 (5 ms)
+
+
+19/19 examples answered as written; 0 FAIL line(s)
+
+=== 05-schedule.md (fresh seed, server answered after 458 ms)
+contract-check — 70 example(s) in 7 file(s) of docs\api, sent to http://localhost:3101
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  05-schedule.md:21  PATCH /api/applications/A01/review → 200 (16 ms)
+PASS  05-schedule.md:38  PATCH /api/applications/A02/review → 200 (7 ms)
+PASS  05-schedule.md:55  PATCH /api/applications/A09/review → 200 (8 ms)
+PASS  05-schedule.md:85  GET /api/schedule → 200 (10 ms)
+PASS  05-schedule.md:99  GET /api/schedule → 403 (2 ms)
+PASS  05-schedule.md:136  POST /api/schedule/generate → 400 (6 ms)
+PASS  05-schedule.md:153  POST /api/schedule/generate → 200 (9 ms)
+PASS  05-schedule.md:194  POST /api/schedule/check → 200 (5 ms)
+PASS  05-schedule.md:211  POST /api/schedule/check → 200 (5 ms)
+PASS  05-schedule.md:228  POST /api/schedule/check → 400 (4 ms)
+PASS  05-schedule.md:269  POST /api/schedule/save → 200 (6 ms)
+PASS  05-schedule.md:301  POST /api/campaign/close → 200 (4 ms)
+PASS  05-schedule.md:315  POST /api/applications → 409 (8 ms)
+PASS  05-schedule.md:344  POST /api/schedule/confirm → 409 (3 ms)
+PASS  05-schedule.md:358  POST /api/schedule/save → 200 (6 ms)
+PASS  05-schedule.md:375  POST /api/schedule/confirm → 200 (5 ms)
+PASS  05-schedule.md:389  POST /api/schedule/generate → 409 (5 ms)
+
+
+17/17 examples answered as written; 0 FAIL line(s)
+
+=== 06-results.md (fresh seed, server answered after 459 ms)
+contract-check — 70 example(s) in 7 file(s) of docs\api, sent to http://localhost:3101
+sign-in example: POST /api/auth/login (01-auth.md:25)
+
+PASS  06-results.md:9  PATCH /api/applications/A01/review → 200 (15 ms)
+PASS  06-results.md:26  PATCH /api/applications/A02/review → 200 (6 ms)
+PASS  06-results.md:43  PATCH /api/applications/A09/review → 200 (7 ms)
+PASS  06-results.md:60  POST /api/schedule/generate → 200 (13 ms)
+PASS  06-results.md:77  POST /api/campaign/close → 200 (5 ms)
+PASS  06-results.md:91  POST /api/schedule/confirm → 200 (6 ms)
+PASS  06-results.md:119  POST /api/schedule/complete → 200 (4 ms)
+PASS  06-results.md:155  POST /api/applications/A01/assessment → 400 (5 ms)
+PASS  06-results.md:172  POST /api/applications/A01/assessment → 403 (4 ms)
+PASS  06-results.md:189  POST /api/applications/A01/assessment → 201 (4 ms)
+PASS  06-results.md:206  POST /api/applications/A01/assessment → 409 (4 ms)
+PASS  06-results.md:243  PUT /api/applications/A01/decision → 200 (4 ms)
+PASS  06-results.md:260  PUT /api/applications/A01/decision → 400 (4 ms)
+PASS  06-results.md:277  PUT /api/applications/A02/decision → 409 (3 ms)
+PASS  06-results.md:309  POST /api/applications/A01/result → 200 (5 ms)
+PASS  06-results.md:323  POST /api/applications/A02/result → 409 (3 ms)
+PASS  06-results.md:350  GET /api/notifications → 200 (2 ms)
+
+
+17/17 examples answered as written; 0 FAIL line(s)
+
+Endpoints covered: 23/23
+FAIL lines: 0

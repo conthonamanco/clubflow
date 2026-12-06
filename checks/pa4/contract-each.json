@@ -1,0 +1,86 @@
+{
+ "files": {
+  "01-auth.md": {
+   "fails": 0,
+   "examples": 4,
+   "startMs": 503
+  },
+  "02-campaign.md": {
+   "fails": 0,
+   "examples": 9,
+   "startMs": 472
+  },
+  "03-setup.md": {
+   "fails": 0,
+   "examples": 4,
+   "startMs": 569
+  },
+  "04-applications.md": {
+   "fails": 0,
+   "examples": 19,
+   "startMs": 465
+  },
+  "05-schedule.md": {
+   "fails": 0,
+   "examples": 17,
+   "startMs": 458
+  },
+  "06-results.md": {
+   "fails": 0,
+   "examples": 17,
+   "startMs": 459
+  }
+ },
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/campaign",
+  "GET /api/campaign/draft",
+  "PUT /api/campaign/draft",
+  "POST /api/campaign/publish",
+  "GET /api/setup",
+  "PUT /api/setup",
+  "GET /api/applications",
+  "POST /api/applications",
+  "GET /api/applications/:id",
+  "GET /api/applications/:id/cv",
+  "PATCH /api/applications/:id/review",
+  "GET /api/schedule",
+  "POST /api/schedule/generate",
+  "POST /api/schedule/check",
+  "POST /api/schedule/save",
+  "POST /api/campaign/close",
+  "POST /api/schedule/confirm",
+  "POST /api/schedule/complete",
+  "POST /api/applications/:id/assessment",
+  "PUT /api/applications/:id/decision",
+  "POST /api/applications/:id/result",
+  "GET /api/notifications"
+ ],
+ "covered": [
+  "POST /api/auth/login",
+  "GET /api/campaign",
+  "GET /api/campaign/draft",
+  "PUT /api/campaign/draft",
+  "POST /api/campaign/publish",
+  "GET /api/setup",
+  "PUT /api/setup",
+  "GET /api/applications",
+  "POST /api/applications",
+  "GET /api/applications/:id",
+  "GET /api/applications/:id/cv",
+  "PATCH /api/applications/:id/review",
+  "GET /api/schedule",
+  "POST /api/schedule/generate",
+  "POST /api/schedule/check",
+  "POST /api/schedule/save",
+  "POST /api/campaign/close",
+  "POST /api/schedule/confirm",
+  "POST /api/schedule/complete",
+  "POST /api/applications/:id/assessment",
+  "PUT /api/applications/:id/decision",
+  "POST /api/applications/:id/result",
+  "GET /api/notifications"
+ ],
+ "fails": 0,
+ "uncovered": []
+}
