@@ -34,8 +34,8 @@ export async function runSeed() {
       await db.query('INSERT INTO positions (campaign_id, id, department_id, title, quota, description, requirements, sort) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)', [campaignId, position.id, position.departmentId, position.title,
         position.quota, position.description, position.requirements, sort]);
     }
-    for (const person of setup.interviewers) {
-      await db.query('INSERT INTO interviewers (user_id, slots) VALUES ($1, $2)', [person.id, person.slots]);
+    for (const [sort, person] of setup.interviewers.entries()) {
+      await db.query('INSERT INTO interviewers (user_id, slots, sort) VALUES ($1, $2, $3)', [person.id, person.slots, sort]);
       for (const positionId of person.positionIds) {
         await db.query('INSERT INTO interviewer_positions (user_id, campaign_id, position_id) VALUES ($1, $2, $3)',
           [person.id, campaignId, positionId]);
