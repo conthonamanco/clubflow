@@ -54,7 +54,8 @@ CREATE TABLE positions (
 -- Interviewers are users with the interviewer role; this table holds their availability.
 CREATE TABLE interviewers (
   user_id text PRIMARY KEY REFERENCES users (id),
-  slots   text[] NOT NULL DEFAULT '{}'
+  slots   text[] NOT NULL DEFAULT '{}',
+  sort    integer NOT NULL
 );
 
 CREATE TABLE interviewer_positions (

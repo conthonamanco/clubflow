@@ -244,3 +244,11 @@ Asked for: Tests first for the JWT (expiry, other secret, `alg: none`, edited pa
 Kept: The PA#3 sign-in messages and the 400 per field.
 Changed: The tests were committed red first (all failures were 404, no route). The S2 test starts the server with `PORT=0`, and `index.js` printed the configured port 0 instead of the real one; it now prints `server.address().port`. An unknown e-mail is compared against a fixed bcrypt hash, so it costs the same time as a wrong password. A token without `exp` is refused even when signed with the secret.
 Rejected: One `authenticate` on all of `/api`: an unknown path without a token would answer 401 instead of the 404 the structure test expects; the protected areas are listed by prefix instead. Checked: `npm test` 15/15 on `clubflow_test`; `git diff -- server/test docs/api` empty after the implementation.
+
+### 2026-12-07 — T5 · Campaign and setup
+
+Tool: Claude Code
+Asked for: Tests first for R1 and for a 400 per field on the campaign and setup bodies; then `GET /api/campaign`, the draft, publish and setup endpoints (T5).
+Kept: The PA#3 validation rules and messages, moved unchanged to `services/validation.js`.
+Changed: The R1 removal test assumed Design had no applications; the seed has two, so the test was red for the wrong reason after the code. Corrected in its own commit: a fourth position without applications is published, linked to Lan Chi, then removed. The contract lists Mai An before Lan Chi, an order no column held: `interviewers.sort` added to the schema and the seed. The draft is kept in `jsonb`, which reorders keys, so answers are rebuilt in the contract's key order.
+Rejected: Changing the expected order in the test or the contract. Checked: `npm test` 23/23; `git diff -- server/test docs/api` empty after the code; `checks/pa4/contract-each.mjs` passes 01, 02 and 03, each on a fresh seed.
