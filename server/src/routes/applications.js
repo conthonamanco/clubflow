@@ -6,7 +6,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { config } from '../config.js';
 import { requireRole } from '../middleware/auth.js';
-import { fail, jsonBody, missing, validate } from '../middleware/errors.js';
+import { ApiError, fail, jsonBody, missing, validate } from '../middleware/errors.js';
 import { pool, transaction } from '../db/pool.js';
 import { loadState } from '../db/campaign.js';
 import * as store from '../db/applications.js';
@@ -22,6 +22,15 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: maxCvBytes, files: 1, fields: 20, fieldSize: 100 * 1024, parts: 30 },
 });
+
+// A form the parser cannot read (cut short, no boundary, a broken part header) is a 400, not a server error.
+// multer's own limit errors go on to the error handler, which reports the field.
+function readForm(req, res, next) {
+  upload.single('cv')(req, res, (error) => {
+    if (error && !(error instanceof multer.MulterError)) return next(new ApiError(400, 'bad_body', 'The request body cannot be read.'));
+    next(error);
+  });
+}
 
 export async function loadReadable(user, id) {
   const state = await loadState();
@@ -75,7 +84,7 @@ function fieldErrors(data, file, clubSlots) {
   return { fields, slots };
 }
 
-applicationsRouter.post('/', requireRole('applicant'), upload.single('cv'), async (req, res) => {
+applicationsRouter.post('/', requireRole('applicant'), readForm, async (req, res) => {
   const user = req.user;
   const data = req.body && typeof req.body === 'object' ? req.body : {};
   const fileName = randomUUID() + '.pdf';
