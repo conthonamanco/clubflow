@@ -208,3 +208,23 @@ test('S5 a real PDF named ../../index.js is stored under a name the server makes
   assert.equal(cv.headers.get('content-type'), 'application/pdf');
   assert.doesNotMatch(cv.headers.get('content-disposition'), /\.\.|\.js"?$/);
 });
+
+test('S5 a multipart body that cannot be read gets 400 bad_body, never 500, and nothing is stored', async () => {
+  const start = await stored();
+  const broken = [
+    'garbage',
+    '--x\r\nContent-Disposition: form-data; name="cv"; filename="cv.pdf"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4 cut short',
+    '--x\r\nthis is not a part header\r\n\r\n--x--\r\n',
+  ];
+  for (const raw of broken) {
+    const answer = await api.call('POST', '/api/applications', {
+      as: 'studentA', raw, headers: { 'Content-Type': 'multipart/form-data; boundary=x' },
+    });
+    assert.equal(answer.status, 400, raw);
+    assert.equal(answer.json.error.code, 'bad_body', raw);
+    assert.doesNotMatch(answer.text, /at .*\.js:\d+/);
+  }
+  assert.deepEqual(await stored(), start);
+  const fine = await apply('studentA', { positionId: 'video', studentId: 'DEMO-A', name: 'Student A', email: 'studenta@clubflow.test' });
+  assert.equal(fine.status, 201);
+});
