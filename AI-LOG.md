@@ -260,3 +260,11 @@ Asked for: Tests first for R2, R3, S5 and the reading half of S4; then the list,
 Kept: The PA#3 order of checks (position 404, duplicate 409, closed 409, then the fields) and its messages.
 Changed: The S4 own-list test checked ownership by the e-mail in the form, but R3's race requests send Student B's e-mail as Student A, and the form's e-mail is stored as given; the test now reads `owner_id` (own commit). The contract asks for a name ending in `.pdf`, so a PDF named `../../index.js` gets 400; a PDF named `../../evil.pdf` is stored as `<uuid>.pdf` with the display name `evil.pdf`. The campaign row is locked while an application is made, so two equal requests get 201 and 409 instead of both passing the duplicate check; the unique key still answers 409 if anything slips through.
 Rejected: Writing the CV with its own name, or before the row exists: the file is written last inside the transaction and removed if the transaction fails. Checked: `npm test` 32/32; `git diff -- server/test docs/api` empty after the code.
+
+### 2026-12-07 — T7 · Review and schedule
+
+Tool: Claude Code
+Asked for: Tests first for R4, R5, R6, R7 and S4 for Student A; then review, generate, check, save, close and confirm (T7).
+Kept: The PA#3 scheduling rules (`services/scheduling.js`), reasons and conflict wording; row statuses are computed when read, never stored.
+Changed: Before the first commit of the tests, the R5 check case put A09 at 09:00 with Mai An, who also holds A01 at 09:00; that is an interviewer overlap, so both rows would be Conflict and the test would not show the slot reason. A09 now goes to Lan Chi. The application queries were joined from a shared prefix with `+`; they are two full constant strings now, so no SQL is built from parts. The campaign row is locked in every state change, so a confirm and a review cannot interleave.
+Rejected: Storing row statuses: a review or a setup change would leave them stale. Checked: `npm test` 44/44; `git diff -- server/test docs/api` empty after the code; the checker passes 04 (19 examples) and 05 (17 examples), each on a fresh seed.

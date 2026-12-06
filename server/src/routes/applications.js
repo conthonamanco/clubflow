@@ -6,7 +6,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { config } from '../config.js';
 import { requireRole } from '../middleware/auth.js';
-import { fail, missing, validate } from '../middleware/errors.js';
+import { fail, jsonBody, missing, validate } from '../middleware/errors.js';
 import { pool, transaction } from '../db/pool.js';
 import { loadState } from '../db/campaign.js';
 import * as store from '../db/applications.js';
@@ -127,4 +127,21 @@ applicationsRouter.get('/:id/cv', async (req, res) => {
       else reject(error);
     });
   });
+});
+
+// Saves the note, and the screening status when one is given, of this application only.
+applicationsRouter.patch('/:id/review', requireRole('executive'), async (req, res) => {
+  const { status, note } = jsonBody(req);
+  const answer = await transaction(async (db) => {
+    const state = await loadState(db, { lock: true });
+    if (!(await store.getApplication(db, req.params.id))) missing();
+    if (state.confirmed) fail(409, 'locked', 'The schedule is confirmed.');
+    const fields = {};
+    if (status !== undefined && !['shortlisted', 'rejected'].includes(status)) fields.status = 'Choose a screening status.';
+    if (!textValid(note, 2000, false)) fields.note = 'Use at most 2000 characters.';
+    validate(fields);
+    await store.reviewApplication(db, req.params.id, status ?? null, note);
+    return applicationAnswer(req.user, await store.getApplication(db, req.params.id), state);
+  });
+  res.json(answer);
 });
