@@ -10,7 +10,7 @@ One student applying for two positions makes two applications. Each has its own 
 | `positionId`, `position` | strings | the position and its title |
 | `studentId`, `name`, `email`, `statement` | strings | as submitted |
 | `slots` | list of `HH:mm` | the applicant’s availability |
-| `cvName` | string | the file name of the CV |
+| `cvName` | string | the file name the applicant sent, without its folders, with `.pdf` added when it does not end so; only shown, never used as a path |
 | `submittedAt` | date-time | Vietnam local time |
 | `status` | string | `submitted`, `shortlisted` or `rejected` (CV screening) |
 | `interview` | object or null | after confirmation: `date`, `start`, `end`, `room`, `interviewer`, `interviewerId` |
@@ -111,7 +111,7 @@ Content-Type: application/json
 | `email` | string | yes | an e-mail address, ≤ 254 |
 | `statement` | string | yes | 1–300 words |
 | `slots` | string holding a JSON list | yes | one or more of the club’s slots, no repeats |
-| `cv` | file | yes | a PDF (name ends in `.pdf`, content starts with `%PDF-`), at most 5 MiB (5 242 880 bytes) |
+| `cv` | file | yes | a PDF: the content starts with `%PDF-` (its name and declared type are not checked), at most 5 MiB (5 242 880 bytes). The server stores it under a name it makes up. |
 
 **201:** `id` of the new application.
 
@@ -392,3 +392,4 @@ Content-Type: application/json
 - 2026-11-30 — An Interviewer asking before confirmation gets 409 `not_confirmed` instead of 403, so the screen can say why it is empty.
 - 2026-11-30 — Field and error tables, and 400/401/403/404 examples.
 - 2026-12-07 — PA#4: the seed gives Student B application A09 (Communications) and an internal note on A01, so the new application is `A10`; Student B's own list added. An Interviewer before confirmation gets 403 `not_confirmed`, since nothing is assigned to them yet (rubric S4). Runs on a fresh seed: the file creates A10 itself before it rejects it.
+- 2026-12-07 — PA#4: the CV is checked by its content (`%PDF-`) and size only, not by its name: a real PDF named `../../index.js` is accepted and stored under a name the server makes up (rubric S5); `cvName` keeps the last part of the sent name, ending in `.pdf`.
