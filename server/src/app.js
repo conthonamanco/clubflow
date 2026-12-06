@@ -1,5 +1,8 @@
-// Builds the Express app: shared middleware, the /api routes, then 404 and the error handler.
+// Builds the Express app: shared middleware, the /api routes, the built client, then 404 and the error handler.
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import express from 'express';
+import { serverRoot } from './config.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { requestLog } from './middleware/log.js';
 import { apiRouter } from './routes/index.js';
@@ -15,6 +18,9 @@ export function createApp({ log = false } = {}) {
   });
   app.use(express.json({ limit: '1mb' }));
   app.use('/api', apiRouter);
+  // The built front end (client/dist), on the same origin as /api, so no CORS is needed.
+  const dist = path.join(serverRoot, '..', 'client', 'dist');
+  if (existsSync(dist)) app.use(express.static(dist, { index: 'index.html' }));
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;
