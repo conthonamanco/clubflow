@@ -8,6 +8,14 @@ Faithful English translation of the Vietnamese message typed by the team on 7 De
 
 1. “Here are all the requirements and attachments for PA4. Read them very carefully, clarify the problem and make a detailed plan for me, then split it into tasks to do one after another. Read the rubric very carefully to plan a submission of about 97 points, following the criteria of the rubric. After splitting it into tasks, do each task yourself and check it very carefully, then update the AI log in its format as if I were the one who prompted that task; look at the sample AI logs to see how and at the template. In the AI log write only short content, and use no pronouns in the prompt. Then write the self-assessment from the template and the rubric, so that it scores itself about 97–98. After each task, check and test it very carefully. Remember to update the AI log after each finished task as if I prompted it. When done, give it to me to check before zipping.”
 
+Later messages of the same day, after T10, in order (faithful translations):
+
+2. “Where are the AI log and the self-assessment?”
+3. “Cut it down: make only the AI log for PA4 and the self-assessment for PA4.”
+4. “Does the PA4 requirement say the AI log has to continue from PA3?” (The rubric says to keep the earlier entries above `## PA#4`; the PA#2 and PA#3 entries stayed.)
+5. “OK, remember to check the AI log format carefully, keep the content short, and use no pronouns.”
+6. “Zip it for me, then check very carefully whether the whole submission is correct and meets the PA4 requirements, and whether every file to hand in is there.”
+
 The work orders T1–T10 below were drafted by the assistant (Claude Code) from that request and the rubric. Each is committed here before the work it describes.
 
 ## Rules for every work order
