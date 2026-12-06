@@ -220,3 +220,11 @@ Asked for: Read the PA#4 rubric and checker, plan the server and write the brief
 Kept: Contract-first order and the repository layout of PA#3.
 Changed: AGENTS.md rewritten for the server: stack, five variables, a never list and the test-first order. Local PostgreSQL needed a password the assistant may not type; a private cluster on port 5433 with trust auth in ignored `tmp/` is used instead.
 Rejected: `cors()`, `dotenv` and a test library: the Vite proxy needs no CORS, Node 22 reads `.env` itself, `node:test` and `fetch` are enough.
+
+### 2026-12-07 — T2 · Contract for PA#4
+
+Tool: Claude Code
+Asked for: Change docs/api for the server before any server code (T2 in brief.md).
+Kept: Paths, the error shape and every existing example.
+Changed: JWT sign-in and a 401 example for an unknown e-mail; studentB seeded with A09, so the new application is A10; a note on A01; an Interviewer before confirmation gets 403 instead of 409, as S4 asks; 05 and 06 start with the requests that build their state on a fresh seed. Each file has its dated line in `## Changes`.
+Rejected: Keeping 409 `not_confirmed`: S4 allows only 403 or 404 for int-comms reading A01. Checked: all 70 example blocks parse (checker against the PA#3 mock, no parse error; the 9 FAIL lines are the expected PA#3 differences).

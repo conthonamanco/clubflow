@@ -12,6 +12,61 @@ One interview date per campaign. The draft holds one row for each shortlisted ap
 | `Unassigned` | No assignment, or one that breaks a rule above. `reason` says which. |
 | `Conflict` | The time overlaps another row with the same applicant, interviewer or room. `reason` and `conflicts` name it, on both rows. Times that only touch do not overlap. |
 
+## State for this file
+
+From a fresh seed, the Executive screens the three undecided applications.
+
+Shortlist A01.
+
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "shortlisted", "note": ""}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A01", "status": "shortlisted", …}, "confirmed": false, "interviewsComplete": false}
+```
+
+Shortlist A02.
+
+```http
+PATCH /api/applications/A02/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "shortlisted", "note": ""}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A02", "status": "shortlisted", …}, "confirmed": false, "interviewsComplete": false}
+```
+
+Reject A09.
+
+```http
+PATCH /api/applications/A09/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "rejected", "note": ""}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A09", "status": "rejected", …}, "confirmed": false, "interviewsComplete": false}
+```
+
 ## GET /api/schedule
 
 **Roles:** Executive. No parameters.
@@ -353,3 +408,4 @@ Content-Type: application/json
 - 2026-11-30 — `generate` accepts any of the three durations and sets the campaign's, because step C8 chooses it on the scheduling screen.
 - 2026-11-30 — `reason` of a Conflict names the other application and what they share.
 - 2026-11-30 — Field and error tables, and 400/403/409 examples.
+- 2026-12-07 — PA#4: the file starts with the requests that build its state on a fresh seed: shortlist A01 and A02 and reject Student B's A09.

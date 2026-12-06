@@ -1,8 +1,8 @@
 # ClubFlow API
 
 - **Base path:** `/api`. The front end uses relative paths; a proxy forwards them to port 3001.
-- **Who is calling:** `Authorization: Bearer <token>`, with the token from `POST /api/auth/login`. The API reads the role from the token.
-- **Bodies:** JSON (`Content-Type: application/json`), except the application form, which is `multipart/form-data`. An endpoint with no body table takes no body. No endpoint takes query parameters.
+- **Who is calling:** `Authorization: Bearer <token>`, with the token from `POST /api/auth/login`: a JWT signed with HS256 that expires 8 hours after sign-in. The API reads the user and the role from the verified token only. A missing, expired, edited or wrongly signed token gets 401 `sign_in`. Public endpoints ignore the header.
+- **Bodies:** JSON (`Content-Type: application/json`), except the application form, which is `multipart/form-data`. An endpoint with no body table takes no body. No endpoint takes query parameters; a query string is ignored. A body field the table of its endpoint does not list is ignored and never stored.
 - **CSV exports** are made in the client from rows it already loaded, so they have no endpoint.
 
 ## One error shape
@@ -21,10 +21,14 @@
 | 403 | `forbidden`: the role, or the owner, is not allowed |
 | 404 | `not_found`: no such record or path |
 | 409 | The state does not allow it; each file lists its codes |
-| 413 | `too_large`: a JSON body over 1 MiB |
+| 413 | `too_large`: a JSON body over 1 MiB (a CV over 5 MiB is a 400 on `fields.cv`) |
 | 500 | `server_error` or, in the mock's error mode, `mock_error`; any endpoint |
 
-A token is checked first (401), then the role (403), the record (404), its owner (403), and last the state and the fields (409 or 400).
+A token is checked first (401), then the role (403), the record (404), its owner or assignment (403), and last the state and the fields (409 or 400).
+
+## Running the examples
+
+Each file of this folder runs on its own against a freshly seeded server (`npm run seed`, then `npm start` in `server/`). Where a file needs a state the seed does not have, its first examples create it through the API, and its `## Changes` says so. The seed and the server's clock follow `server/.env.example` (`APP_NOW=2026-11-18T09:00`).
 
 ## Endpoints
 
@@ -59,3 +63,4 @@ A token is checked first (401), then the role (403), the record (404), its owner
 - 2026-11-29 — Initial PA#3 contract, before any front-end code called it.
 - 2026-11-30 — `PATCH /api/schedule/rows/:id` replaced by `POST /api/schedule/check` (see 05-schedule.md).
 - 2026-11-30 — Status codes and error fields written as a table; the order of checks added.
+- 2026-12-07 — PA#4: the token is a JWT with an 8-hour expiry; unknown body fields and query strings are ignored; every file runs on a fresh seed of the server.

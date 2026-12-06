@@ -1,5 +1,105 @@
 # Assessments and results
 
+## State for this file
+
+From a fresh seed, the Executive screens the applications, generates the draft, closes applications and confirms the schedule.
+
+Shortlist A01.
+
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "shortlisted", "note": ""}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A01", "status": "shortlisted", …}, "confirmed": false, "interviewsComplete": false}
+```
+
+Shortlist A02.
+
+```http
+PATCH /api/applications/A02/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "shortlisted", "note": ""}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A02", "status": "shortlisted", …}, "confirmed": false, "interviewsComplete": false}
+```
+
+Reject A09.
+
+```http
+PATCH /api/applications/A09/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "rejected", "note": ""}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A09", "status": "rejected", …}, "confirmed": false, "interviewsComplete": false}
+```
+
+Generate the draft.
+
+```http
+POST /api/schedule/generate
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"date": "2026-11-24", "start": "09:00", "end": "10:20", "duration": 20}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule": {"date": "2026-11-24", "status": "draft", …}, "setup": {…}}
+```
+
+Close applications.
+
+```http
+POST /api/campaign/close
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"campaign": {…}, "confirmed": false, "accepting": false, "now": "2026-11-18T09:00"}
+```
+
+Confirm the schedule.
+
+```http
+POST /api/schedule/confirm
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule": {"date": "2026-11-24", "status": "confirmed", …}, "setup": {…}}
+```
+
 ## POST /api/schedule/complete
 
 **Roles:** Executive. Records that the confirmed interviews have taken place, which opens the assessments. No body. The mock also moves its clock past the last interview; a real server compares with the real time.
@@ -47,7 +147,7 @@ Content-Type: application/json
 | 401 | `sign_in` | No token, or an unknown token. |
 | 403 | `forbidden` | Not an interviewer, or the interview is assigned to another one. |
 | 404 | `not_found` | There is no application with this id. |
-| 409 | `not_confirmed` | An Interviewer asks before the schedule is confirmed (step C9). |
+| 403 | `not_confirmed` | An Interviewer asks before the schedule is confirmed (step C9): nothing is assigned yet. |
 | 409 | `assessment_unavailable` | The round is not complete, or the assessment was already submitted. |
 
 An empty form.
@@ -263,3 +363,4 @@ Content-Type: application/json
 
 - 2026-11-29 — Initial PA#3 contract, before any front-end code called it.
 - 2026-11-30 — An Interviewer acting before confirmation gets 409 `not_confirmed`, as in 04-applications.md. Field and error tables, and 400/403/409 examples.
+- 2026-12-07 — PA#4: the file starts with the requests that build its state on a fresh seed: screening, a generated draft, closed applications and a confirmed schedule. An Interviewer before confirmation gets 403 `not_confirmed`.
