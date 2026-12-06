@@ -200,3 +200,13 @@ Asked for: R7–R9 in brief.md and the full rehearsal.
 Kept: The four-mode script.
 Changed: “View published campaign” was 25 px tall at 360 px; the old check measured only some links, the new check measures all. `button[type=submit]` found nothing on sign-in; every button now states a type. Review and Applications links follow the brief's names.
 Rejected: Citing the project brief as a product owner post. Ran: 63 route checks, C1–C11, four modes, Nu (0 errors), 59/59 examples, 7 unit tests.
+
+## Repository layout for later milestones
+
+### 2026-12-07 — Arrange the repository for GitHub and PA#4–PA#5
+
+Tool: Claude Code
+Asked for: “Arrange this repository so I can push it to GitHub, laid out to carry on with PA3, PA4 and PA5, and suggest a name for the GitHub repository.” (English translation of the Vietnamese request)
+Kept: `client/`, `mock/`, `docs/api/` and the root documents where the graders look for them; history as it is.
+Changed: Tagged the submitted commits `pa2-submitted` and `pa3-submitted`. Moved course materials to `course/`, the checker to `tools/`, and PA#2 deliverables and evidence to `archive/pa2/`; updated the paths in `AGENTS.md`, `FRONTEND.md`, `.gitattributes` and `README.md`.
+Rejected: Moving the app into a `pa3/` folder per milestone: PA#4 must replace the mock without the front end changing, so there is one app that grows.
