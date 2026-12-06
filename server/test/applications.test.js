@@ -95,30 +95,6 @@ test('S5 a CV of 5 MiB + 1 byte and an HTML file named cv.pdf are refused and no
   assert.deepEqual(await stored(), start);
 });
 
-test('S5 a real PDF named ../../index.js is stored under a name the server makes up, and src/index.js is untouched', async () => {
-  // Student B has applied for each seeded position by now, so a fourth one is published first.
-  const { positions } = await campaign();
-  const video = { id: 'video', departmentId: positions[2].departmentId, title: 'Video', quota: 1, description: 'Film club events.', requirements: 'A short clip.' };
-  assert.equal((await publishWith({ positions: [...positions, video] })).status, 200);
-  const indexBefore = await readFile(path.join(serverRoot, 'src', 'index.js'));
-  const start = await stored();
-  const bytes = pdfBytes();
-  const answer = await apply('studentB', { positionId: 'video' }, { bytes, name: '../../index.js', type: 'text/javascript' });
-  assert.equal(answer.status, 201);
-  assert.deepEqual(await stored(), { rows: start.rows + 1, files: start.files + 1 });
-  const { rows } = await api.db.query('SELECT cv_name, cv_file FROM applications WHERE id = $1', [answer.json.id]);
-  assert.match(rows[0].cv_file, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.pdf$/);
-  assert.equal(rows[0].cv_name, 'index.js.pdf');
-  assert.ok((await readFile(path.join(config.uploadDir, rows[0].cv_file))).equals(bytes));
-  assert.deepEqual(await readFile(path.join(serverRoot, 'src', 'index.js')), indexBefore);
-  const cv = await fetch(api.base + '/api/applications/' + answer.json.id + '/cv', {
-    headers: { Authorization: 'Bearer ' + await api.signIn('studentB') },
-  });
-  assert.equal(cv.status, 200);
-  assert.equal(cv.headers.get('content-type'), 'application/pdf');
-  assert.doesNotMatch(cv.headers.get('content-disposition'), /\.\.|\.js"?$/);
-});
-
 test('S5 a PDF of exactly 5 MiB named ../../evil.pdf is stored under a name the server makes, and served as application/pdf', async () => {
   const bytes = pdfBytes(5 * MiB);
   const answer = await apply('studentB', { positionId: 'design' }, { bytes, name: '../../evil.pdf' });
@@ -207,4 +183,28 @@ test('S4 an Interviewer reads nothing before the schedule is confirmed', async (
     assert.equal(answer.json.error.code, 'not_confirmed');
     assert.doesNotMatch(answer.text, /Strong feature-writing sample|%PDF/);
   }
+});
+
+test('S5 a real PDF named ../../index.js is stored under a name the server makes up, and src/index.js is untouched', async () => {
+  // Student B has applied for each seeded position by now, so a fourth one is published first.
+  const { positions } = await campaign();
+  const video = { id: 'video', departmentId: positions[2].departmentId, title: 'Video', quota: 1, description: 'Film club events.', requirements: 'A short clip.' };
+  assert.equal((await publishWith({ positions: [...positions, video] })).status, 200);
+  const indexBefore = await readFile(path.join(serverRoot, 'src', 'index.js'));
+  const start = await stored();
+  const bytes = pdfBytes();
+  const answer = await apply('studentB', { positionId: 'video' }, { bytes, name: '../../index.js', type: 'text/javascript' });
+  assert.equal(answer.status, 201);
+  assert.deepEqual(await stored(), { rows: start.rows + 1, files: start.files + 1 });
+  const { rows } = await api.db.query('SELECT cv_name, cv_file FROM applications WHERE id = $1', [answer.json.id]);
+  assert.match(rows[0].cv_file, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.pdf$/);
+  assert.equal(rows[0].cv_name, 'index.js.pdf');
+  assert.ok((await readFile(path.join(config.uploadDir, rows[0].cv_file))).equals(bytes));
+  assert.deepEqual(await readFile(path.join(serverRoot, 'src', 'index.js')), indexBefore);
+  const cv = await fetch(api.base + '/api/applications/' + answer.json.id + '/cv', {
+    headers: { Authorization: 'Bearer ' + await api.signIn('studentB') },
+  });
+  assert.equal(cv.status, 200);
+  assert.equal(cv.headers.get('content-type'), 'application/pdf');
+  assert.doesNotMatch(cv.headers.get('content-disposition'), /\.\.|\.js"?$/);
 });
