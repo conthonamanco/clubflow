@@ -214,81 +214,71 @@ Rejected: Moving the app into a `pa3/` folder per milestone: PA#4 must replace t
 ## PA#4
 
 ### 2026-12-07 — T1 · Brief and rules file
-
-Tool: Claude Code
-Asked for: Read the PA#4 rubric and checker, plan the server and write the brief and rules file (brief.md, T1).
-Kept: Contract-first order and the repository layout of PA#3.
-Changed: AGENTS.md rewritten for the server: stack, five variables, a never list and the test-first order. Local PostgreSQL needed a password the assistant may not type; a private cluster on port 5433 with trust auth in ignored `tmp/` is used instead.
-Rejected: `cors()`, `dotenv` and a test library: the Vite proxy needs no CORS, Node 22 reads `.env` itself, `node:test` and `fetch` are enough.
+Tool: Claude Code.
+Asked for: Read the PA#4 rubric and checker, plan the server, write brief.md and the server rules in AGENTS.md.
+Kept: Contract-first order; PA#3 repository layout.
+Changed: AGENTS.md rewritten for the server: stack, five variables, never list, test-first order. Local PostgreSQL asked for a password; a private cluster on port 5433 in ignored `tmp/` used instead.
+Rejected: `cors()`, `dotenv`, a test library: no CORS needed behind the Vite proxy, Node 22 reads `.env`, `node:test` + `fetch` suffice.
 
 ### 2026-12-07 — T2 · Contract for PA#4
-
-Tool: Claude Code
-Asked for: Change docs/api for the server before any server code (T2 in brief.md).
-Kept: Paths, the error shape and every existing example.
-Changed: JWT sign-in and a 401 example for an unknown e-mail; studentB seeded with A09, so the new application is A10; a note on A01; an Interviewer before confirmation gets 403 instead of 409, as S4 asks; 05 and 06 start with the requests that build their state on a fresh seed. Each file has its dated line in `## Changes`.
-Rejected: Keeping 409 `not_confirmed`: S4 allows only 403 or 404 for int-comms reading A01. Checked: all 70 example blocks parse (checker against the PA#3 mock, no parse error; the 9 FAIL lines are the expected PA#3 differences).
+Tool: Claude Code.
+Asked for: Update docs/api for the server before any server code (T2).
+Kept: Paths, error shape, every existing example.
+Changed: JWT sign-in; Student B seeded with A09, so the new application is A10; screening note on A01; Interviewer before confirmation gets 403 instead of 409 (S4); files 05 and 06 build state from a fresh seed. Dated `## Changes` line in each file.
+Rejected: Keeping 409 `not_confirmed`: S4 allows only 403 or 404. Checked: all 70 example blocks parse.
 
 ### 2026-12-07 — T3 · Server skeleton, schema and seed
-
-Tool: Claude Code
-Asked for: Server skeleton with one environment module, the pool, schema.sql, a repeatable seed and one error handler (T3).
-Kept: The PA#3 seed story and the pure scheduling and validation rules of the mock, moved to `server/src/services/`.
-Changed: `npm test` first ran `node --test test/` and failed with “Cannot find module test”; the script now passes the glob `test/*.test.js`. SQL written in template literals in the seed became plain strings, so no query sits in a template string.
-Rejected: A fallback value for `JWT_SECRET`; `JWT_SECRET=` in `.env.example` is empty, so a copied file cannot start the server unconfigured. Checked: 4 tests pass (seed twice identical, 404 and 400 in the error shape); `npm run seed` twice; start without `JWT_SECRET` exits 1 with a message; `npm ci --ignore-scripts` lock has no install scripts.
+Tool: Claude Code.
+Asked for: Server skeleton with one config module, the pool, schema.sql, a repeatable seed and one error handler (T3).
+Kept: PA#3 seed story; mock scheduling and validation rules moved to `server/src/services/`.
+Changed: `npm test` failed with "Cannot find module test"; script now uses `test/*.test.js`. Seed SQL in template literals turned into plain strings.
+Rejected: A fallback for `JWT_SECRET`. Checked: 4 tests pass; seed twice gives the same state; start without `JWT_SECRET` exits 1 with a message.
 
 ### 2026-12-07 — T4 · Sign-in, JWT and S1–S3
-
-Tool: Claude Code
-Asked for: Tests first for the JWT (expiry, other secret, `alg: none`, edited payload, expired token, same answer for an unknown e-mail), S1 in the sign-in fields, S2 without `JWT_SECRET` and S3 from another origin; then `POST /api/auth/login` and the auth middleware (T4).
-Kept: The PA#3 sign-in messages and the 400 per field.
-Changed: The tests were committed red first (all failures were 404, no route). The S2 test starts the server with `PORT=0`, and `index.js` printed the configured port 0 instead of the real one; it now prints `server.address().port`. An unknown e-mail is compared against a fixed bcrypt hash, so it costs the same time as a wrong password. A token without `exp` is refused even when signed with the secret.
-Rejected: One `authenticate` on all of `/api`: an unknown path without a token would answer 401 instead of the 404 the structure test expects; the protected areas are listed by prefix instead. Checked: `npm test` 15/15 on `clubflow_test`; `git diff -- server/test docs/api` empty after the implementation.
+Tool: Claude Code.
+Asked for: Tests first for the JWT, S1 in the sign-in fields, S2 and S3; then login and the auth middleware (T4).
+Kept: PA#3 sign-in messages and 400 per field.
+Changed: Tests committed red first (404, no route). `index.js` printed port 0 under `PORT=0`; now prints the real port. Unknown e-mail compared with a fixed bcrypt hash, same timing as a wrong password. Token without `exp` refused.
+Rejected: One `authenticate` on all of `/api`: unknown paths would get 401 instead of 404 (structure test). Checked: `npm test` 15/15; `git diff -- server/test docs/api` empty after the code.
 
 ### 2026-12-07 — T5 · Campaign and setup
-
-Tool: Claude Code
-Asked for: Tests first for R1 and for a 400 per field on the campaign and setup bodies; then `GET /api/campaign`, the draft, publish and setup endpoints (T5).
-Kept: The PA#3 validation rules and messages, moved unchanged to `services/validation.js`.
-Changed: The R1 removal test assumed Design had no applications; the seed has two, so the test was red for the wrong reason after the code. Corrected in its own commit: a fourth position without applications is published, linked to Lan Chi, then removed. The contract lists Mai An before Lan Chi, an order no column held: `interviewers.sort` added to the schema and the seed. The draft is kept in `jsonb`, which reorders keys, so answers are rebuilt in the contract's key order.
-Rejected: Changing the expected order in the test or the contract. Checked: `npm test` 23/23; `git diff -- server/test docs/api` empty after the code; `checks/pa4/contract-each.mjs` passes 01, 02 and 03, each on a fresh seed.
+Tool: Claude Code.
+Asked for: Tests first for R1 and 400 per field; then the campaign, draft, publish and setup endpoints (T5).
+Kept: PA#3 validation rules and messages, in `services/validation.js`.
+Changed: R1 removal test assumed Design had no applications; the seed has two, so the test was red for the wrong reason. Fixed in a separate test commit with a fourth position. No column kept the interviewer order: `interviewers.sort` added. `jsonb` reorders keys; answers rebuilt in contract order.
+Rejected: Changing the expected order in the test or the contract. Checked: `npm test` 23/23; `git diff -- server/test docs/api` empty after the code; contract files 01–03 pass on a fresh seed.
 
 ### 2026-12-07 — T6 · Applications and uploads
-
-Tool: Claude Code
-Asked for: Tests first for R2, R3, S5 and the reading half of S4; then the list, `POST /api/applications` with multer, one application and its CV (T6).
-Kept: The PA#3 order of checks (position 404, duplicate 409, closed 409, then the fields) and its messages.
-Changed: The S4 own-list test checked ownership by the e-mail in the form, but R3's race requests send Student B's e-mail as Student A, and the form's e-mail is stored as given; the test now reads `owner_id` (own commit). The contract asks for a name ending in `.pdf`, so a PDF named `../../index.js` gets 400; a PDF named `../../evil.pdf` is stored as `<uuid>.pdf` with the display name `evil.pdf`. The campaign row is locked while an application is made, so two equal requests get 201 and 409 instead of both passing the duplicate check; the unique key still answers 409 if anything slips through.
-Rejected: Writing the CV with its own name, or before the row exists: the file is written last inside the transaction and removed if the transaction fails. Checked: `npm test` 32/32; `git diff -- server/test docs/api` empty after the code.
+Tool: Claude Code.
+Asked for: Tests first for R2, R3, S5 and the S4 reads; then the list, the upload, one application and the CV (T6).
+Kept: PA#3 check order (404, duplicate 409, closed 409, fields) and messages.
+Changed: S4 own-list test found the owner by the form e-mail, but R3 race requests send Student B's e-mail as Student A; test now reads `owner_id` (separate commit). Campaign row locked while applying: two equal requests give 201 and 409. A PDF named `../../index.js` refused with 400, as the contract then required a `.pdf` name.
+Rejected: Saving the CV under the sent name, or before the row exists. Checked: `npm test` 32/32; `git diff -- server/test docs/api` empty after the code.
 
 ### 2026-12-07 — T7 · Review and schedule
-
-Tool: Claude Code
-Asked for: Tests first for R4, R5, R6, R7 and S4 for Student A; then review, generate, check, save, close and confirm (T7).
-Kept: The PA#3 scheduling rules (`services/scheduling.js`), reasons and conflict wording; row statuses are computed when read, never stored.
-Changed: Before the first commit of the tests, the R5 check case put A09 at 09:00 with Mai An, who also holds A01 at 09:00; that is an interviewer overlap, so both rows would be Conflict and the test would not show the slot reason. A09 now goes to Lan Chi. The application queries were joined from a shared prefix with `+`; they are two full constant strings now, so no SQL is built from parts. The campaign row is locked in every state change, so a confirm and a review cannot interleave.
-Rejected: Storing row statuses: a review or a setup change would leave them stale. Checked: `npm test` 44/44; `git diff -- server/test docs/api` empty after the code; the checker passes 04 (19 examples) and 05 (17 examples), each on a fresh seed.
+Tool: Claude Code.
+Asked for: Tests first for R4–R7 and the S4 cases of Student A; then review, generate, check, save, close and confirm (T7).
+Kept: PA#3 scheduling rules, reasons and conflict wording; row statuses computed on read.
+Changed: Draft R5 test put A09 at 09:00 with Mai An, already holding A01: an interviewer conflict hiding the slot reason. A09 moved to Lan Chi before the first commit. Application queries joined with `+` turned into two constant strings. Campaign row locked on every state change.
+Rejected: Stored row statuses, stale after a review or setup change. Checked: `npm test` 44/44; `git diff -- server/test docs/api` empty after the code; contract files 04 and 05 pass.
 
 ### 2026-12-07 — T8 · Results
-
-Tool: Claude Code
+Tool: Claude Code.
 Asked for: Tests first for R8 and the rest of S4; then complete, assessment, decision, result and notifications (T8).
-Kept: The PA#3 order: the role, the record, the assignment, then the state (409) before the fields (400); messages unchanged.
-Changed: `complete` moves the server clock to the end of the last interview (`2026-11-24T10:20`), as 02-campaign.md says, instead of comparing with the real date; the clock stays in the database, so a restart keeps it. The assessment stores the interviewer from the token; an `interviewerId` in the body is ignored, and the test sends one to show it.
-Rejected: Sending the decision or a notification before the result is published. Checked: `npm test` 49/49; `git diff -- server/test docs/api` empty after the code; `checks/pa4/contract-each.mjs` passes all six files (70 examples, 23/23 endpoints, 0 FAIL), each on a fresh seed.
+Kept: PA#3 order: role, record, assignment, state (409), then fields (400).
+Changed: `complete` moves the stored server clock to the end of the last interview instead of using the real date. Interviewer read from the token; `interviewerId` in the body ignored (test sends one).
+Rejected: Decision or notification visible before publication. Checked: `npm test` 49/49; `git diff -- server/test docs/api` empty after the code; all 6 contract files pass (70 examples, 23/23 endpoints).
 
 ### 2026-12-07 — T9 · Contract and front end on the server
-
-Tool: Claude Code
-Asked for: Every contract file passing on a fresh seed, the PA#3 front end walked through C1–C11 on the server, data kept after a restart, and a 401 after a new `JWT_SECRET` (T9).
-Kept: The PA#3 client unchanged: relative `/api` paths, the 401 handling and the messages already fit the server, so `client/dist/` was not rebuilt.
-Changed: The server also sends `client/dist/` at `/`, so the walk needs no second server (test first). The walk found a real bug: stopping `npm start` left `node` on port 3001, and the next start crashed with a `TypeError`, because Express 5 passes a listen error to the callback; `index.js` now prints the port and exits 1 (test first). The first restart check was therefore not a restart; it was repeated after the old process was stopped. FRONTEND.md now runs on the server and uses A10 and Student B's A09.
-Rejected: Calling the restart check done after the first attempt. Checked: `checks/pa4/contract-each.mjs`: 6 files, 70 examples, 23/23 endpoints, 0 FAIL; `npm test` 51/51; C1–C11 walked in the browser (`checks/pa4/browser-walk.md`).
+Tool: Claude Code.
+Asked for: Every contract file on a fresh seed, C1–C11 from `client/dist/` on the server, a restart without seeding, a 401 after a new `JWT_SECRET` (T9).
+Kept: PA#3 client unchanged: relative `/api` paths, 401 handling.
+Changed: Server sends `client/dist/` at `/` (test first). Stopping `npm start` left `node` on port 3001; the next start crashed with a `TypeError`, since Express 5 passes listen errors to the callback. `index.js` now prints "port … is already in use" and exits 1 (test first). First restart check invalid; repeated after stopping the old process.
+Rejected: Counting the first restart check as done. Checked: 6 contract files, 0 FAIL; `npm test` 51/51; walk in `checks/pa4/browser-walk.md`.
 
 ### 2026-12-07 — T10 · BACKEND.md, rehearsal and self-assessment
-
-Tool: Claude Code
-Asked for: BACKEND.md with the nine sections and a check for each of R1–R8 and S1–S5, a clean-copy run as the graders run it, the history searched for secrets, the self-assessment (T10).
-Kept: The checks reuse the contract's example format, so `tools/contract-check.mjs` can send them; `checks/pa4/backend-checks.mjs` runs each one on a fresh seed and a restarted server.
-Changed: Writing the S5 check against the rubric showed a mistake from T6: a real PDF named `../../index.js` was refused with 400 because its name did not end in `.pdf`, but the rubric says it must be stored under a server-made name and that only the content decides. The T6 test had asserted that 400. Fixed in order: contract (`9fe9766`, line in `## Changes`), red test (`3b9c7dc`), code (`8b8e778`); `cvName` keeps the last part of the name and ends in `.pdf`. The first `npm test` then failed in `S4 an Applicant sees only their own applications…`: the new S5 test had given Student B a fourth application before that list test ran. The new test was moved to the end of its file in its own commit (`34f8cde`) with no assertion changed. Most test names in the first draft of the BACKEND.md table were written from memory and did not match `server/test/`; they were replaced with the real names, and the runner now checks every name in the table against `server/test/`, and all 35 exist.
-Rejected: Loosening the S4 list test to accept A12. The old S5 assertion is not weakened silently: the rule changed, and the contract and this entry say so. Checked: after each step `git diff -- server/test docs/api` showed only the commits named above; clean copy (`checks/pa4/rehearsal.md`): `npm ci --ignore-scripts`, `npm test` 52/52 on an empty database, seed twice gives the same state, start in 0.5 s, 6 contract files and 13 BACKEND.md checks with 0 FAIL, `vite preview` forwards `/api`, no secret in `git log --all -p`.
+Tool: Claude Code.
+Asked for: BACKEND.md with nine sections and a check per R1–R8 and S1–S5, a clean-copy rehearsal, a history scan and the self-assessment (T10).
+Kept: Checks in contract example format; `checks/pa4/backend-checks.mjs` sends each check on a fresh seed and server.
+Changed: S5 check against the rubric exposed the T6 refusal: a real PDF named `../../index.js` must be stored under a server-made name. Fixed as contract `9fe9766`, red test `3b9c7dc`, code `8b8e778`. New S5 test broke the S4 own-list test (extra application for Student B); test moved to the end of the file, no assertion changed (`34f8cde`). Test names in the first BACKEND.md draft written from memory; replaced with real names, runner now checks all 35.
+Rejected: Loosening the S4 list test to accept A12. Checked: `git diff -- server/test docs/api` after each step; clean copy (`checks/pa4/rehearsal.md`): `npm test` 52/52, seed twice same state, 6 contract files and 13 checks with 0 FAIL, no secret in history.
