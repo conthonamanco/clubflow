@@ -4,6 +4,7 @@ import { requireRole } from '../middleware/auth.js';
 import { fail, jsonBody, missing, validate } from '../middleware/errors.js';
 import { pool, transaction } from '../db/pool.js';
 import * as store from '../db/campaign.js';
+import { closeApplications } from '../db/schedule.js';
 import { campaignErrors, setupErrors } from '../services/validation.js';
 
 export const campaignRouter = Router();
@@ -61,6 +62,19 @@ campaignRouter.post('/publish', async (req, res) => {
     const draft = draftFrom(body);
     await store.publish(db, draft);
     return draftAnswer(await store.loadState(db), draft);
+  });
+  res.json(answer);
+});
+
+// Closes applications now: the published closesAt (and the draft's) becomes the server's clock.
+campaignRouter.post('/close', async (req, res) => {
+  const answer = await transaction(async (db) => {
+    const state = await store.loadState(db, { lock: true });
+    locked(state);
+    if (!state.accepting) fail(409, 'closed', 'Applications are already closed.');
+    await closeApplications(db, state.now);
+    const closed = await store.loadState(db);
+    return draftAnswer(closed, closed.row.draft);
   });
   res.json(answer);
 });

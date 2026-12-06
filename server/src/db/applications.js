@@ -3,18 +3,19 @@
 import { pool } from './pool.js';
 import { campaignId } from './campaign.js';
 
-const select = 'SELECT a.id, a.position_id, p.title AS position, a.owner_id, a.student_id, a.name, a.email, a.statement, a.slots, a.cv_name, a.cv_file, a.submitted_at, a.status, a.note, a.decision, a.result, s.status AS schedule_status, s.date AS schedule_date, s.duration AS schedule_duration, r.start_time, r.interviewer_id, r.room_id, iu.name AS interviewer_name, rm.name AS room_name, asm.rating, asm.feedback FROM applications a JOIN positions p ON p.campaign_id = a.campaign_id AND p.id = a.position_id LEFT JOIN schedules s ON s.campaign_id = a.campaign_id LEFT JOIN schedule_rows r ON r.application_id = a.id LEFT JOIN users iu ON iu.id = r.interviewer_id LEFT JOIN rooms rm ON rm.id = r.room_id LEFT JOIN assessments asm ON asm.application_id = a.id';
+const listSql = 'SELECT a.id, a.position_id, p.title AS position, a.owner_id, a.student_id, a.name, a.email, a.statement, a.slots, a.cv_name, a.cv_file, a.submitted_at, a.status, a.note, a.decision, a.result, s.status AS schedule_status, s.date AS schedule_date, s.duration AS schedule_duration, r.start_time, r.interviewer_id, r.room_id, iu.name AS interviewer_name, rm.name AS room_name, asm.rating, asm.feedback FROM applications a JOIN positions p ON p.campaign_id = a.campaign_id AND p.id = a.position_id LEFT JOIN schedules s ON s.campaign_id = a.campaign_id LEFT JOIN schedule_rows r ON r.application_id = a.id LEFT JOIN users iu ON iu.id = r.interviewer_id LEFT JOIN rooms rm ON rm.id = r.room_id LEFT JOIN assessments asm ON asm.application_id = a.id WHERE a.campaign_id = $1 AND ($2::text IS NULL OR a.owner_id = $2) AND ($3::text IS NULL OR (s.status = $4 AND r.interviewer_id = $3)) ORDER BY length(a.id), a.id';
+
+const oneSql = 'SELECT a.id, a.position_id, p.title AS position, a.owner_id, a.student_id, a.name, a.email, a.statement, a.slots, a.cv_name, a.cv_file, a.submitted_at, a.status, a.note, a.decision, a.result, s.status AS schedule_status, s.date AS schedule_date, s.duration AS schedule_duration, r.start_time, r.interviewer_id, r.room_id, iu.name AS interviewer_name, rm.name AS room_name, asm.rating, asm.feedback FROM applications a JOIN positions p ON p.campaign_id = a.campaign_id AND p.id = a.position_id LEFT JOIN schedules s ON s.campaign_id = a.campaign_id LEFT JOIN schedule_rows r ON r.application_id = a.id LEFT JOIN users iu ON iu.id = r.interviewer_id LEFT JOIN rooms rm ON rm.id = r.room_id LEFT JOIN assessments asm ON asm.application_id = a.id WHERE a.campaign_id = $1 AND a.id = $2';
 
 // `ownerId` and `interviewerId` narrow the list; null means no filter. An Interviewer only gets
 // applications assigned to them in a confirmed schedule.
 export async function listApplications(db = pool, { ownerId = null, interviewerId = null } = {}) {
-  const { rows } = await db.query(select + ' WHERE a.campaign_id = $1 AND ($2::text IS NULL OR a.owner_id = $2) AND ($3::text IS NULL OR (s.status = $4 AND r.interviewer_id = $3)) ORDER BY length(a.id), a.id',
-    [campaignId, ownerId, interviewerId, 'confirmed']);
+  const { rows } = await db.query(listSql, [campaignId, ownerId, interviewerId, 'confirmed']);
   return rows;
 }
 
 export async function getApplication(db, id) {
-  const { rows } = await db.query(select + ' WHERE a.campaign_id = $1 AND a.id = $2', [campaignId, id]);
+  const { rows } = await db.query(oneSql, [campaignId, id]);
   return rows[0] ?? null;
 }
 
@@ -38,4 +39,10 @@ export async function insertApplication(db, app) {
   await db.query('INSERT INTO applications (id, campaign_id, position_id, owner_id, student_id, name, email, statement, slots, cv_name, cv_file, submitted_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)',
     [app.id, campaignId, app.positionId, app.ownerId, app.studentId, app.name, app.email, app.statement, app.slots,
       app.cvName, app.cvFile, app.submittedAt]);
+}
+
+// One application only: the id in the WHERE clause comes from the path.
+export async function reviewApplication(db, id, status, note) {
+  await db.query('UPDATE applications SET status = COALESCE($3, status), note = $4 WHERE campaign_id = $1 AND id = $2',
+    [campaignId, id, status, note]);
 }
