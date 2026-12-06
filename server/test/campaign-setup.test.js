@@ -83,16 +83,20 @@ test('R1 publish refuses to remove a position that has applications, and allows 
   assert.deepEqual(refused.json.error.fields, { positions: 'Keep positions that already have applications.' });
   assert.ok((await api.call('GET', '/api/campaign')).json.campaign.positions.some((position) => position.id === 'comms'));
 
-  const { rows } = await api.db.query('SELECT count(*)::int AS n FROM applications WHERE position_id = $1', ['design']);
+  // Every seeded position has applications, so a fourth one (no applications) is published, used, then removed.
+  const withVideo = campaignBody();
+  withVideo.positions.push({ id: 'video', departmentId: 'creative', title: 'Video', quota: 1, description: 'Film club events.', requirements: 'A short clip.' });
+  assert.equal((await api.call('POST', '/api/campaign/publish', { as: 'exec', body: withVideo })).status, 200);
+  const linked = setupBody();
+  linked.interviewers[1].positionIds = ['comms', 'design', 'video'];
+  assert.equal((await api.call('PUT', '/api/setup', { as: 'exec', body: linked })).status, 200);
+  const { rows } = await api.db.query('SELECT count(*)::int AS n FROM applications WHERE position_id = $1', ['video']);
   assert.equal(rows[0].n, 0);
-  const withoutDesign = campaignBody();
-  withoutDesign.positions.pop();
-  const ok = await api.call('POST', '/api/campaign/publish', { as: 'exec', body: withoutDesign });
+  const ok = await api.call('POST', '/api/campaign/publish', { as: 'exec', body: campaignBody() });
   assert.equal(ok.status, 200);
-  assert.deepEqual((await api.call('GET', '/api/campaign')).json.campaign.positions.map((position) => position.id), ['content', 'comms']);
+  assert.deepEqual((await api.call('GET', '/api/campaign')).json.campaign.positions.map((position) => position.id), ['content', 'comms', 'design']);
   const setup = await api.call('GET', '/api/setup', { as: 'exec' });
-  assert.deepEqual(setup.json.setup.interviewers.find((person) => person.id === 'u-comms').positionIds, ['comms']);
-  assert.equal((await api.call('POST', '/api/campaign/publish', { as: 'exec', body: campaignBody() })).status, 200);
+  assert.deepEqual(setup.json.setup.interviewers.find((person) => person.id === 'u-comms').positionIds, ['comms', 'design']);
   assert.equal((await api.call('PUT', '/api/setup', { as: 'exec', body: setupBody() })).status, 200);
 });
 
