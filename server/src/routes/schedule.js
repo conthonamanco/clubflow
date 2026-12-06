@@ -120,3 +120,15 @@ scheduleRouter.post('/confirm', async (req, res) => {
   });
   res.json(result);
 });
+
+scheduleRouter.post('/complete', async (req, res) => {
+  await transaction(async (db) => {
+    const state = await loadState(db, { lock: true });
+    const schedule = await store.loadSchedule(db);
+    if (!state.confirmed || state.interviewsComplete) {
+      fail(409, 'completion_unavailable', 'Confirm the schedule before marking interviews complete.');
+    }
+    await store.completeInterviews(db, schedule.date + 'T' + schedule.end);
+  });
+  res.json({ completed: true });
+});

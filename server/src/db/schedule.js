@@ -50,3 +50,8 @@ export async function closeApplications(db, now) {
   await db.query("UPDATE campaigns SET closed = true, closes_at = $2, draft = jsonb_set(draft, '{closesAt}', to_jsonb($2::text)) WHERE id = $1",
     [campaignId, now]);
 }
+
+// The interviews have taken place: assessments open, and the clock moves past the last interview.
+export async function completeInterviews(db, clock) {
+  await db.query('UPDATE campaigns SET interviews_complete = true, clock = $2 WHERE id = $1', [campaignId, clock]);
+}

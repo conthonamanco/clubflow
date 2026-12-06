@@ -268,3 +268,11 @@ Asked for: Tests first for R4, R5, R6, R7 and S4 for Student A; then review, gen
 Kept: The PA#3 scheduling rules (`services/scheduling.js`), reasons and conflict wording; row statuses are computed when read, never stored.
 Changed: Before the first commit of the tests, the R5 check case put A09 at 09:00 with Mai An, who also holds A01 at 09:00; that is an interviewer overlap, so both rows would be Conflict and the test would not show the slot reason. A09 now goes to Lan Chi. The application queries were joined from a shared prefix with `+`; they are two full constant strings now, so no SQL is built from parts. The campaign row is locked in every state change, so a confirm and a review cannot interleave.
 Rejected: Storing row statuses: a review or a setup change would leave them stale. Checked: `npm test` 44/44; `git diff -- server/test docs/api` empty after the code; the checker passes 04 (19 examples) and 05 (17 examples), each on a fresh seed.
+
+### 2026-12-07 — T8 · Results
+
+Tool: Claude Code
+Asked for: Tests first for R8 and the rest of S4; then complete, assessment, decision, result and notifications (T8).
+Kept: The PA#3 order: the role, the record, the assignment, then the state (409) before the fields (400); messages unchanged.
+Changed: `complete` moves the server clock to the end of the last interview (`2026-11-24T10:20`), as 02-campaign.md says, instead of comparing with the real date; the clock stays in the database, so a restart keeps it. The assessment stores the interviewer from the token; an `interviewerId` in the body is ignored, and the test sends one to show it.
+Rejected: Sending the decision or a notification before the result is published. Checked: `npm test` 49/49; `git diff -- server/test docs/api` empty after the code; `checks/pa4/contract-each.mjs` passes all six files (70 examples, 23/23 endpoints, 0 FAIL), each on a fresh seed.

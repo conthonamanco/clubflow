@@ -4,6 +4,7 @@ import { authenticate } from '../middleware/auth.js';
 import { authRouter } from './auth.js';
 import { applicationsRouter } from './applications.js';
 import { campaignRouter, setupRouter } from './campaign.js';
+import { notificationsRouter } from './notifications.js';
 import { scheduleRouter } from './schedule.js';
 
 export const apiRouter = Router();
@@ -15,3 +16,4 @@ apiRouter.use('/campaign', campaignRouter);
 apiRouter.use('/setup', setupRouter);
 apiRouter.use('/applications', applicationsRouter);
 apiRouter.use('/schedule', scheduleRouter);
+apiRouter.use('/notifications', notificationsRouter);

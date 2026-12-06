@@ -46,3 +46,24 @@ export async function reviewApplication(db, id, status, note) {
   await db.query('UPDATE applications SET status = COALESCE($3, status), note = $4 WHERE campaign_id = $1 AND id = $2',
     [campaignId, id, status, note]);
 }
+
+export async function insertAssessment(db, id, interviewerId, rating, feedback) {
+  await db.query('INSERT INTO assessments (application_id, interviewer_id, rating, feedback) VALUES ($1, $2, $3, $4)',
+    [id, interviewerId, rating, feedback]);
+}
+
+export async function saveDecision(db, id, decision) {
+  await db.query('UPDATE applications SET decision = $3 WHERE campaign_id = $1 AND id = $2', [campaignId, id, decision]);
+}
+
+// Publishes the saved decision of one application and tells its owner.
+export async function publishResult(db, row) {
+  await db.query('UPDATE applications SET result = decision WHERE campaign_id = $1 AND id = $2', [campaignId, row.id]);
+  await db.query('INSERT INTO notifications (id, application_id, user_id, result, message) VALUES ($1, $2, $3, $4, $5)',
+    ['N-' + row.id, row.id, row.owner_id, row.decision, row.position + ': ' + row.decision]);
+}
+
+export async function notificationsFor(db, userId) {
+  const { rows } = await db.query('SELECT id, application_id, result, message FROM notifications WHERE user_id = $1 ORDER BY length(id), id', [userId]);
+  return rows.map((row) => ({ id: row.id, applicationId: row.application_id, result: row.result, message: row.message }));
+}
