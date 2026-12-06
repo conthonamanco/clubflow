@@ -1,0 +1,37 @@
+# Test history checks (rubric criterion 7)
+
+## Written first
+
+PASS  R1: first in 4a82e86 (server/test/campaign-setup.test.js, "test(server): R1 publish rules, draft and setup 400 per field, roles (T5, red)"): 3 of 3 R1 test(s) fail there
+PASS  R2: first in 527dbcd (server/test/applications.test.js, "test(server): R2, R3, S5 and S4 reading tests for applications and CVs (T6, red)"): 3 of 3 R2 test(s) fail there
+PASS  R3: first in 527dbcd (server/test/applications.test.js, "test(server): R2, R3, S5 and S4 reading tests for applications and CVs (T6, red)"): 1 of 1 R3 test(s) fail there
+PASS  R4: first in b5cad30 (server/test/schedule.test.js, "test(server): R4 review, R5 draft schedule, R6 conflicts, R7 confirmation and lock, S4 for Student A and interviewers (T7, red)"): 2 of 2 R4 test(s) fail there
+PASS  R5: first in b5cad30 (server/test/schedule.test.js, "test(server): R4 review, R5 draft schedule, R6 conflicts, R7 confirmation and lock, S4 for Student A and interviewers (T7, red)"): 4 of 4 R5 test(s) fail there
+PASS  R6: first in b5cad30 (server/test/schedule.test.js, "test(server): R4 review, R5 draft schedule, R6 conflicts, R7 confirmation and lock, S4 for Student A and interviewers (T7, red)"): 2 of 2 R6 test(s) fail there
+PASS  R7: first in b5cad30 (server/test/schedule.test.js, "test(server): R4 review, R5 draft schedule, R6 conflicts, R7 confirmation and lock, S4 for Student A and interviewers (T7, red)"): 2 of 2 R7 test(s) fail there
+PASS  R8: first in d8c64b8 (server/test/results.test.js, "test(server): R8 assessment, decision, result and notifications, S4 for notes and notifications (T8, red)"): 4 of 4 R8 test(s) fail there
+PASS  S1: first in b64db66 (server/test/security-s1-s3.test.js, "test(server): JWT sign-in tests and S1-S3 tests, red before the auth route (T4)"): 1 of 2 S1 test(s) fail there
+PASS  S2: first in b64db66 (server/test/security-s1-s3.test.js, "test(server): JWT sign-in tests and S1-S3 tests, red before the auth route (T4)"): 1 of 2 S2 test(s) fail there
+PASS  S3: first in b64db66 (server/test/security-s1-s3.test.js, "test(server): JWT sign-in tests and S1-S3 tests, red before the auth route (T4)"): 1 of 1 S3 test(s) fail there
+PASS  S4: first in 527dbcd (server/test/applications.test.js, "test(server): R2, R3, S5 and S4 reading tests for applications and CVs (T6, red)"): 3 of 3 S4 test(s) fail there
+PASS  S5: first in 527dbcd (server/test/applications.test.js, "test(server): R2, R3, S5 and S4 reading tests for applications and CVs (T6, red)"): 2 of 2 S5 test(s) fail there
+
+## Not weakened: each test file as first committed, run against the current code
+
+DIFF  server/test/applications.test.js as of 527dbcd: 6 pass, 3 fail
+        fails now: S5 a CV of 5 MiB + 1 byte, an HTML file named cv.pdf and a PDF named ../../index.js are refused and nothing is written
+          why: rule changed: a real PDF named ../../index.js is now stored (docs/api/04-applications.md Changes 2026-12-07, contract 9fe9766, AI-LOG T10)
+        fails now: S5 a PDF of exactly 5 MiB named ../../evil.pdf is stored under a name the server makes, and served as application/pdf
+          why: follows from the line above: the ../../index.js upload is now stored as the Design application of Student B, so this second Design application gets 409 duplicate
+        fails now: S4 an Applicant sees only their own applications, without the note, the decision or the assessment
+          why: test fault: ownership read from the form e-mail, which R3 sends as Student B; fixed to read owner_id in a separate commit (AI-LOG T6)
+PASS  server/test/auth.test.js as of b64db66: 6 pass, 0 fail
+DIFF  server/test/campaign-setup.test.js as of 4a82e86: 7 pass, 1 fail
+        fails now: R1 publish refuses to remove a position that has applications, and allows removing one that has none
+          why: test fault: assumed Design had no applications, while the seed (contract T2) gives Design two; fixed with a fourth position in a separate commit (AI-LOG T5)
+PASS  server/test/frontend.test.js as of b17b271: 1 pass, 0 fail
+PASS  server/test/results.test.js as of d8c64b8: 5 pass, 0 fail
+PASS  server/test/schedule.test.js as of b5cad30: 12 pass, 0 fail
+PASS  server/test/security-s1-s3.test.js as of b64db66: 5 pass, 0 fail
+PASS  server/test/startup.test.js as of 7f54105: 1 pass, 0 fail
+PASS  server/test/structure.test.js as of 2bbec96: 4 pass, 0 fail
