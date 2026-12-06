@@ -50,8 +50,11 @@ applicationsRouter.get('/', async (req, res) => {
   });
 });
 
-// The display name of an uploaded file: its last path part only. It is never used as a path.
-const displayName = (name) => String(name).split(/[\\/]/).pop().slice(-200) || 'cv.pdf';
+// The display name of an uploaded file: its last path part only, ending in .pdf. It is never used as a path.
+function displayName(name) {
+  const last = String(name).split(/[\\/]/).pop().slice(-196) || 'cv';
+  return /\.pdf$/i.test(last) ? last : last + '.pdf';
+}
 
 function fieldErrors(data, file, clubSlots) {
   const fields = {};
@@ -65,7 +68,8 @@ function fieldErrors(data, file, clubSlots) {
   let slots = null;
   try { slots = typeof data.slots === 'string' ? JSON.parse(data.slots) : null; } catch { slots = null; }
   if (!uniqueList(slots, 96, (time) => clubSlots.includes(time)) || !slots.length) fields.slots = 'Choose at least one club slot.';
-  const isPdf = file && /\.pdf$/i.test(file.originalname) && file.size <= maxCvBytes &&
+  // Only the content and the size decide: the name and the declared type are not trusted.
+  const isPdf = file && file.size <= maxCvBytes &&
     file.buffer.subarray(0, 5).toString('latin1') === '%PDF-';
   if (!isPdf) fields.cv = cvMessage;
   return { fields, slots };
