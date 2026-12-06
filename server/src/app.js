@@ -5,6 +5,7 @@ import express from 'express';
 import { serverRoot } from './config.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { requestLog } from './middleware/log.js';
+import { rejectNullCharacters } from './middleware/text.js';
 import { apiRouter } from './routes/index.js';
 
 export function createApp({ log = false } = {}) {
@@ -17,6 +18,7 @@ export function createApp({ log = false } = {}) {
     next();
   });
   app.use(express.json({ limit: '1mb' }));
+  app.use(rejectNullCharacters);
   app.use('/api', apiRouter);
   // The built front end (client/dist), on the same origin as /api, so no CORS is needed.
   const dist = path.join(serverRoot, '..', 'client', 'dist');
