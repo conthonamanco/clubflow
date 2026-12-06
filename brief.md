@@ -1,98 +1,34 @@
-# PA#3 implementation brief
+# PA#4 implementation brief
 
-## Team requests
+The PA#3 brief is in the history (tag `pa3-submitted`).
 
-English translations of the actual requests, in order.
+## Team request
 
-1. “Read Task.txt first to understand PA#3. Then read the project brief, checker, checker README, rubric, AI log template and self-assessment template before I ask you to carry out any work. Consult PA4 if you need more information.”
-2. “Now that you understand PA#3, prepare a plan for an agent to follow with a target of more than 95 out of 100. Write it in AGENTS.md.”
-3. “Now carry out the work planned in AGENTS.md. Ask me if there is a decision I need to make.”
+Faithful English translation of the Vietnamese message typed by the team on 7 December 2026, with the PA#4 rubric, the Classroom post and `contract-check.mjs` attached (stored in `course/pa4/` and `tools/`):
 
-## Implementation instructions supplied to Codex
+1. “Here are all the requirements and attachments for PA4. Read them very carefully, clarify the problem and make a detailed plan for me, then split it into tasks to do one after another. Read the rubric very carefully to plan a submission of about 97 points, following the criteria of the rubric. After splitting it into tasks, do each task yourself and check it very carefully, then update the AI log in its format as if I were the one who prompted that task; look at the sample AI logs to see how and at the template. In the AI log write only short content, and use no pronouns in the prompt. Then write the self-assessment from the template and the rubric, so that it scores itself about 97–98. After each task, check and test it very carefully. Remember to update the AI log after each finished task as if I prompted it. When done, give it to me to check before zipping.”
 
-The third request incorporates AGENTS.md. It covers C1–C11 and sets the
-repository, React Router, form and CSS choices. Use only endpoints defined in
-docs/api. Raise missing endpoints before using them. Keep contract and mock
-implementation in separate checkpoints before UI work. Use relative /api
-paths, keep data in the API and add loading, empty and retry states. Check all
-four modes, direct URLs, the full browser walk, rendered HTML and all three
-widths. Ask the team before a dependency beyond those in the plan.
+The work orders T1–T10 below were drafted by the assistant (Claude Code) from that request and the rubric. Each is committed here before the work it describes.
 
-The individual implementation commits break down request 3.
+## Rules for every work order
 
-## Round 2 — review and correction (30 November 2026, Claude Code)
+- `docs/api/` is the specification. Implement every endpoint in its table exactly as its examples show. When the server needs something different, stop: change the contract first, in its own commit, with a dated line in `## Changes`.
+- The rules R1–R8 and the flaws S1–S5 of the rubric are constraints on every endpoint, enforced on the server for requests sent straight to the API.
+- Order: the test first, named with its id (`R3 …`), sending real HTTP requests and including the request that must succeed; run it and see it fail for the right reason; commit it. Then the code, in its own commit. Never change a test, the contract or the seed to make something pass — stop and say so. Read `git diff -- server/test` after every implementation step.
+- Stack: Express 5, PostgreSQL 17 through `pg` and `DATABASE_URL` only, `jsonwebtoken`, `bcryptjs`, `multer`, `node:test`. No package with an install script; no other package without asking the team.
+- Variables, all in `server/.env.example`: `PORT`, `DATABASE_URL`, `JWT_SECRET`, `UPLOAD_DIR`, `APP_NOW`. No secret or fallback in code; no `cors()`.
+- The client keeps relative `/api` paths and gets no new dependency.
+- Done is checked with `npm ci --ignore-scripts`, `npm test` on an empty database, `npm run seed` twice, every contract file on a fresh seed with `tools/contract-check.mjs`, every check of `BACKEND.md`, and the C1–C11 walk from `client/dist/`.
 
-The requests below are faithful English translations of the Vietnamese messages
-the team typed. Work orders R1–R7 were drafted by the assistant from its own
-review, shown to the team as a plan, and approved with request 5 before any code
-was changed. They are committed before the work they describe.
+## Work orders
 
-4. “Read the assignment image, the final project brief, the checker and its
-   README, and the rubric carefully. Then read the whole repository my teammate
-   made and judge it against the criteria. I want 99–100, so analyse what is done
-   well and what is not finished. If it is not there yet, write a detailed plan.”
-5. “Start fixing.” (approval of the plan below. The team also answered that the
-   commits are made under Võ Nguyên Khoa's name.)
-
-### Rules for every work order
-
-- `docs/api/` is the thing to follow. Call only the endpoints in its table. When
-  one is missing or ambiguous, stop and say so; do not work around it in the UI.
-- UI work orders (R3–R7) must not edit `docs/api/` or `mock/`. Read
-  `git diff -- docs/api mock` after each one and reject any change there. Only R1
-  may change the contract and only R2 the mock, each with a dated `## Changes` line.
-- Relative `/api` paths only. No host name in browser code.
-- No data written into components: every name, row and count on a main-flow
-  screen comes from an API answer, so `empty` mode shows 0 and an empty message.
-- Every data screen has a loading state, an error with Retry, and an empty state.
-- React 19, Vite, React Router `HashRouter`, plain CSS, controlled React forms.
-  No new dependency without asking the team.
-- Semantic and responsive rules of PA#2: landmarks, one `h1`, no skipped heading
-  level, `<a href>` to move and `<button>` to act, a visible label on every input,
-  no horizontal page scroll at 360, 768 and 1280 px, wide tables scroll in their own
-  wrapper, standalone controls at least 44 px tall at 360 px.
-- Done means: the named steps work through links and buttons, every route in
-  `FRONTEND.md` opens directly (also in a new tab and after reload), the four mock
-  modes behave, the three widths hold, and the checker prints 0 FAIL on a fresh mock.
-
-### Work orders
-
-- **R1 · Contract.** Write each endpoint's body as a field table (type, required,
-  limits) and list every error with its meaning; add 401, 403, 404 and 409 examples.
-  Decide: publishing needs a closing time after the API's current time; `review` may
-  save a note without a decision; `generate` sets the campaign's duration; row edits
-  stay unsaved until Save Changes, and `GET /api/schedule` returns the saved draft;
-  an interviewer opening an interview before confirmation gets 409.
-- **R2 · Mock and seed.** Answer R1 exactly. Seed enough already-screened
-  applications for search, sort and pagination, a third position Student A has not
-  applied for, and an applicant free at one time only so Unassigned is reachable.
-  Keep A01 and A02 as the only undecided applications.
-- **R3 · Routing and session (C2).** A route opened in a new tab must stay signed in.
-  Remove the `/sign-out` route: opening a URL must not sign anyone out. Sign-out is a
-  button that does not leave a return path behind. Unknown server paths show Not found.
-- **R4 · Forms (C2–C5).** Clear a field's message when that field changes, focus the
-  first invalid field, describe every checkbox by its group's message, attach list-level
-  messages, and reject a closing time that is already past.
-- **R5 · Application review (C7).** Save note as its own action, warn before losing an
-  unsaved note, move focus to the drawer when it opens.
-- **R6 · Scheduling (C8–C9).** Duration is chosen on this screen. Show unsaved changes.
-  Name the blocking applications in the confirmation summary, offer closing applications
-  there, and compute every count from the rows, also after confirmation.
-- **R7 · Remaining screens (C10, all).** Explain an interview opened before confirmation
-  and bring every standalone link to 44 px at 360 px.
-
-6. The team sent a Drive link when asked for product owner posts. It is the final
-   project brief already in this repository, so no post is cited.
-
-- **R8 · Names the brief uses (C3, C7).** Each row of the review list gets a link named
-  Review that opens the drawer, and the campaign screen a link named Applications. The
-  rules above apply; only `client/` changes.
-
-7. “Check the rubric criteria again: is it enough for 98–99?” The recheck found that no
-   submit button carried `type="submit"`.
-
-- **R9 · Explicit button types (all forms).** Every button states `submit` or `button`.
-  Only `client/` changes.
-
-8. “Then edit it to reach 97, and self-assess 97.” Only the self-assessment changes; the
-   team chose the total after being told the expected range.
+- **T1 · Brief and rules file.** This file and `AGENTS.md` for the server: stack, variables, never list, order of work, how done is checked.
+- **T2 · Contract for PA#4.** JWT sign-in; studentB starts with an application (A09), so new ids move on by one; the seed note on A01; an interviewer outside a confirmed assignment gets 403; each file states the requests that build its state from a fresh seed; unknown fields are ignored.
+- **T3 · Server skeleton.** `server/` with the environment module, the pool, `db/schema.sql`, `npm run seed` (same state on an empty and a seeded database), one error handler, 404 for unknown paths, 400 for broken JSON, the test helper.
+- **T4 · Sign-in and the first flaws.** Tests first for JWT (expiry, other secret, `alg: none`, edited payload, expired token, same answer for a wrong password and an unknown e-mail), S1 in the sign-in fields, S2 (no `JWT_SECRET`), S3 (no CORS headers). Then `POST /api/auth/login` and the auth middleware.
+- **T5 · Campaign and setup.** Tests first for R1 and for 400 per field on every body. Then `GET /api/campaign`, the draft, publish and setup endpoints.
+- **T6 · Applications and uploads.** Tests first for R2, R3, S5 and the reading half of S4. Then `GET/POST /api/applications`, `GET /api/applications/:id` and its CV.
+- **T7 · Review and schedule.** Tests first for R4, R5, R6, R7 and S4 for studentA. Then review, generate, check, save, close and confirm.
+- **T8 · Results.** Tests first for R8 and the rest of S4. Then complete, assessment, decision, result and notifications.
+- **T9 · Contract and front end on the server.** Every contract file on a fresh seed; the front end built against the server; the C1–C11 walk; restart without seeding; a 401 after a new `JWT_SECRET`.
+- **T10 · BACKEND.md and the rehearsal.** The nine sections with an http check for each rule and flaw; a clean-copy run as the graders run it; history searched for secrets; the self-assessment. Hand it to the team before zipping.

@@ -1,4 +1,7 @@
 node_modules/
+server/.env
+uploads/
+server/uploads/
 dist/
 tmp/
 submission/

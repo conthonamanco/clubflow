@@ -210,3 +210,13 @@ Asked for: “Arrange this repository so I can push it to GitHub, laid out to ca
 Kept: `client/`, `mock/`, `docs/api/` and the root documents where the graders look for them; history as it is.
 Changed: Tagged the submitted commits `pa2-submitted` and `pa3-submitted`. Moved course materials to `course/`, the checker to `tools/`, and PA#2 deliverables and evidence to `archive/pa2/`; updated the paths in `AGENTS.md`, `FRONTEND.md`, `.gitattributes` and `README.md`.
 Rejected: Moving the app into a `pa3/` folder per milestone: PA#4 must replace the mock without the front end changing, so there is one app that grows.
+
+## PA#4
+
+### 2026-12-07 — T1 · Brief and rules file
+
+Tool: Claude Code
+Asked for: Read the PA#4 rubric and checker, plan the server and write the brief and rules file (brief.md, T1).
+Kept: Contract-first order and the repository layout of PA#3.
+Changed: AGENTS.md rewritten for the server: stack, five variables, a never list and the test-first order. Local PostgreSQL needed a password the assistant may not type; a private cluster on port 5433 with trust auth in ignored `tmp/` is used instead.
+Rejected: `cors()`, `dotenv` and a test library: the Vite proxy needs no CORS, Node 22 reads `.env` itself, `node:test` and `fetch` are enough.
