@@ -39,7 +39,7 @@ error mode, sign-in remains available. To test Retry, start in error mode,
 open a data route, restart in normal mode and press Retry on the same page.
 
 From the root, with a fresh normal mock, run
-`node contract-check.mjs --base http://localhost:3001`. Restart the mock
+`node tools/contract-check.mjs --base http://localhost:3001`. Restart the mock
 before each full run because the examples change its data.
 
 ## Demo accounts

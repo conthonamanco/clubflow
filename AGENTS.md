@@ -1,6 +1,10 @@
 # ClubFlow PA#3 agent instructions
 
-Build the React front end for the team's ClubFlow recruitment app. Aim for the top band of all nine criteria, with a working target of **96–100/100**. Determine the claimed score from the final build and the evidence. The PA#3 rubric defines what earns marks. The ClubFlow final project brief defines the recruitment rules and the eight “Fix these” items. Use `Task.txt` for this team's submission details and the supplied `contract-check.mjs` and its README for executable example syntax.
+Build the React front end for the team's ClubFlow recruitment app. Aim for the top band of all nine criteria, with a working target of **96–100/100**. Determine the claimed score from the final build and the evidence. The PA#3 rubric defines what earns marks. The ClubFlow final project brief defines the recruitment rules and the eight “Fix these” items. Use `course/pa3/Task.txt` for this team's submission details and the supplied `tools/contract-check.mjs` and its README for executable example syntax.
+
+## Repository layout
+
+The root holds what the current milestone hands in: `client/`, `mock/`, `docs/api/`, this file, `FRONTEND.md`, `brief.md`, `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md`. Assignment materials go in `course/` (`course/paN/` for one milestone), the course checker in `tools/`, a milestone's verification scripts and results in `checks/paN/`, and finished milestones' deliverables that are no longer handed in under `archive/paN/`. Each submitted commit gets an annotated tag `paN-submitted`. Never move `client/`, `mock/`, `docs/api/` or the root documents: the graders look for them there.
 
 ## Stack and never list
 
@@ -49,7 +53,7 @@ Build the React front end for the team's ClubFlow recruitment app. Aim for the t
 4. Implement `mock/server.mjs` using only Node built-in modules. Read `PORT` (default 3001), initialize from `mock/data/`, keep writes in memory, and reset on restart. Print method, path and status for each request. Seed the documented `exec`, `studentA`, `int-content` and `int-comms` accounts. Student A owns A01 (Content) and A02 (Communications). Keep interviewer and applicant identities distinct. Use stable tokens valid across mode restarts.
 5. Implement `MOCK_MODE=normal` (about 150 ms), `slow` (about 2 s), `error` (500 in the agreed shape for every request except sign-in) and `empty` (every list in a response is empty, including nested lists, while single-object responses still work). Implement the writes and role views needed for the entire browser walk. The mock may use fixture-based schedule proposals, but editing, saving, conflict information, refusal and confirmation must agree with the current state.
 6. Plan **both** the direct-route seed and the walkthrough. A fresh mock must open documented A01/A02 links. Give the marker a way to exercise successful first and second submissions as well as duplicate reopening, for example with an additional demo applicant. Demonstrate open applications at submission and closed applications at confirmation on one consistent timeline. Document exactly how the walkthrough reaches both conditions. Avoid hidden client switches, dependence on the marker's wall clock, and a restart that erases the walkthrough.
-7. From the repo root, start a fresh normal mock with `node mock/server.mjs`, then use another terminal for `node contract-check.mjs --base http://localhost:3001` (Node 18+ for the checker). Require zero FAIL lines, full endpoint coverage and review every value note. Restart before each full run. Smoke-test every mode, then **commit the mock independently** before starting the first API-consuming screen.
+7. From the repo root, start a fresh normal mock with `node mock/server.mjs`, then use another terminal for `node tools/contract-check.mjs --base http://localhost:3001` (Node 18+ for the checker). Require zero FAIL lines, full endpoint coverage and review every value note. Restart before each full run. Smoke-test every mode, then **commit the mock independently** before starting the first API-consuming screen.
 
 ## 4. Deliver the browser flow in verifiable increments
 
