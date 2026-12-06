@@ -140,7 +140,10 @@ test('R3 applying twice for one position gets 409 duplicate with the existing id
 test('S4 an Applicant sees only their own applications, without the note, the decision or the assessment', async () => {
   const mine = await api.call('GET', '/api/applications', { as: 'studentA' });
   assert.equal(mine.status, 200);
-  assert.ok(mine.json.applications.every((app) => app.email === 'studenta@clubflow.test'));
+  // The e-mail is what the form said, so ownership is read from the table.
+  const { rows } = await api.db.query('SELECT id FROM applications WHERE owner_id = $1 ORDER BY length(id), id', ['u-studenta']);
+  assert.deepEqual(mine.json.applications.map((app) => app.id), rows.map((row) => row.id));
+  assert.equal(rows.length, 3);
   assert.doesNotMatch(mine.text, /Strong feature-writing sample/);
   for (const app of mine.json.applications) {
     assert.deepEqual(Object.keys(app), ['id', 'positionId', 'position', 'studentId', 'name', 'email', 'statement', 'slots',
