@@ -3,27 +3,27 @@
   "01-auth.md": {
    "fails": 0,
    "examples": 4,
-   "startMs": 503
+   "startMs": 507
   },
   "02-campaign.md": {
    "fails": 0,
    "examples": 9,
-   "startMs": 472
+   "startMs": 479
   },
   "03-setup.md": {
    "fails": 0,
    "examples": 4,
-   "startMs": 569
+   "startMs": 465
   },
   "04-applications.md": {
    "fails": 0,
    "examples": 19,
-   "startMs": 465
+   "startMs": 458
   },
   "05-schedule.md": {
    "fails": 0,
    "examples": 17,
-   "startMs": 458
+   "startMs": 478
   },
   "06-results.md": {
    "fails": 0,
