@@ -6,6 +6,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { config } from '../config.js';
 import { requireRole } from '../middleware/auth.js';
+import { checkText } from '../middleware/text.js';
 import { ApiError, fail, jsonBody, missing, validate } from '../middleware/errors.js';
 import { pool, transaction } from '../db/pool.js';
 import { loadState } from '../db/campaign.js';
@@ -14,6 +15,11 @@ import { applicationView, readProblem } from '../services/applicationView.js';
 import { emailValid, textValid, uniqueList } from '../services/validation.js';
 
 export const applicationsRouter = Router();
+// An id that cannot name an application (A01, A10, …) is a 404 before any query reads it.
+applicationsRouter.param('id', (req, res, next, id) => {
+  if (!/^A\d{2,9}$/.test(id)) missing();
+  next();
+});
 
 export const maxCvBytes = 5 * 1024 * 1024;
 const cvMessage = 'Choose a PDF no larger than 5 MB.';
@@ -28,7 +34,13 @@ const upload = multer({
 function readForm(req, res, next) {
   upload.single('cv')(req, res, (error) => {
     if (error && !(error instanceof multer.MulterError)) return next(new ApiError(400, 'bad_body', 'The request body cannot be read.'));
-    next(error);
+    if (error) return next(error);
+    try {
+      checkText({ ...req.body, ...(req.file ? { cv: req.file.originalname } : {}) });
+    } catch (refused) {
+      return next(refused);
+    }
+    next();
   });
 }
 
