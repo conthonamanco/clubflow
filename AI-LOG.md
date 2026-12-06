@@ -228,3 +228,11 @@ Asked for: Change docs/api for the server before any server code (T2 in brief.md
 Kept: Paths, the error shape and every existing example.
 Changed: JWT sign-in and a 401 example for an unknown e-mail; studentB seeded with A09, so the new application is A10; a note on A01; an Interviewer before confirmation gets 403 instead of 409, as S4 asks; 05 and 06 start with the requests that build their state on a fresh seed. Each file has its dated line in `## Changes`.
 Rejected: Keeping 409 `not_confirmed`: S4 allows only 403 or 404 for int-comms reading A01. Checked: all 70 example blocks parse (checker against the PA#3 mock, no parse error; the 9 FAIL lines are the expected PA#3 differences).
+
+### 2026-12-07 — T3 · Server skeleton, schema and seed
+
+Tool: Claude Code
+Asked for: Server skeleton with one environment module, the pool, schema.sql, a repeatable seed and one error handler (T3).
+Kept: The PA#3 seed story and the pure scheduling and validation rules of the mock, moved to `server/src/services/`.
+Changed: `npm test` first ran `node --test test/` and failed with “Cannot find module test”; the script now passes the glob `test/*.test.js`. SQL written in template literals in the seed became plain strings, so no query sits in a template string.
+Rejected: A fallback value for `JWT_SECRET`; `JWT_SECRET=` in `.env.example` is empty, so a copied file cannot start the server unconfigured. Checked: 4 tests pass (seed twice identical, 404 and 400 in the error shape); `npm run seed` twice; start without `JWT_SECRET` exits 1 with a message; `npm ci --ignore-scripts` lock has no install scripts.
