@@ -110,3 +110,4 @@ Content-Type: application/json
 
 - 2026-11-29 — Initial PA#3 contract, before any front-end code called it.
 - 2026-11-30 — Lan Chi also covers the new Design position. Field and error tables, the Applicant's answer and a 400 example added.
+- 2026-12-07 — PA#4: no change to the endpoints. Runs on a fresh seed with no setup requests.

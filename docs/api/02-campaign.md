@@ -1,6 +1,6 @@
 # Campaign
 
-There is one campaign, with a published version that everyone sees and a draft version that the Executive edits. Date-times are Vietnam local time, `YYYY-MM-DDTHH:mm`. `now` is the API's current time. The mock's clock starts at `2026-11-18T09:00` so that the example always reads the same; the PA#4 server uses the real one.
+There is one campaign, with a published version that everyone sees and a draft version that the Executive edits. Date-times are Vietnam local time, `YYYY-MM-DDTHH:mm`. `now` is the API's current time. The server's clock starts at `APP_NOW` of `server/.env.example` (`2026-11-18T09:00`) on every seed, so that the example always reads the same; closing applications and completing the interviews move it.
 
 **Campaign object:** `id` plus the body fields of `PUT /api/campaign/draft`.
 
@@ -230,3 +230,4 @@ The example of `POST /api/campaign/close` is in [05-schedule.md](05-schedule.md)
 - 2026-11-30 — Third position (Design) in the example data, so that Student A has a position left to apply for.
 - 2026-11-30 — `now` added to the draft answer, and publishing refuses a closing time that is already past: a 2020 window was accepted and closed the campaign at once.
 - 2026-11-30 — Field and error tables, and 400/401/403 examples.
+- 2026-12-07 — PA#4: the clock comes from `APP_NOW` and is kept in the database. Runs on a fresh seed with no setup requests.

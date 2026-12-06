@@ -44,7 +44,7 @@ Content-Type: application/json
 {"applications": [{"id": "A01", "positionId": "content", "position": "Content", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I want to help tell stories about student life.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:05", "status": "submitted", "interview": null, "result": null}, {"id": "A02", "positionId": "comms", "position": "Communications", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I enjoy planning announcements and answering questions.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:12", "status": "submitted", "interview": null, "result": null}], "confirmed": false, "interviewsComplete": false}
 ```
 
-The Executive sees all of them, with notes.
+The Executive sees all of them, with notes. The seed gives Student B one application, A09.
 
 ```http
 GET /api/applications
@@ -55,7 +55,21 @@ Authorization: Bearer {{token:exec}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"applications": [{"id": "A01", "positionId": "content", "position": "Content", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I want to help tell stories about student life.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:05", "status": "submitted", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}, {"id": "A02", "positionId": "comms", "position": "Communications", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I enjoy planning announcements and answering questions.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:12", "status": "submitted", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}, {"id": "A03", "positionId": "content", "position": "Content", "studentId": "DEMO-C", "name": "Student C", "email": "studentc@clubflow.test", "statement": "I edit my class newsletter.", "slots": ["09:20", "09:40"], "cvName": "student-c.pdf", "submittedAt": "2026-11-16T10:15", "status": "rejected", "interview": null, "result": null, "note": "No writing sample in the CV.", "decision": null, "assessment": null}, {"id": "A04", "positionId": "comms", "position": "Communications", "studentId": "DEMO-D", "name": "Student D", "email": "studentd@clubflow.test", "statement": "I manage the page of my dormitory.", "slots": ["10:00"], "cvName": "student-d.pdf", "submittedAt": "2026-11-16T13:40", "status": "rejected", "interview": null, "result": null, "note": "Little writing experience so far.", "decision": null, "assessment": null}, {"id": "A05", "positionId": "content", "position": "Content", "studentId": "DEMO-E", "name": "Student E", "email": "studente@clubflow.test", "statement": "I write short reviews of campus concerts.", "slots": ["09:00"], "cvName": "student-e.pdf", "submittedAt": "2026-11-16T16:20", "status": "rejected", "interview": null, "result": null, "note": "Good sample, free at 09:00 only.", "decision": null, "assessment": null}, {"id": "A06", "positionId": "design", "position": "Design", "studentId": "DEMO-F", "name": "Student F", "email": "studentf@clubflow.test", "statement": "I draw posters for the chess club.", "slots": ["09:40", "10:00"], "cvName": "student-f.pdf", "submittedAt": "2026-11-17T08:30", "status": "rejected", "interview": null, "result": null, "note": "Portfolio link does not open.", "decision": null, "assessment": null}, {"id": "A07", "positionId": "design", "position": "Design", "studentId": "DEMO-G", "name": "Student G", "email": "studentg@clubflow.test", "statement": "I am learning layout and typography.", "slots": ["09:00", "09:20"], "cvName": "student-g.pdf", "submittedAt": "2026-11-17T11:00", "status": "rejected", "interview": null, "result": null, "note": "One sample design only.", "decision": null, "assessment": null}, {"id": "A08", "positionId": "comms", "position": "Communications", "studentId": "DEMO-H", "name": "Student H", "email": "studenth@clubflow.test", "statement": "I answer questions in the freshman group.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-h.pdf", "submittedAt": "2026-11-17T15:45", "status": "rejected", "interview": null, "result": null, "note": "No example announcement.", "decision": null, "assessment": null}], "confirmed": false, "interviewsComplete": false}
+{"applications": [{"id": "A01", "positionId": "content", "position": "Content", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I want to help tell stories about student life.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:05", "status": "submitted", "interview": null, "result": null, "note": "Strong feature-writing sample; ask about weekly availability.", "decision": null, "assessment": null}, {"id": "A02", "positionId": "comms", "position": "Communications", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I enjoy planning announcements and answering questions.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:12", "status": "submitted", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}, {"id": "A03", "positionId": "content", "position": "Content", "studentId": "DEMO-C", "name": "Student C", "email": "studentc@clubflow.test", "statement": "I edit my class newsletter.", "slots": ["09:20", "09:40"], "cvName": "student-c.pdf", "submittedAt": "2026-11-16T10:15", "status": "rejected", "interview": null, "result": null, "note": "No writing sample in the CV.", "decision": null, "assessment": null}, {"id": "A04", "positionId": "comms", "position": "Communications", "studentId": "DEMO-D", "name": "Student D", "email": "studentd@clubflow.test", "statement": "I manage the page of my dormitory.", "slots": ["10:00"], "cvName": "student-d.pdf", "submittedAt": "2026-11-16T13:40", "status": "rejected", "interview": null, "result": null, "note": "Little writing experience so far.", "decision": null, "assessment": null}, {"id": "A05", "positionId": "content", "position": "Content", "studentId": "DEMO-E", "name": "Student E", "email": "studente@clubflow.test", "statement": "I write short reviews of campus concerts.", "slots": ["09:00"], "cvName": "student-e.pdf", "submittedAt": "2026-11-16T16:20", "status": "rejected", "interview": null, "result": null, "note": "Good sample, free at 09:00 only.", "decision": null, "assessment": null}, {"id": "A06", "positionId": "design", "position": "Design", "studentId": "DEMO-F", "name": "Student F", "email": "studentf@clubflow.test", "statement": "I draw posters for the chess club.", "slots": ["09:40", "10:00"], "cvName": "student-f.pdf", "submittedAt": "2026-11-17T08:30", "status": "rejected", "interview": null, "result": null, "note": "Portfolio link does not open.", "decision": null, "assessment": null}, {"id": "A07", "positionId": "design", "position": "Design", "studentId": "DEMO-G", "name": "Student G", "email": "studentg@clubflow.test", "statement": "I am learning layout and typography.", "slots": ["09:00", "09:20"], "cvName": "student-g.pdf", "submittedAt": "2026-11-17T11:00", "status": "rejected", "interview": null, "result": null, "note": "One sample design only.", "decision": null, "assessment": null}, {"id": "A08", "positionId": "comms", "position": "Communications", "studentId": "DEMO-H", "name": "Student H", "email": "studenth@clubflow.test", "statement": "I answer questions in the freshman group.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-h.pdf", "submittedAt": "2026-11-17T15:45", "status": "rejected", "interview": null, "result": null, "note": "No example announcement.", "decision": null, "assessment": null}, {"id": "A09", "positionId": "comms", "position": "Communications", "studentId": "DEMO-B", "name": "Student B", "email": "studentb@clubflow.test", "statement": "I write the newsletter of my faculty.", "slots": ["09:40", "10:00"], "cvName": "student-b.pdf", "submittedAt": "2026-11-17T21:30", "status": "submitted", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}], "confirmed": false, "interviewsComplete": false}
+```
+
+Student B sees only A09.
+
+```http
+GET /api/applications
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"applications": [{"id": "A09", "positionId": "comms", "position": "Communications", "studentId": "DEMO-B", "name": "Student B", "email": "studentb@clubflow.test", "statement": "I write the newsletter of my faculty.", "slots": ["09:40", "10:00"], "cvName": "student-b.pdf", "submittedAt": "2026-11-17T21:30", "status": "submitted", "interview": null, "result": null}], "confirmed": false, "interviewsComplete": false}
 ```
 
 An Interviewer has none before confirmation.
@@ -161,7 +175,7 @@ curl -i -X POST http://localhost:3001/api/applications -H "Authorization: Bearer
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"id": "A09"}
+{"id": "A10"}
 ```
 
 The `closed` example is in [05-schedule.md](05-schedule.md), after the campaign closes.
@@ -179,7 +193,7 @@ The `closed` example is in [05-schedule.md](05-schedule.md), after the campaign 
 | 401 | `sign_in` | No token, or an unknown token. |
 | 403 | `forbidden` | It belongs to another applicant, or is assigned to another interviewer. |
 | 404 | `not_found` | There is no application with this id. |
-| 409 | `not_confirmed` | An Interviewer asks before the schedule is confirmed (step C9). |
+| 403 | `not_confirmed` | An Interviewer asks before the schedule is confirmed (step C9): nothing is assigned yet. |
 
 Student A opens A01.
 
@@ -231,7 +245,7 @@ Authorization: Bearer {{token:int-content}}
 ```
 
 ```http
-HTTP/1.1 409 Conflict
+HTTP/1.1 403 Forbidden
 Content-Type: application/json
 
 {"error": {"code": "not_confirmed", "message": "Interviews open to interviewers once the schedule is confirmed.", "fields": {}, "details": {}}}
@@ -250,7 +264,7 @@ Content-Type: application/json
 | 401 | `sign_in` | No token, or an unknown token. |
 | 403 | `forbidden` | It belongs to another applicant, or is assigned to another interviewer. |
 | 404 | `not_found` | There is no application with this id. |
-| 409 | `not_confirmed` | An Interviewer asks before the schedule is confirmed (step C9). |
+| 403 | `not_confirmed` | An Interviewer asks before the schedule is confirmed (step C9): nothing is assigned yet. |
 
 The Executive opens the CV.
 
@@ -353,10 +367,10 @@ Content-Type: application/json
 {"application": {"id": "A02", "positionId": "comms", "position": "Communications", "studentId": "DEMO-A", "name": "Student A", "email": "studenta@clubflow.test", "statement": "I enjoy planning announcements and answering questions.", "slots": ["09:00", "09:20", "09:40", "10:00"], "cvName": "student-a.pdf", "submittedAt": "2026-11-17T20:12", "status": "shortlisted", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}, "confirmed": false, "interviewsComplete": false}
 ```
 
-Reject A09.
+Reject A10, the application Student B made above.
 
 ```http
-PATCH /api/applications/A09/review
+PATCH /api/applications/A10/review
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
@@ -367,7 +381,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application": {"id": "A09", "positionId": "design", "position": "Design", "studentId": "DEMO-B", "name": "Student B", "email": "studentb@clubflow.test", "statement": "I want to help.", "slots": ["09:00"], "cvName": "cv.pdf", "submittedAt": "2026-11-18T09:00", "status": "rejected", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}, "confirmed": false, "interviewsComplete": false}
+{"application": {"id": "A10", "positionId": "design", "position": "Design", "studentId": "DEMO-B", "name": "Student B", "email": "studentb@clubflow.test", "statement": "I want to help.", "slots": ["09:00"], "cvName": "cv.pdf", "submittedAt": "2026-11-18T09:00", "status": "rejected", "interview": null, "result": null, "note": "", "decision": null, "assessment": null}, "confirmed": false, "interviewsComplete": false}
 ```
 
 ## Changes
@@ -377,3 +391,4 @@ Content-Type: application/json
 - 2026-11-30 — `status` is optional in `review`: the note could only be saved together with a decision.
 - 2026-11-30 — An Interviewer asking before confirmation gets 409 `not_confirmed` instead of 403, so the screen can say why it is empty.
 - 2026-11-30 — Field and error tables, and 400/401/403/404 examples.
+- 2026-12-07 — PA#4: the seed gives Student B application A09 (Communications) and an internal note on A01, so the new application is `A10`; Student B's own list added. An Interviewer before confirmation gets 403 `not_confirmed`, since nothing is assigned to them yet (rubric S4). Runs on a fresh seed: the file creates A10 itself before it rejects it.
