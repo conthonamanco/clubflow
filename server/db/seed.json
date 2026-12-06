@@ -1,0 +1,335 @@
+{
+  "campaign": {
+    "id": "fall26",
+    "name": "Fall 2026 Recruitment",
+    "club": "Student Activities Board",
+    "description": "Join the team behind campus events and stories.",
+    "opensAt": "2026-11-16T09:00",
+    "closesAt": "2026-11-23T17:00",
+    "instructions": "Choose a position, upload your CV and share your availability.",
+    "departments": [
+      {
+        "id": "media",
+        "name": "Media & Outreach"
+      },
+      {
+        "id": "creative",
+        "name": "Creative Studio"
+      }
+    ],
+    "positions": [
+      {
+        "id": "content",
+        "departmentId": "media",
+        "title": "Content",
+        "quota": 3,
+        "description": "Write stories for the campus community.",
+        "requirements": "A writing sample."
+      },
+      {
+        "id": "comms",
+        "departmentId": "media",
+        "title": "Communications",
+        "quota": 2,
+        "description": "Coordinate campaign announcements.",
+        "requirements": "Clear written communication."
+      },
+      {
+        "id": "design",
+        "departmentId": "creative",
+        "title": "Design",
+        "quota": 1,
+        "description": "Prepare posters and social media visuals.",
+        "requirements": "Two or three sample designs."
+      }
+    ]
+  },
+  "setup": {
+    "duration": 20,
+    "slots": [
+      "09:00",
+      "09:20",
+      "09:40",
+      "10:00"
+    ],
+    "interviewers": [
+      {
+        "id": "u-content",
+        "name": "Mai An",
+        "positionIds": [
+          "content"
+        ],
+        "slots": [
+          "09:00",
+          "09:20",
+          "09:40",
+          "10:00"
+        ]
+      },
+      {
+        "id": "u-comms",
+        "name": "Lan Chi",
+        "positionIds": [
+          "comms",
+          "design"
+        ],
+        "slots": [
+          "09:00",
+          "09:20",
+          "09:40",
+          "10:00"
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Room 201",
+        "selected": true
+      },
+      {
+        "id": "r2",
+        "name": "Room 202",
+        "selected": true
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "u-exec",
+      "email": "exec@clubflow.test",
+      "name": "Club Executive",
+      "role": "executive",
+      "password": "exec-demo"
+    },
+    {
+      "id": "u-studenta",
+      "email": "studenta@clubflow.test",
+      "name": "Student A",
+      "role": "applicant",
+      "password": "studenta-demo"
+    },
+    {
+      "id": "u-studentb",
+      "email": "studentb@clubflow.test",
+      "name": "Student B",
+      "role": "applicant",
+      "password": "studentb-demo"
+    },
+    {
+      "id": "u-content",
+      "email": "content@clubflow.test",
+      "name": "Mai An",
+      "role": "interviewer",
+      "password": "content-demo"
+    },
+    {
+      "id": "u-comms",
+      "email": "comms@clubflow.test",
+      "name": "Lan Chi",
+      "role": "interviewer",
+      "password": "comms-demo"
+    },
+    {
+      "id": "u-studentc",
+      "email": "studentc@clubflow.test",
+      "name": "Student C",
+      "role": "applicant",
+      "password": null
+    },
+    {
+      "id": "u-studentd",
+      "email": "studentd@clubflow.test",
+      "name": "Student D",
+      "role": "applicant",
+      "password": null
+    },
+    {
+      "id": "u-studente",
+      "email": "studente@clubflow.test",
+      "name": "Student E",
+      "role": "applicant",
+      "password": null
+    },
+    {
+      "id": "u-studentf",
+      "email": "studentf@clubflow.test",
+      "name": "Student F",
+      "role": "applicant",
+      "password": null
+    },
+    {
+      "id": "u-studentg",
+      "email": "studentg@clubflow.test",
+      "name": "Student G",
+      "role": "applicant",
+      "password": null
+    },
+    {
+      "id": "u-studenth",
+      "email": "studenth@clubflow.test",
+      "name": "Student H",
+      "role": "applicant",
+      "password": null
+    }
+  ],
+  "applications": [
+    {
+      "id": "A01",
+      "ownerId": "u-studenta",
+      "positionId": "content",
+      "studentId": "DEMO-A",
+      "name": "Student A",
+      "email": "studenta@clubflow.test",
+      "statement": "I want to help tell stories about student life.",
+      "slots": [
+        "09:00",
+        "09:20",
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-a.pdf",
+      "submittedAt": "2026-11-17T20:05",
+      "status": "submitted",
+      "note": "Strong feature-writing sample; ask about weekly availability."
+    },
+    {
+      "id": "A02",
+      "ownerId": "u-studenta",
+      "positionId": "comms",
+      "studentId": "DEMO-A",
+      "name": "Student A",
+      "email": "studenta@clubflow.test",
+      "statement": "I enjoy planning announcements and answering questions.",
+      "slots": [
+        "09:00",
+        "09:20",
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-a.pdf",
+      "submittedAt": "2026-11-17T20:12",
+      "status": "submitted",
+      "note": ""
+    },
+    {
+      "id": "A03",
+      "ownerId": "u-studentc",
+      "positionId": "content",
+      "studentId": "DEMO-C",
+      "name": "Student C",
+      "email": "studentc@clubflow.test",
+      "statement": "I edit my class newsletter.",
+      "slots": [
+        "09:20",
+        "09:40"
+      ],
+      "cvName": "student-c.pdf",
+      "submittedAt": "2026-11-16T10:15",
+      "status": "rejected",
+      "note": "No writing sample in the CV."
+    },
+    {
+      "id": "A04",
+      "ownerId": "u-studentd",
+      "positionId": "comms",
+      "studentId": "DEMO-D",
+      "name": "Student D",
+      "email": "studentd@clubflow.test",
+      "statement": "I manage the page of my dormitory.",
+      "slots": [
+        "10:00"
+      ],
+      "cvName": "student-d.pdf",
+      "submittedAt": "2026-11-16T13:40",
+      "status": "rejected",
+      "note": "Little writing experience so far."
+    },
+    {
+      "id": "A05",
+      "ownerId": "u-studente",
+      "positionId": "content",
+      "studentId": "DEMO-E",
+      "name": "Student E",
+      "email": "studente@clubflow.test",
+      "statement": "I write short reviews of campus concerts.",
+      "slots": [
+        "09:00"
+      ],
+      "cvName": "student-e.pdf",
+      "submittedAt": "2026-11-16T16:20",
+      "status": "rejected",
+      "note": "Good sample, free at 09:00 only."
+    },
+    {
+      "id": "A06",
+      "ownerId": "u-studentf",
+      "positionId": "design",
+      "studentId": "DEMO-F",
+      "name": "Student F",
+      "email": "studentf@clubflow.test",
+      "statement": "I draw posters for the chess club.",
+      "slots": [
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-f.pdf",
+      "submittedAt": "2026-11-17T08:30",
+      "status": "rejected",
+      "note": "Portfolio link does not open."
+    },
+    {
+      "id": "A07",
+      "ownerId": "u-studentg",
+      "positionId": "design",
+      "studentId": "DEMO-G",
+      "name": "Student G",
+      "email": "studentg@clubflow.test",
+      "statement": "I am learning layout and typography.",
+      "slots": [
+        "09:00",
+        "09:20"
+      ],
+      "cvName": "student-g.pdf",
+      "submittedAt": "2026-11-17T11:00",
+      "status": "rejected",
+      "note": "One sample design only."
+    },
+    {
+      "id": "A08",
+      "ownerId": "u-studenth",
+      "positionId": "comms",
+      "studentId": "DEMO-H",
+      "name": "Student H",
+      "email": "studenth@clubflow.test",
+      "statement": "I answer questions in the freshman group.",
+      "slots": [
+        "09:00",
+        "09:20",
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-h.pdf",
+      "submittedAt": "2026-11-17T15:45",
+      "status": "rejected",
+      "note": "No example announcement."
+    },
+    {
+      "id": "A09",
+      "ownerId": "u-studentb",
+      "positionId": "comms",
+      "studentId": "DEMO-B",
+      "name": "Student B",
+      "email": "studentb@clubflow.test",
+      "statement": "I write the newsletter of my faculty.",
+      "slots": [
+        "09:40",
+        "10:00"
+      ],
+      "cvName": "student-b.pdf",
+      "submittedAt": "2026-11-17T21:30",
+      "status": "submitted",
+      "note": ""
+    }
+  ]
+}
