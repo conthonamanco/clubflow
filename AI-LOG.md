@@ -236,3 +236,11 @@ Asked for: Server skeleton with one environment module, the pool, schema.sql, a 
 Kept: The PA#3 seed story and the pure scheduling and validation rules of the mock, moved to `server/src/services/`.
 Changed: `npm test` first ran `node --test test/` and failed with “Cannot find module test”; the script now passes the glob `test/*.test.js`. SQL written in template literals in the seed became plain strings, so no query sits in a template string.
 Rejected: A fallback value for `JWT_SECRET`; `JWT_SECRET=` in `.env.example` is empty, so a copied file cannot start the server unconfigured. Checked: 4 tests pass (seed twice identical, 404 and 400 in the error shape); `npm run seed` twice; start without `JWT_SECRET` exits 1 with a message; `npm ci --ignore-scripts` lock has no install scripts.
+
+### 2026-12-07 — T4 · Sign-in, JWT and S1–S3
+
+Tool: Claude Code
+Asked for: Tests first for the JWT (expiry, other secret, `alg: none`, edited payload, expired token, same answer for an unknown e-mail), S1 in the sign-in fields, S2 without `JWT_SECRET` and S3 from another origin; then `POST /api/auth/login` and the auth middleware (T4).
+Kept: The PA#3 sign-in messages and the 400 per field.
+Changed: The tests were committed red first (all failures were 404, no route). The S2 test starts the server with `PORT=0`, and `index.js` printed the configured port 0 instead of the real one; it now prints `server.address().port`. An unknown e-mail is compared against a fixed bcrypt hash, so it costs the same time as a wrong password. A token without `exp` is refused even when signed with the secret.
+Rejected: One `authenticate` on all of `/api`: an unknown path without a token would answer 401 instead of the 404 the structure test expects; the protected areas are listed by prefix instead. Checked: `npm test` 15/15 on `clubflow_test`; `git diff -- server/test docs/api` empty after the implementation.
