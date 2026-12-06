@@ -45,7 +45,7 @@ Each variable of `server/.env.example`:
 
 The internal screening note the seed puts on A01: **Strong feature-writing sample; ask about weekly availability.**
 
-No person is both an applicant and an interviewer. A03–A08 belong to applicants without an account (already screened, as in the brief's story); a new application is `A10`.
+No person is both an applicant and an interviewer. A03–A08 belong to Students C–H, applicant rows of `users` with no password (stored hash `!`), so no one can sign in as them; their applications are already screened, as in the brief's story; a new application is `A10`.
 
 ## 4. Data model
 
