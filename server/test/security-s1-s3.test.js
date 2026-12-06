@@ -109,3 +109,28 @@ test('S3 a request from another origin gets no Access-Control-Allow-Origin, on a
   const authed = await api.call('POST', '/api/auth/login', { token, headers: { Origin: origin }, body: { email: 'exec@clubflow.test', password: 'exec-demo' } });
   assert.equal(authed.headers.get('access-control-allow-origin'), null);
 });
+
+test('S1 a null character in a field or an id gets 400 or 404, never 500, and nothing changes', async () => {
+  const nul = 'a\u0000b';
+  const login = await api.call('POST', '/api/auth/login', { body: { email: 'x' + nul + '@clubflow.test', password: nul } });
+  assert.equal(login.status, 400);
+  assert.ok(login.json.error.fields.email);
+  const review = await api.call('PATCH', '/api/applications/A01/review', { as: 'exec', body: { status: 'rejected', note: nul } });
+  assert.equal(review.status, 400);
+  assert.ok(review.json.error.fields.note);
+  const { id, ...draft } = (await api.call('GET', '/api/campaign/draft', { as: 'exec' })).json.campaign;
+  const save = await api.call('PUT', '/api/campaign/draft', { as: 'exec', body: { ...draft, name: nul } });
+  assert.equal(save.status, 400);
+  assert.ok(save.json.error.fields.name);
+  for (const path of ['/api/applications/%00', '/api/applications/A01%00', '/api/applications/%00/cv']) {
+    const answer = await api.call('GET', path, { as: 'exec' });
+    assert.equal(answer.status, 404, path);
+    assert.equal(answer.json.error.code, 'not_found', path);
+  }
+  const a01 = await api.call('GET', '/api/applications/A01', { as: 'exec' });
+  assert.equal(a01.status, 200);
+  assert.equal(a01.json.application.status, 'submitted');
+  assert.equal(a01.json.application.note, 'Strong feature-writing sample; ask about weekly availability.');
+  assert.equal((await api.call('GET', '/api/campaign/draft', { as: 'exec' })).json.campaign.name, draft.name);
+  assert.equal((await api.call('POST', '/api/auth/login', { body: { email: 'exec@clubflow.test', password: 'exec-demo' } })).status, 200);
+});
