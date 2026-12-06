@@ -145,3 +145,52 @@ applicationsRouter.patch('/:id/review', requireRole('executive'), async (req, re
   });
   res.json(answer);
 });
+
+// Within one transaction that holds the campaign row: the state and the application, or 404.
+async function lockedApplication(db, id) {
+  const state = await loadState(db, { lock: true });
+  const row = await store.getApplication(db, id);
+  if (!row) missing();
+  return { state, row };
+}
+
+applicationsRouter.post('/:id/assessment', requireRole('interviewer'), async (req, res) => {
+  const { rating, feedback } = jsonBody(req);
+  const assessment = await transaction(async (db) => {
+    const { state, row } = await lockedApplication(db, req.params.id);
+    const problem = readProblem(req.user, row, state.confirmed);
+    if (problem === 'not_confirmed') fail(403, 'not_confirmed', 'Interviews open to interviewers once the schedule is confirmed.');
+    if (problem) fail(403, 'forbidden', 'You do not have access to this application.');
+    if (!state.interviewsComplete || row.rating !== null) {
+      fail(409, 'assessment_unavailable', 'The assessment is unavailable or already submitted.');
+    }
+    const fields = {};
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) fields.rating = 'Choose a rating from 1 to 5.';
+    if (!textValid(feedback, 2000)) fields.feedback = 'Enter feedback of up to 2000 characters.';
+    validate(fields);
+    await store.insertAssessment(db, row.id, req.user.id, rating, feedback);
+    return { rating, feedback };
+  });
+  res.status(201).json({ assessment });
+});
+
+applicationsRouter.put('/:id/decision', requireRole('executive'), async (req, res) => {
+  const { decision } = jsonBody(req);
+  await transaction(async (db) => {
+    const { row } = await lockedApplication(db, req.params.id);
+    if (row.rating === null || row.result) fail(409, 'decision_unavailable', 'An assessment is required and publication is final.');
+    validate(['Pass', 'Fail'].includes(decision) ? {} : { decision: 'Choose Pass or Fail.' });
+    await store.saveDecision(db, row.id, decision);
+  });
+  res.json({ decision });
+});
+
+applicationsRouter.post('/:id/result', requireRole('executive'), async (req, res) => {
+  const result = await transaction(async (db) => {
+    const { row } = await lockedApplication(db, req.params.id);
+    if (!row.decision || row.result) fail(409, 'result_unavailable', 'Save an unpublished decision first.');
+    await store.publishResult(db, row);
+    return row.decision;
+  });
+  res.json({ result });
+});
