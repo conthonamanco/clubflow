@@ -40,3 +40,14 @@ The work orders T1–T10 below were drafted by the assistant (Claude Code) from 
 - **T8 · Results.** Tests first for R8 and the rest of S4. Then complete, assessment, decision, result and notifications.
 - **T9 · Contract and front end on the server.** Every contract file on a fresh seed; the front end built against the server; the C1–C11 walk; restart without seeding; a 401 after a new `JWT_SECRET`.
 - **T10 · BACKEND.md and the rehearsal.** The nine sections with an http check for each rule and flaw; a clean-copy run as the graders run it; history searched for secrets; the self-assessment. Hand it to the team before zipping.
+
+# PA#6 work orders
+
+## P1 · Team review of the busy-port fix (T9)
+
+**Team decision, 27 December 2026.** Claude Code pointed out two weak places in its own T9 code (`7f54105`, `00a6392`). Both members read them and rejected both.
+
+- **Goal:** (1) the busy-port test fails by itself within 10 seconds and always stops the server it started; (2) the advice "stop the other process" appears only when the port is in use.
+- **May change:** `server/test/startup.test.js` in the test commits, then `server/src/index.js` alone in the fix commit.
+- **Must not change:** the assertions of the busy-port test, any other test, `docs/api/`, the seed.
+- **Done:** the test for (2) is red before the fix and green after it; a server that starts despite the busy port turns the test red instead of hanging it; `npm test` has no failure.
