@@ -24,3 +24,26 @@ test('A port already in use stops the server with a one-line message, not a stac
     blocker.close();
   }
 });
+
+// Loaded before src/index.js: every listen fails as it does without permission for the port.
+const refuseListen = `import { Server } from 'node:net';
+Server.prototype.listen = function (port) {
+  process.nextTick(() => this.emit('error', Object.assign(new Error('listen EACCES: permission denied 0.0.0.0:' + port), { code: 'EACCES' })));
+  return this;
+};`;
+
+test('A port the server may not use is reported without the advice to stop another process', async () => {
+  const preload = 'data:text/javascript,' + encodeURIComponent(refuseListen);
+  const child = spawn(process.execPath, ['--import', preload, 'src/index.js'], { cwd: serverRoot, env: { ...process.env, PORT: '80' } });
+  try {
+    let output = '';
+    child.stdout.on('data', (chunk) => { output += chunk; });
+    child.stderr.on('data', (chunk) => { output += chunk; });
+    const [code] = await once(child, 'exit', { signal: AbortSignal.timeout(10_000) });
+    assert.notEqual(code, 0);
+    assert.match(output, /listen EACCES: permission denied 0\.0\.0\.0:80\. Set PORT in server\/\.env/);
+    assert.doesNotMatch(output, /stop the other process|already in use/);
+  } finally {
+    child.kill();
+  }
+});
