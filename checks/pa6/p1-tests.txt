@@ -1,0 +1,78 @@
+Commit tested: cacbd2a (Windows, Node v24.11.1, PostgreSQL 18), 2026-12-27
+
+== npm test in server/
+
+> clubflow-server@1.0.0 test
+> node --test --test-concurrency=1 "test/*.test.js"
+
+✔ R2 an application breaking a field rule gets 400 per field and nothing is stored; a valid one gets 201 (1278.5527ms)
+✔ R2 an application while the campaign is not open gets 409 closed, before the fields, and nothing is stored (166.0695ms)
+✔ R2 only an Applicant may apply, and the owner comes from the token, not the form (130.4215ms)
+✔ S5 a CV of 5 MiB + 1 byte and an HTML file named cv.pdf are refused and nothing is written (57.127ms)
+✔ S5 a PDF of exactly 5 MiB named ../../evil.pdf is stored under a name the server makes, and served as application/pdf (108.7656ms)
+✔ R3 applying twice for one position gets 409 duplicate with the existing id, also when two requests race (225.5009ms)
+✔ S4 an Applicant sees only their own applications, without the note, the decision or the assessment (17.6927ms)
+✔ S4 another Applicant gets 403 on A01 and its CV, an unknown id 404, and the Executive sees the note (40.115ms)
+✔ S4 an Interviewer reads nothing before the schedule is confirmed (14.6751ms)
+✔ S5 a real PDF named ../../index.js is stored under a name the server makes up, and src/index.js is untouched (45.6004ms)
+✔ S5 a multipart body that cannot be read gets 400 bad_body, never 500, and nothing is stored (20.7861ms)
+✔ Sign-in answers a JWT signed with JWT_SECRET, HS256, expiring within 24 hours, with the role of the account (1029.6157ms)
+✔ Sign-in ignores letter case in the e-mail and a role sent in the body (123.8716ms)
+✔ A wrong password and an unknown e-mail get the same 401 answer (367.7363ms)
+✔ An empty sign-in form gets 400 with a message per field (7.5377ms)
+✔ The users table holds no demo password as text (123.0949ms)
+✔ Every protected endpoint answers 401 to no token, another secret, alg none, an expired token and an edited payload (333.6557ms)
+✔ R1 publish with an empty name, closing before opening and a quota of 0 answers 400 per field and changes nothing (1094.587ms)
+✔ R1 publish refuses a window already past, a position without a department and empty lists, each on its own field (34.5488ms)
+✔ R1 publish refuses to remove a position that has applications, and allows removing one that has none (73.1904ms)
+✔ Save as Draft keeps blanks, leaves the published campaign alone and survives a new request (23.6534ms)
+✔ Save as Draft answers 400 per field for a wrong type, an over-long value and a repeated row id (11.9234ms)
+✔ The public campaign needs no token and ignores a broken one; the draft endpoints are for the Executive only (266.9606ms)
+✔ GET /api/setup gives the Executive everything, an Applicant only the slots, and an Interviewer 403 (239.4684ms)
+✔ PUT /api/setup answers 400 per field and saves a valid setup (58.1577ms)
+✔ The built front end in client/dist is served at /, on the same origin as /api (926.1021ms)
+✔ R8 before confirmation and before completion, nothing can be assessed, decided or published (1281.086ms)
+✔ R8 only the assigned Interviewer assesses, once, with a rating of 1 to 5 and feedback (320.2569ms)
+✔ R8 a decision needs an assessment, is Pass or Fail, stays hidden from the applicant and changes one application (50.435ms)
+✔ R8 publishing a result is final, tells only that applicant, and leaves the other application alone (155.0422ms)
+✔ S4 notifications are for Applicants only, and the note never reaches an Applicant or an Interviewer (64.4102ms)
+✔ R5 with no shortlist, no draft exists: generate gets 409 no_shortlist, and check, save and confirm get 404 (1114.8866ms)
+✔ R4 a review changes only the application in the path, even when the body names another (174.687ms)
+✔ R4 a review with a wrong status, a long note or an unknown id is refused and changes nothing (55.6234ms)
+✔ R5 generate gives each shortlisted application the first free combination that keeps every rule (47.6629ms)
+✔ R5 check answers the status of edited rows, with a reason for every Unassigned row, and stores nothing (75.2354ms)
+✔ R5 check and save refuse rows that are not exactly the draft, or unknown values, with 400 per field (56.1023ms)
+✔ R6 two interviews of Student A at 09:00 are a Conflict on both rows, naming each other (7.6331ms)
+✔ R6 one interviewer or one room in two overlapping interviews is a Conflict; interviews that only touch are not (22.7848ms)
+✔ R7 confirmation is refused while applications are open, an application is unreviewed or a row is in Conflict (239.2022ms)
+✔ R7 after confirmation the campaign, the screening, the setup and the schedule answer 409 locked (66.6892ms)
+✔ S4 Student A gets 403 on every Executive endpoint, and sees an own interview without the note (34.9517ms)
+✔ S4 after confirmation an Interviewer reads only assigned applications, without the note or the decision (273.0907ms)
+✔ S1 sign-in with SQL injection in either field fails, never 500, and the users table survives (1541.6033ms)
+✔ S1 no query in server/src is a template string or joined with + (11.6334ms)
+✔ S2 without JWT_SECRET the server stops with a message; with it, it starts and signs in (861.163ms)
+✔ S2 no secret value or fallback in server/src, and process.env is read in config.js only (15.0183ms)
+✔ S3 a request from another origin gets no Access-Control-Allow-Origin, on an answer and on a preflight (366.1674ms)
+✔ S1 a null character in a field or an id gets 400 or 404, never 500, and nothing changes (158.3849ms)
+✔ A port already in use stops the server with a one-line message, not a stack trace (507.0301ms)
+✔ A port the server may not use is reported without the advice to stop another process (506.0995ms)
+✔ Seed run twice gives the same state, with the demo story and no stray rows (1569.0723ms)
+✔ No person is both an applicant and an interviewer (1.3522ms)
+✔ An unknown API path answers 404 in the error shape (55.589ms)
+✔ Broken JSON answers 400 bad_body, not 500 (22.6572ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21185.6401
+
+== busy-port test against a server that ignores PORT and starts (scratch copy)
+    [cause]: TimeoutError: The operation was aborted due to timeout
+exit 1 after 10 s
+ℹ fail 1
+ℹ pass 0
+ℹ tests 1
+✖ A port already in use stops the server with a one-line message, not a stack trace (10037.5044ms)

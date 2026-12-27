@@ -296,3 +296,12 @@ Asked for: Zip the repository, then check the whole submission against PA#4 and 
 Kept: Zip of the folder with `.git` and `client/dist/`, without `node_modules/`, `server/.env`, uploads, `tmp/` and `submission/`.
 Changed: Requests sent from the unzipped copy found two 500 answers: a multipart body cut short, and a null character in a text field or an id (PostgreSQL rejects 0x00). Both fixed test first: red `c398583`, fix `87209fb`; red `634d29e`, fix `22cb1d0`. 617 odd requests to every endpoint then gave no 500. `checks/pa4/test-history.mjs` added: every id red at the first commit holding a test for the id; the four first-version failures match the T5, T6 and T10 entries. Conditional `skip` in `frontend.test.js` replaced by an assertion, since the rubric allows no skip (`d40a05f`).
 Rejected: The first zip, built before the two fixes; zip rebuilt. Checked: `git diff -- server/test docs/api` shows only the two new tests and the stricter front-end test; `npm test` 54/54; 13 BACKEND.md checks and 6 contract files with 0 FAIL; history scan clean.
+
+## PA#6
+
+### 2026-12-27 — P1 · Team review of the busy-port fix (T9)
+Tool: Claude Code.
+Asked for: A team review of `7f54105` and `00a6392` (brief.md, P1, `a5a9c0b`). Claude Code pointed out the two weak places; both members (Trần Minh Hiển, Võ Nguyên Khoa) decided; Claude Code wrote the changes.
+Kept: Assertions of the busy-port test; the message for a port in use; `process.exit(1)`.
+Changed: Busy-port test gives up after 10 s and always stops its server (`fa6df93`). "Stop the other process" is advised only when the port is in use: red `f26ee03`, fix `cacbd2a`.
+Rejected: By the team, from T9: a test that waited for the server without a limit and hung when the server started anyway; the same advice for every listen error. Checked: `npm test` 55/55; `git diff -- server/test docs/api` empty after the fix; the broken variant now fails after 10 s (`checks/pa6/p1-tests.txt`).
